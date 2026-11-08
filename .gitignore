@@ -1,0 +1,58 @@
+# ---- 编译产物 ----
+*.exe
+*.o
+*.obj
+*.out
+*.ilk
+*.pdb
+*.dll
+*.so
+*.a
+a.out
+
+# ---- 生成的网页（知识库是从 training/outputs/cpp-wiki 生成后复制过来的副本）----
+knowledge/
+
+# ---- 知识库本体是独立仓库，不纳入本仓库 ----
+training/outputs/cpp-wiki/
+
+# ---- 计概知识库（含 36 MB 课件截图，另有独立目录）----
+training/outputs/jg-wiki/
+
+# ---- 一次性的分析脚本 ----
+training/_an*.py
+
+# ---- 便携工具（449 MB，与代码无关）----
+tools/
+
+# ---- 旧的空壳仓库 ----
+cpp/
+
+# ---- 临时与备份 ----
+temp/
+backup/
+*.log
+
+# ---- VSCode 的临时运行文件 ----
+tempCodeRunnerFile.*
+
+# ---- 存档与实验残留 ----
+work/_archive/
+
+# ---- IDE / 编辑器 ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# ---- 构建目录 ----
+build/
+out/
+bin/
+
+# ---- 系统文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store
