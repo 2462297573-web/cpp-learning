@@ -9,7 +9,8 @@
 
 | 触发 | 模式 | 做什么 |
 | --- | --- | --- |
-| 定时任务到点 | **出题模式** | 走 §1–§6，当天没出过才出 |
+| 定时任务到点（19:30） | **出题模式** | 走 §1–§6，当天没出过才出 |
+| 定时任务到点（21:30 补跑） | **补跑模式** | 先查 `last_day` 和 `daily\<today>.md`：**都齐就整条回复一个「✓」**，不解释、不改文件；缺任何一样才走 §1–§6 补一套 |
 | 用户发来答案（`1. B 2. ...`） | **批改模式** | 跳 §7，别再出新题 |
 | 用户说「再来一套 / 多来几题 / 今天只复习」 | **出题模式（临时）** | 走 §1–§6，`n` 按他说的改，**不动** `next_new_index` 之外的状态假设 |
 | 用户说「进入冲刺 / 考前模式」 | **出题模式（冲刺）** | `new_per_day = 4`、`review_slots = 1`，并跟他说一声改了配比 |
@@ -117,6 +118,41 @@ D:\cpp\training\outputs\jg-quiz\style.md       出题风格（题型配比、卷
 ⚠️ 这个 `.ps1` 必须存成 **UTF-8 with BOM**，否则 Windows PowerShell 5.1 会按 ANSI 读、中文全乱码。
 如果改了脚本后报「意外的标记」，先把它转回 BOM 再跑：
 `$p='...\progress.ps1'; $t=[IO.File]::ReadAllText($p,[Text.Encoding]::UTF8); [IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding($true)))`
+
+**5.4 没有 shell 时的兜底（很重要，2026-11-08 起）**
+
+**现状（2026-11-08 晚起）**：这个会话的文件策略已改成 `danger-full-access`、审批策略 `never`，
+`pwsh` 现在能直接跑，**不要再给它加 `sandbox_permissions`**（加了会被直接拒绝）。
+但下面这套兜底仍然保留，防止以后策略被改回去：
+
+`workspace-write` 模式下 `pwsh` 会直接报
+`Windows ACL temp root must be outside the workspace: workspace=D:\cpp; temp=D:\cpp\temp`，
+必须升级到 `danger-full-access` 才能跑；而**定时任务触发时没有人点「允许」**，升级会被拒。
+所以：**只要 `pwsh` 失败一次，就不要重试，直接改用文件工具**：
+
+- `state.json` 用 `write` 工具整体重写（照原结构，只改 §5.2 列的那几个字段）；
+- `progress.md` 用 `write` 工具整体重写，格式照下面这个骨架（数字自己数）：
+
+```markdown
+# 计概每日一题 · 覆盖率看板
+
+> 自动生成，别手改。更新于 **YYYY-MM-DD** · 已出到 **Day N**。
+
+**总览**　考点 94 个 · 已考 **X**（Y%） · stage ≥ 3 **Z** · 今天到期 W 个
+
+| 章 | 内容 | 考点数 | 考过 | 上次出题 |
+| --- | --- | --- | --- | --- |
+| 1 | 计算机全景 | 4 | n | 日期 |
+
+## 最近出过的七天
+
+| 日期 | 题数 | 涉及章 |
+
+## 还没考过的考点
+- **第 N 章**（k）：`title`、`title`
+```
+
+宁可 progress.md 写得糙，也不能因为 shell 失败就不更新状态——**状态是第二天出题的依据**。
 
 ## 6. 在聊天里怎么发
 

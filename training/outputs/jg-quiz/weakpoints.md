@@ -44,10 +44,37 @@
 
 ### 状态
 
-- [ ] 3 `ch2-decimal-to-base` 变式通过
-- [ ] 4 `ch2-legal-digits` 变式通过
-- [ ] 5 `ch3-twos-complement` 变式通过
-- [ ] 6 `ch3-twos-add` 变式通过
-- [ ] 7 `ch10-process-states` 变式通过
-- [ ] 9 `ch11-three-definitions` 变式通过
-- [ ] 10 `ch11-access-modes` 变式通过
+- [ ] 3 `ch2-decimal-to-base` 变式通过（11-08 又错：500→1E4）
+- [ ] 4 `ch2-legal-digits` 变式通过（11-08 又错：2B7C 答 14）
+- [ ] 5 `ch3-twos-complement` 变式通过（11-08 翻书才对）
+- [x] 6 `ch3-twos-add` 变式通过（11-08 Q7 自己推出溢出，✅）
+- [ ] 7 `ch10-process-states` 变式通过（11-08 又错，且是读不懂选项）
+- [x] 9 `ch11-three-definitions` 变式通过（11-08 Q9 答对 directory，✅）
+- [ ] 10 `ch11-access-modes` 变式通过（11-08 又错，也是读不懂题干）
+
+## 2026-11-08 · Daily Quiz Day 3（纯单选，22.5/50）
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 错因 |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 第二代内存是什么 | `ch1-hardware-generations` | A 电子管 | **E 磁芯 magnetic cores** | 电子管是第一代；磁鼓→磁芯是第二代的标志 |
+| 4 | 500₁₀ → 十六进制 | `ch2-decimal-to-base` | A 1E4 | **D 1F4** | **根因：把 A 记成 11**，整张字母表后移一位 → 余数 15 被写成 E（应为 F）；再验算 1×256+15×16+4=500 |
+| 5 | `2B7C` 最小合法进制 | `ch2-legal-digits` | C 14 | **B 13** | 同一根因：若 C=13 则基数 ≥14；实际 C=**12** → 13 |
+| 6 | −100 的 8 位补码 | `ch3-twos-complement` | D（翻书） | **D** | 规则记对了（反码=除符号位取反），**漏了补码=反码+1**；不计为「记住」 |
+| 7 | 哪个加法溢出 | `ch3-twos-add` | E ✓ | **E** | 用范围 −128~127 判出来了，方法对 |
+| 8 | Waiting → Ready 由什么触发 | `ch10-process-states` | B 猜 | **C I/O 完成** | 选项读不懂：dispatcher / time slice expires |
+| 9 | directory 是什么 | `ch11-three-definitions` | A ✓ | **A** | 知道 directory = 目录，✅ |
+| 10 | 直接访问比顺序访问多需要什么 | `ch11-access-modes` | E 磁盘转速 | **B 记录长度** | 题干句式没读懂：required by A but not by B |
+
+**这批最大的发现：卡点从「概念」变成「英文题干」。**
+Q8、Q10 都不是不会，是**选项里的词不认识 / 句式没拆开**（dispatcher、time slice expires、
+required by A but not by B）。这比概念错更危险——考场上会做的题也会被读废。
+→ 已新建 `exam-english.md` 收题干高频词；以后每套卷至少 2 题用「新句式」，并在答案里拆句。
+
+### 状态
+
+- [ ] 2 `ch1-hardware-generations` 变式通过
+- [ ] 4 `ch2-decimal-to-base` 变式通过
+- [ ] 5 `ch2-legal-digits` 变式通过
+- [ ] 6 `ch3-twos-complement` 变式通过（需**不翻书**）
+- [ ] 8 `ch10-process-states` 变式通过（需**读懂选项**）
+- [ ] 10 `ch11-access-modes` 变式通过（需**读懂题干**）
