@@ -115,3 +115,37 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 - [ ] 8 `ch2-grouping`（1011 → B）
 - [ ] 9 `ch4-gates`（新）
 - [ ] 10 `ch4-adders`（新）
+
+## 2026-11-10 · Daily Quiz Day 5（纯单选，35/50 — 目前最好的一次）
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 结果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 个人电脑出现在第几代 | `ch1-hardware-generations` | E 第四代之后 | **C 第四代** | 第四代（LSI）**就是**个人电脑那一代；「之后」才是并行+网络 |
+| 2 | 哪种访问方式更容易实现 | `ch11-access-modes` | D | **D** | ✅ implement = 实现，这次读懂了 |
+| 3 | 11101101₂ → 十六进制 | `ch2-grouping` | A DE | **B ED** | 分组对（1110/1101），但两组**写反了**：1110=E、1101=D → ED |
+| 4 | 哪种门「不同才 1」 | `ch4-gates` | A XOR | **A** | ✅ 真值表默写起作用了 |
+| 5 | 半加器谁产生进位 | `ch4-adders` | E AND | **E** | ✅ 从真值表自己推出来的 |
+| 6 | 32 位 int 的范围 | `ch2-bit-byte-word` | C | **C** | ✅ |
+| 7 | digitize 是什么 | `ch3-bit-pattern` | D | **D** | ✅ |
+| 8 | 哪个不是冯·诺依曼的部件 | `ch5-vonneumann` | A ALU | **E Compiler** | ALU **是**四大部件之一；编译器是软件 |
+| 9 | 10 bit 能表示多少值 | `ch3-bit-capacity` | A 1024 | **A** | ✅ 2¹⁰ |
+| 10 | 哪个调度算法是抢占式 | `ch10-scheduling-policy` | B RR | **B** | ✅ 第二次答对，间隔升到 7 天 |
+
+**成绩曲线**：22.5 → 25 → 35（不同卷子，但趋势清楚）。
+**这次只剩三处**：
+1. Q1 代际的时间线（第四代 = 个人电脑，之后才是并行+网络）；
+2. Q3 分组后**抄写顺序**（不是理解问题，是誊写时把两组对调了）；
+3. Q8 冯·诺依曼四件套（ALU/控制单元/主存/IO，编译器不在里面）。
+
+### 状态（11-10）
+
+- [ ] 1 `ch1-hardware-generations`（第四代 = PC）
+- [x] 2 `ch11-access-modes` ✅（11-13）
+- [ ] 3 `ch2-grouping`（分组后别对调）
+- [x] 4 `ch4-gates` ✅（11-13）
+- [x] 5 `ch4-adders` ✅（11-13）
+- [x] 6 `ch2-bit-byte-word` ✅（11-13）
+- [x] 7 `ch3-bit-pattern` ✅（11-13）
+- [ ] 8 `ch5-vonneumann`（四件套）
+- [x] 9 `ch3-bit-capacity` ✅（11-13）
+- [x] 10 `ch10-scheduling-policy` ✅（11-17，stage 2）
