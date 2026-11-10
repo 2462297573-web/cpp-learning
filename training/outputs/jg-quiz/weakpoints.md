@@ -78,3 +78,40 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 - [ ] 6 `ch3-twos-complement` 变式通过（需**不翻书**）
 - [ ] 8 `ch10-process-states` 变式通过（需**读懂选项**）
 - [ ] 10 `ch11-access-modes` 变式通过（需**读懂题干**）
+
+## 2026-11-09 · Daily Quiz Day 4（纯单选，25/50）
+
+> 第一次批改把答案序列错位了（把 Q1 的「DE」当成了答案），这里是重判后的正确版本。
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 结果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 代际与主元件配对 | `ch1-hardware-generations` | 未选（觉得 D、E 都错） | **C 第三代=集成电路** | 空；**判断对了但没落到「剩下的选项」上** |
+| 2 | 700₁₀ → 十六进制 | `ch2-decimal-to-base` | D 2BC | **D** | ✅ A=10、B=11 都对上了 |
+| 3 | `9F2` 最小合法进制 | `ch2-legal-digits` | C 16 | **C** | ✅ 基数 = 最大数字 + 1，用对了 |
+| 4 | −27 的 8 位补码 | `ch3-twos-complement` | A 11100101 | **A** | ✅ 取反 + 加一，流程走完了 |
+| 5 | Running 发起磁盘读 | `ch10-process-states` | E Waiting | **E** | ✅ 进 Waiting 的条件对了 |
+| 6 | 哪种访问方式**更容易实现** | `ch11-access-modes` | A | **D 顺序访问** | ✗ 不认识 **implement = 实现** |
+| 7 | 321₅ = ? | `ch2-positional-notation` | B 86 | **B** | ✅ 按权展开 |
+| 8 | 10110101₂ → 8/16 进制 | `ch2-grouping` | B (A5) | **C (B5)** | ✗ 八进制对（265）；十六进制 `1011`=11=**B**，写成 A |
+| 9 | 全 0 才输出 1 的门 | `ch4-gates` | B NAND | **A NOR** | ✗ 新内容；NAND 是「全 1 出 0」 |
+| 10 | 半加器由哪两个门组成 | `ch4-adders` | A | **E XOR + AND** | ✗ 新内容；XOR 算和 + AND 算进位 |
+
+**结论变了：补码、进制、状态这三个「机械流程」今天都走对了**，昨天的诊断（停在原码 / 记错字母 / 最大数字当基数）**已经修好**。
+今天真正剩的只有 4 处：
+1. **Q1 排除法没落地**（知道两个错，却没回到剩下的三个里选）；
+2. **Q6 单词** `implement` = 实现；
+3. **Q8 分组后 1011 没读成 11/B**（八进制那半边是对的，说明是十六进制那一步的临门一脚）；
+4. **Q9/Q10 第 4 章全新**，属正常，明天用真值表 + 半加器各再考一次。
+
+### 状态（11-09）
+
+- [ ] 1 `ch1-hardware-generations`（排除法要用到底）
+- [x] 2 `ch2-decimal-to-base` ✅（下次 11-12）
+- [x] 3 `ch2-legal-digits` ✅（下次 11-12）
+- [x] 4 `ch3-twos-complement` ✅（下次 11-12，这是它第一次真正答对）
+- [x] 5 `ch10-process-states` ✅（下次 11-12）
+- [ ] 6 `ch11-access-modes`（implement = 实现）
+- [x] 7 `ch2-positional-notation` ✅（下次 11-12）
+- [ ] 8 `ch2-grouping`（1011 → B）
+- [ ] 9 `ch4-gates`（新）
+- [ ] 10 `ch4-adders`（新）
