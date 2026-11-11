@@ -149,3 +149,36 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 - [ ] 8 `ch5-vonneumann`（四件套）
 - [x] 9 `ch3-bit-capacity` ✅（11-13）
 - [x] 10 `ch10-scheduling-policy` ✅（11-17，stage 2）
+
+## 2026-11-11 · Daily Quiz Day 6（纯单选，25/50）
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 结果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 磁鼓是哪一代的内存 | `ch1-hardware-generations` | A 第二代 | **C 第一代** | 第 4 次错；鼓(1)→芯(2)→半导体(3) |
+| 2 | 为什么不懂引擎也能开车 | `ch1-abstraction` | D | **D** | ✅ 抽象 = 只留接口 |
+| 3 | 16 位串转十六进制 | `ch2-grouping` | E B6C3 | **A B6D3** | `1101`=13=**D**，看成 12=C |
+| 4 | 0.1101₂ = ? | `ch2-fraction-to-base` | D 0.8125 | **D** | ✅ |
+| 5 | 补码 −128 + (−1) 溢出 | `ch3-twos-add` | B | **B** | ✅ 两负得正 |
+| 6 | 压缩比 | `ch3-compression-ratio` | B 4.0 | **A 0.25** | 用了原始÷压缩；定义是**压缩后÷原始** |
+| 7 | 单精度指数/尾数各几位 | `ch3-ieee754-layout` | 空（读不懂） | **E 8 / 23** | 不认识 exponent（指数）、mantissa（尾数） |
+| 8 | 存储程序概念 | `ch5-vonneumann` | E 只有数据在内存 | **B 指令和数据都存主存** | 说反了；E 正是"非存储程序"的老架构 |
+| 9 | 取指—执行四步 | `ch5-fetch-execute` | A | **A** | ✅ 取指→译码→取数→执行 |
+| 10 | 命名 + 相关数据集合 | `ch11-three-definitions` | C 文件 | **C** | ✅ 升到 stage 2 |
+
+**这轮三个病根**：
+1. **第 1 章代际 4 次没对** → 换题型：明天用「下面哪条陈述是错的」一次考全部四代，而不是单点配对。
+2. **十六进制字母仍在相邻值上错**（1101 看成 12=C）→ 分组写出来以后，**逐个二进制位加一遍**（8+4+1=13），别凭字形。
+3. **新的英语缺口**：`exponent` 指数、`mantissa` 尾数、`compressed size ÷ original size`。已收进 exam-english。
+
+### 状态（11-11）
+
+- [ ] 1 `ch1-hardware-generations`（改成「找错陈述」型）
+- [x] 2 `ch1-abstraction` ✅（11-18）
+- [ ] 3 `ch2-grouping`（逐位加，别凭字形）
+- [x] 4 `ch2-fraction-to-base` ✅（11-18）
+- [x] 5 `ch3-twos-add` ✅（11-18，stage 2）
+- [ ] 6 `ch3-compression-ratio`（压缩后÷原始）
+- [ ] 7 `ch3-ieee754-layout`（exponent/mantissa）
+- [ ] 8 `ch5-vonneumann`（存储程序 = 指令也在内存）
+- [x] 9 `ch5-fetch-execute` ✅（11-14）
+- [x] 10 `ch11-three-definitions` ✅（11-18，stage 2）
