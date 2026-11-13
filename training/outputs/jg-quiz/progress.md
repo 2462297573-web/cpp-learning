@@ -1,18 +1,18 @@
 # 计概每日一题 · 覆盖率看板
 
-> 自动生成，别手改。更新于 **2026-11-12** · 已出到 **Day 7**。
+> 自动生成，别手改。更新于 **2026-11-13** · 已出到 **Day 8**。
 
-**总览**　考点 94 个 · 已考 **27**（28.7%） · stage ≥ 3（能长期记住）**0** · 今天到期 5 个
+**总览**　考点 94 个 · 已考 **31**（33%） · stage ≥ 3（能长期记住）**0** · 今天到期 15 个
 
 | 章 | 内容 | 考点数 | 考过 | 覆盖率 | 上次出题 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 计算机全景 | 4 | 4 | 100% | 2026-11-12 |
-| 2 | 数制与转换 | 6 | 6 | 100% | 2026-11-12 |
-| 3 | 数据表示 | 15 | 7 | 47% | 2026-11-12 |
-| 4 | 门电路 | 6 | 2 | 33% | 2026-11-10 |
-| 5 | 组成部件 | 7 | 2 | 29% | 2026-11-12 |
-| 6 | 低级语言与伪代码 | 7 | 2 | 29% | 2026-11-12 |
-| 7 | 问题求解与算法 | 12 | 0 | 0% | — |
+| 1 | 计算机全景 | 4 | 4 | 100% | 2026-11-13 |
+| 2 | 数制与转换 | 6 | 6 | 100% | 2026-11-13 |
+| 3 | 数据表示 | 15 | 8 | 53% | 2026-11-13 |
+| 4 | 门电路 | 6 | 3 | 50% | 2026-11-13 |
+| 5 | 组成部件 | 7 | 2 | 29% | 2026-11-13 |
+| 6 | 低级语言与伪代码 | 7 | 3 | 43% | 2026-11-13 |
+| 7 | 问题求解与算法 | 12 | 1 | 8% | 2026-11-13 |
 | 8 | ADT 与子程序 | 10 | 0 | 0% | — |
 | 9 | OOD 与高级语言 | 7 | 0 | 0% | — |
 | 10 | 操作系统 | 10 | 2 | 20% | 2026-11-12 |
@@ -22,21 +22,21 @@
 
 | 日期 | 题数 | 涉及章 |
 | --- | --- | --- |
+| 2026-11-13 | 10 | 1, 2, 3, 4, 5, 6, 7 |
 | 2026-11-12 | 10 | 1, 2, 3, 5, 6, 10 |
 | 2026-11-11 | 20 | 1, 2, 3, 5, 11 |
 | 2026-11-10 | 20 | 1, 2, 3, 4, 5, 10, 11 |
 | 2026-11-09 | 20 | 1, 2, 3, 4, 10, 11 |
 | 2026-11-08 | 20 | 1, 2, 3, 10, 11 |
 | 2026-11-07 | 20 | 1, 2, 3, 10, 11 |
-| 2026-11-06 | 11 | 1, 2, 3, 10, 11 |
 
 ## 还没考过的考点
 
-- **第 3 章**（8）：`Two's complement subtraction and the 8-bit exam question`、`Excess (biased) exponent encoding`、`ASCII codes and ordering`、`Unicode and variable-length UTF-8`、`Keyword, run-length and Huffman encoding`、`Audio digitization: sampling, quantization, coding`、`Colour depth, image size, bitmap vs vector`、`Video compression: temporal and spatial`
-- **第 4 章**（4）：`Masks: reset, set and toggle`、`Arithmetic shift and overflow`、`Combinational vs sequential circuits and circuit equivalence`、`S-R latch as one bit of memory`
+- **第 3 章**（7）：`Excess (biased) exponent encoding`、`ASCII codes and ordering`、`Unicode and variable-length UTF-8`、`Keyword, run-length and Huffman encoding`、`Audio digitization: sampling, quantization, coding`、`Colour depth, image size, bitmap vs vector`、`Video compression: temporal and spatial`
+- **第 4 章**（3）：`Arithmetic shift and overflow`、`Combinational vs sequential circuits and circuit equivalence`、`S-R latch as one bit of memory`
 - **第 5 章**（5）：`Three buses and their widths`、`Memory cells, byte addressing and address space`、`RAM, ROM, secondary storage and the hierarchy`、`Seek time, latency, access time and transfer rate`、`Four forms of parallelism, pipelining and multicore`
-- **第 6 章**（5）：`Pep/9 virtual computer: PC, IR, A and 64KB`、`Instruction format and immediate vs direct addressing`、`Pseudocode: no grammar rules, six functions`、`Writing a scored pseudocode algorithm`、`Test plans, code coverage and data coverage`
-- **第 7 章**（12）：`Polya's four steps`、`Four phases of solving a problem by computer`、`Algorithm definition, abstract vs concrete steps, top-down design`、`Control structures: count-controlled and event-controlled loops`、`Records vs arrays`、`Sequential search and its two stopping conditions`、`Binary search: precondition, trace and limits`、`Selection sort trace`、`Bubble sort and insertion sort`、`Quicksort: split value and recursion`、`Recursion: base case and general case`、`Information hiding and the three abstractions`
+- **第 6 章**（4）：`Instruction format and immediate vs direct addressing`、`Pseudocode: no grammar rules, six functions`、`Writing a scored pseudocode algorithm`、`Test plans, code coverage and data coverage`
+- **第 7 章**（11）：`Four phases of solving a problem by computer`、`Algorithm definition, abstract vs concrete steps, top-down design`、`Control structures: count-controlled and event-controlled loops`、`Records vs arrays`、`Sequential search and its two stopping conditions`、`Binary search: precondition, trace and limits`、`Selection sort trace`、`Bubble sort and insertion sort`、`Quicksort: split value and recursion`、`Recursion: base case and general case`、`Information hiding and the three abstractions`
 - **第 8 章**（10）：`Abstract data type and the three views`、`Array vs list, and array-based vs linked implementation`、`Stack: LIFO, Push and Pop`、`Queue: FIFO, Enqueue and Dequeue`、`Binary tree and the BST property`、`BST search path and insertion`、`In-order traversal of a BST`、`Graphs: vertices, edges, directed vs undirected`、`DFS with a stack, BFS with a queue`、`Parameters vs arguments, value vs reference`
 - **第 9 章**（7）：`Class, object, fields and methods`、`OOD's four stages, responsibilities and CRC cards`、`Assembler, compiler and interpreter`、`Java Bytecode, the JVM and two kinds of portability`、`Four programming paradigms`、`Encapsulation, inheritance and polymorphism`、`Strong typing, declarations and case sensitivity`
 - **第 10 章**（8）：`Operating system: system software with three roles`、`Logical vs physical address, single contiguous management`、`Partitioned memory, base and bounds registers`、`First fit, best fit and worst fit`、`Paging: page, offset, PMT and physical address`、`Demand paging, virtual memory and thrashing`、`PCB contents and context switching`、`Average turnaround for FCFS, SJN and Round Robin`
