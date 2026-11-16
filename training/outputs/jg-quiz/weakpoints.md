@@ -182,3 +182,34 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 - [ ] 8 `ch5-vonneumann`（存储程序 = 指令也在内存）
 - [x] 9 `ch5-fetch-execute` ✅（11-14）
 - [x] 10 `ch11-three-definitions` ✅（11-18，stage 2）
+## 2026-11-13 · Daily Quiz Day 8（纯单选，35/50）
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 结果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 代际–元件配对 | `ch1-hardware-generations` | A 第四代=LSI | **A** | ✅ **第 6 次终于过了**，换题型（找错/配对）起效 |
+| 2 | 六层里最内层 | `ch1-six-layers` | A 应用层 | **C 信息层** | 从外到内：通信→应用→OS→编程→硬件→信息 |
+| 3 | 16 位串转十六进制 | `ch2-grouping` | E F0AD | **E** | ✅ 中间的 0000 没漏 |
+| 4 | 单精度指数偏移 | `ch3-ieee754-layout` | B 127 | **B** | ✅ 8→127 |
+| 5 | 压缩比 4/18 | `ch3-compression-ratio` | C 0.222 | **C** | ✅ 压缩后÷原始 |
+| 6 | 101 − 62 补码减法 | `ch3-twos-sub` | D 39 | **D** | ✅ 新内容一次过 |
+| 7 | 清零低 3 位的掩码 | `ch4-masks` | D AND 00000111 | **B AND 11111000** | 掩码写反：清位要「低 3 位 = 0」 |
+| 8 | 冯·诺依曼几个部件 | `ch5-vonneumann` | E 四个 | **E** | ✅ |
+| 9 | Pep/9 的 PC 存什么 | `ch6-pep9` | A 正在执行的指令 | **B 下一条指令的地址** | PC 存地址，IR 才是当前指令 |
+| 10 | Polya 最容易漏的一步 | `ch7-polya` | D Look back | **D** | ✅（但题目问法偏主观，见下） |
+
+**用户对 Q10 的质疑是对的**：「学生最容易忽略哪步」属于经验判断，不是定义。
+以后这类题改成可判定问法：**「哪一步是回头检查结果、改进解法？」→ Look back**。
+已写进 `style.md` 的「不出主观问法」一节。
+
+### 状态（11-13）
+
+- [x] 1 `ch1-hardware-generations` ✅（11-16，六次之后）
+- [ ] 2 `ch1-six-layers`（最内层 = 信息）
+- [x] 3 `ch2-grouping` ✅（11-16）
+- [x] 4 `ch3-ieee754-layout` ✅（11-16）
+- [x] 5 `ch3-compression-ratio` ✅（11-16）
+- [x] 6 `ch3-twos-sub` ✅（11-16）
+- [ ] 7 `ch4-masks`（清位掩码写 0）
+- [x] 8 `ch5-vonneumann` ✅（11-16）
+- [ ] 9 `ch6-pep9`（PC vs IR）
+- [x] 10 `ch7-polya` ✅（11-16）

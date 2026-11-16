@@ -126,3 +126,17 @@ pass 1 and after pass 2.
 - 先给数据/伪代码/位串，再问 (1) 结果 (2) 为什么 (3) 改哪一处；
 - 复习时优先挑**他上一轮答错或没答**的 unit；
 - 每天卷末写一行 `Not tested today: ...`，把刻意跳过的考点列出来，避免「以为覆盖了」。
+
+## 6. 不出的问法：主观/经验型（2026-11-13 用户反馈）
+
+用户原话：「最后一题是问学生容易忽略什么吗，可是这种题很主观吧」。对的，这类问法要避免：
+
+| 不要这样问 | 改成这样问 |
+| --- | --- |
+| Which step do students most often skip? | Which step checks whether the answer makes sense? |
+| Which one is the most important? | What does this step produce / guarantee? |
+| Which is the most common mistake? | Which statement is false? |
+| Which is easier?（没有给判据时） | Which is easier, **and why**（必须带判据：位置/索引/复杂度） |
+
+规则：**每道题的正确答案必须能由课件原文或定义唯一确定**，不能靠"经验/习惯"。
+如果只能靠经验判断，就换一个问法，或者把考点换成「这一步做什么」。
