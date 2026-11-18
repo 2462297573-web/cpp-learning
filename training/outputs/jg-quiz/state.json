@@ -12,29 +12,29 @@
                    "theme":  "English paper, course terminology",
                    "mode":  "mcq_only"
                },
-    "day":  10,
-    "last_day":  "2026-11-16",
+    "day":  11,
+    "last_day":  "2026-11-17",
     "next_new_index":  20,
     "chapters_last":  {
-                          "1":  "2026-11-16",
-                          "2":  "2026-11-16",
-                          "3":  "2026-11-16",
+                          "1":  "2026-11-17",
+                          "2":  "2026-11-17",
+                          "3":  "2026-11-17",
                           "10":  "2026-11-15",
-                          "11":  "2026-11-11",
-                          "4":  "2026-11-16",
+                          "11":  "2026-11-17",
+                          "4":  "2026-11-17",
                           "5":  "2026-11-15",
-                          "6":  "2026-11-16",
-                          "7":  "2026-11-16",
+                          "6":  "2026-11-17",
+                          "7":  "2026-11-17",
                           "8":  "2026-11-16"
                       },
     "units":  {
                   "ch1-six-layers":  {
                                          "chapter":  1,
                                          "stage":  1,
-                                         "next_due":  "2026-11-19",
-                                         "last_asked":  "2026-11-16",
-                                         "times":  4,
-                                         "last_result":  "correct",
+                                         "next_due":  "2026-11-18",
+                                         "last_asked":  "2026-11-17",
+                                         "times":  5,
+                                         "last_result":  "pending",
                                          "history":  [
                                                          {
                                                              "d":  "2026-11-07",
@@ -55,6 +55,10 @@
                                                          {
                                                              "d":  "2026-11-16",
                                                              "r":  "correct"
+                                                         },
+                                                         {
+                                                             "d":  "2026-11-17",
+                                                             "r":  "pending"
                                                          }
                                                      ]
                                      },
@@ -144,11 +148,11 @@
                                                },
                   "ch1-software-generations":  {
                                                    "chapter":  1,
-                                                   "stage":  1,
-                                                   "next_due":  "2026-11-16",
-                                                   "last_asked":  "2026-11-15",
-                                                   "times":  2,
-                                                   "last_result":  "unanswered",
+                                                   "stage":  0,
+                                                   "next_due":  "2026-11-18",
+                                                   "last_asked":  "2026-11-17",
+                                                   "times":  3,
+                                                   "last_result":  "pending",
                                                    "history":  [
                                                                    {
                                                                        "d":  "2026-11-07",
@@ -161,16 +165,24 @@
                                                                    {
                                                                        "d":  "2026-11-15",
                                                                        "r":  "unanswered"
+                                                                   },
+                                                                   {
+                                                                       "d":  "2026-11-17",
+                                                                       "r":  "wrong"
+                                                                   },
+                                                                   {
+                                                                       "d":  "2026-11-17",
+                                                                       "r":  "pending"
                                                                    }
                                                                ]
                                                },
                   "ch2-positional-notation":  {
                                                   "chapter":  2,
-                                                  "stage":  1,
-                                                  "next_due":  "2026-11-16",
+                                                  "stage":  2,
+                                                  "next_due":  "2026-11-23",
                                                   "last_asked":  "2026-11-15",
                                                   "times":  2,
-                                                  "last_result":  "unanswered",
+                                                  "last_result":  "correct",
                                                   "history":  [
                                                                   {
                                                                       "d":  "2026-11-09",
@@ -183,6 +195,10 @@
                                                                   {
                                                                       "d":  "2026-11-15",
                                                                       "r":  "unanswered"
+                                                                  },
+                                                                  {
+                                                                      "d":  "2026-11-17",
+                                                                      "r":  "correct"
                                                                   }
                                                               ]
                                               },
@@ -230,11 +246,11 @@
                                        },
                   "ch2-decimal-to-base":  {
                                               "chapter":  2,
-                                              "stage":  1,
-                                              "next_due":  "2026-11-16",
+                                              "stage":  2,
+                                              "next_due":  "2026-11-23",
                                               "last_asked":  "2026-11-15",
                                               "times":  6,
-                                              "last_result":  "unanswered",
+                                              "last_result":  "correct",
                                               "history":  [
                                                               {
                                                                   "d":  "2026-11-06",
@@ -271,6 +287,10 @@
                                                               {
                                                                   "d":  "2026-11-15",
                                                                   "r":  "unanswered"
+                                                              },
+                                                              {
+                                                                  "d":  "2026-11-17",
+                                                                  "r":  "correct"
                                                               }
                                                           ]
                                           },
@@ -349,10 +369,10 @@
                   "ch2-bit-byte-word":  {
                                             "chapter":  2,
                                             "stage":  1,
-                                            "next_due":  "2026-11-13",
-                                            "last_asked":  "2026-11-10",
-                                            "times":  1,
-                                            "last_result":  "correct",
+                                            "next_due":  "2026-11-18",
+                                            "last_asked":  "2026-11-17",
+                                            "times":  2,
+                                            "last_result":  "pending",
                                             "history":  [
                                                             {
                                                                 "d":  "2026-11-10",
@@ -361,6 +381,10 @@
                                                             {
                                                                 "d":  "2026-11-10",
                                                                 "r":  "correct"
+                                                            },
+                                                            {
+                                                                "d":  "2026-11-17",
+                                                                "r":  "pending"
                                                             }
                                                         ]
                                         },
@@ -545,24 +569,28 @@
                   "ch3-excess":  {
                                      "chapter":  3,
                                      "stage":  0,
-                                     "next_due":  "2026-11-17",
-                                     "last_asked":  "2026-11-16",
-                                     "times":  1,
-                                     "last_result":  "wrong",
+                                     "next_due":  "2026-11-18",
+                                     "last_asked":  "2026-11-17",
+                                     "times":  2,
+                                     "last_result":  "pending",
                                      "history":  [
                                                      {
                                                          "d":  "2026-11-16",
                                                          "r":  "wrong"
+                                                     },
+                                                     {
+                                                         "d":  "2026-11-17",
+                                                         "r":  "pending"
                                                      }
                                                  ]
                                  },
                   "ch3-ieee754-encode":  {
                                              "chapter":  3,
                                              "stage":  0,
-                                             "next_due":  "2026-11-17",
-                                             "last_asked":  "2026-11-16",
-                                             "times":  3,
-                                             "last_result":  "wrong",
+                                             "next_due":  "2026-11-18",
+                                             "last_asked":  "2026-11-17",
+                                             "times":  4,
+                                             "last_result":  "pending",
                                              "history":  [
                                                              {
                                                                  "d":  "2026-11-12",
@@ -575,20 +603,28 @@
                                                              {
                                                                  "d":  "2026-11-16",
                                                                  "r":  "wrong"
+                                                             },
+                                                             {
+                                                                 "d":  "2026-11-17",
+                                                                 "r":  "pending"
                                                              }
                                                          ]
                                          },
                   "ch3-ascii":  {
                                     "chapter":  3,
                                     "stage":  0,
-                                    "next_due":  "2026-11-17",
-                                    "last_asked":  "2026-11-16",
-                                    "times":  1,
-                                    "last_result":  "wrong",
+                                    "next_due":  "2026-11-18",
+                                    "last_asked":  "2026-11-17",
+                                    "times":  2,
+                                    "last_result":  "pending",
                                     "history":  [
                                                     {
                                                         "d":  "2026-11-16",
                                                         "r":  "wrong"
+                                                    },
+                                                    {
+                                                        "d":  "2026-11-17",
+                                                        "r":  "pending"
                                                     }
                                                 ]
                                 },
@@ -676,10 +712,10 @@
                   "ch4-masks":  {
                                     "chapter":  4,
                                     "stage":  0,
-                                    "next_due":  "2026-11-17",
-                                    "last_asked":  "2026-11-16",
-                                    "times":  3,
-                                    "last_result":  "wrong",
+                                    "next_due":  "2026-11-18",
+                                    "last_asked":  "2026-11-17",
+                                    "times":  4,
+                                    "last_result":  "pending",
                                     "history":  [
                                                     {
                                                         "d":  "2026-11-13",
@@ -692,6 +728,10 @@
                                                     {
                                                         "d":  "2026-11-16",
                                                         "r":  "wrong"
+                                                    },
+                                                    {
+                                                        "d":  "2026-11-17",
+                                                        "r":  "pending"
                                                     }
                                                 ]
                                 },
@@ -791,10 +831,10 @@
                   "ch5-fetch-execute":  {
                                             "chapter":  5,
                                             "stage":  1,
-                                            "next_due":  "2026-11-16",
+                                            "next_due":  "2026-11-19",
                                             "last_asked":  "2026-11-15",
                                             "times":  2,
-                                            "last_result":  "unanswered",
+                                            "last_result":  "correct",
                                             "history":  [
                                                             {
                                                                 "d":  "2026-11-11",
@@ -807,6 +847,10 @@
                                                             {
                                                                 "d":  "2026-11-15",
                                                                 "r":  "unanswered"
+                                                            },
+                                                            {
+                                                                "d":  "2026-11-17",
+                                                                "r":  "correct"
                                                             }
                                                         ]
                                         },
@@ -890,10 +934,10 @@
                   "ch6-pep9":  {
                                    "chapter":  6,
                                    "stage":  0,
-                                   "next_due":  "2026-11-17",
-                                   "last_asked":  "2026-11-16",
-                                   "times":  3,
-                                   "last_result":  "wrong",
+                                   "next_due":  "2026-11-18",
+                                   "last_asked":  "2026-11-17",
+                                   "times":  4,
+                                   "last_result":  "pending",
                                    "history":  [
                                                    {
                                                        "d":  "2026-11-13",
@@ -906,6 +950,10 @@
                                                    {
                                                        "d":  "2026-11-16",
                                                        "r":  "wrong"
+                                                   },
+                                                   {
+                                                       "d":  "2026-11-17",
+                                                       "r":  "pending"
                                                    }
                                                ]
                                },
@@ -984,14 +1032,18 @@
                   "ch7-phases":  {
                                      "chapter":  7,
                                      "stage":  0,
-                                     "next_due":  "2026-11-17",
-                                     "last_asked":  "2026-11-16",
-                                     "times":  1,
-                                     "last_result":  "wrong",
+                                     "next_due":  "2026-11-18",
+                                     "last_asked":  "2026-11-17",
+                                     "times":  2,
+                                     "last_result":  "pending",
                                      "history":  [
                                                      {
                                                          "d":  "2026-11-16",
                                                          "r":  "wrong"
+                                                     },
+                                                     {
+                                                         "d":  "2026-11-17",
+                                                         "r":  "pending"
                                                      }
                                                  ]
                                  },
@@ -1522,10 +1574,10 @@
                   "ch11-access-modes":  {
                                             "chapter":  11,
                                             "stage":  1,
-                                            "next_due":  "2026-11-13",
-                                            "last_asked":  "2026-11-10",
-                                            "times":  5,
-                                            "last_result":  "correct",
+                                            "next_due":  "2026-11-18",
+                                            "last_asked":  "2026-11-17",
+                                            "times":  6,
+                                            "last_result":  "pending",
                                             "history":  [
                                                             {
                                                                 "d":  "2026-11-06",
@@ -1562,6 +1614,10 @@
                                                             {
                                                                 "d":  "2026-11-10",
                                                                 "r":  "correct"
+                                                            },
+                                                            {
+                                                                "d":  "2026-11-17",
+                                                                "r":  "pending"
                                                             }
                                                         ]
                                         },
@@ -1632,5 +1688,32 @@
                                                           ]
                                           }
               },
-    "pending":  null
+    "pending":  {
+                    "date":  "2026-11-17",
+                    "file":  "daily/2026-11-17.md",
+                    "units":  [
+                                  "ch1-six-layers",
+                                  "ch1-software-generations",
+                                  "ch2-bit-byte-word",
+                                  "ch3-ieee754-encode",
+                                  "ch3-excess",
+                                  "ch3-ascii",
+                                  "ch4-masks",
+                                  "ch6-pep9",
+                                  "ch7-phases",
+                                  "ch11-access-modes"
+                              ],
+                    "answers":  {
+                                    "1":  "A",
+                                    "2":  "E",
+                                    "3":  "C",
+                                    "4":  "D",
+                                    "5":  "B",
+                                    "6":  "A",
+                                    "7":  "E",
+                                    "8":  "C",
+                                    "9":  "D",
+                                    "10":  "B"
+                                }
+                }
 }

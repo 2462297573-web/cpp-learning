@@ -244,3 +244,25 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 - [ ] 8 `ch3-ascii`（7 位=128）
 - [ ] 9 `ch7-phases`（实现→维护）
 - [x] 10 `ch8-adt` ✅（11-19）
+## 补做 · 2026-11-15 的 Day 9（11-17 补交，35/50）
+
+| # | 题（缩写） | unit | 你选的 | 正确 | 结果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Hardware 外面紧挨着谁 | `ch1-six-layers` | A 信息层 | **C 编程层** | 「由外到内」能背，但反向问就串 |
+| 2 | Fortran/COBOL/Lisp 属第几代软件 | `ch1-software-generations` | B 第三代 | **E 第二代** | 高级语言 = 第二代；第三代是系统软件 |
+| 3 | 2025 → 十六进制 | `ch2-decimal-to-base` | D 7E9 | **D** | ✅ 升 stage 2 |
+| 4 | 2102₃ → 十进制 | `ch2-positional-notation` | A 65 | **A** | ✅ 升 stage 2 |
+| 5 | 0.75 的指数域 | `ch3-ieee754-encode` | B 01111110 | **B** | ✅ 这次 +127 走对了（−1+127=126） |
+| 6 | 置 1 右 3 位 | `ch4-masks` | D OR 00000111 | **D** | ✅ |
+| 7 | 哪一步译码 | `ch5-fetch-execute` | B 猜 Decode | **B** | ✅（猜的，不计入升级） |
+| 8 | 机器语言哪个不是特性 | `ch6-machine-language` | D 可移植 | **D** | ✅ |
+| 9 | Pep/9 64KB = ? 字节 | `ch6-pep9` | 空（不会） | **E 65,536** | 64×1024 |
+| 10 | New → Ready 由什么触发 | `ch10-process-states` | C admitted | **C** | ✅ |
+
+**说明**：这套是 11-15 的卷子，补交时 Day 10 已经批过同一批考点，所以只有
+`ch2-decimal-to-base`、`ch2-positional-notation`、`ch1-software-generations`、`ch5-fetch-execute`
+这四个按本次答案更新了状态，其余沿用 Day 10 的判定。
+
+**两个真问题**：
+1. **六层「反向问」**（外面是谁 / 里面是谁）——正向背得出来，反向要重新数；
+2. **软件五代**：高级语言是**第二代**，别和「第三代 = 系统软件」混。
