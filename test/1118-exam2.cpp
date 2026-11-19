@@ -2,6 +2,7 @@
 using namespace std;
 
 
+
 class Counter{
     int count;
     static int total;
@@ -20,7 +21,6 @@ class Counter{
 
 };
 int Counter::total=0;
-
 
 int main(){
     Counter a, b;
