@@ -1,4 +1,5 @@
 #include "Student.h" // 老板需要看说明书
+#include <limits>    // numeric_limits 在这里（教学补充）
 
 int main() {
      // 核心改变：使用字典
