@@ -19,16 +19,16 @@ void Student::printInfo() const {
 }
 
 // 下面是独立函数的实现（不需要加 Student::）
-void saveToFile(const unordered_map<string, Student>& students) {
-    ofstream out("StudentAccount.txt");
+void saveToFile(const unordered_map<string, Student>& students,const string& path) {
+    ofstream out(path);
     if (!out) return;
     for (const auto& pair : students) {
         out << pair.second.getName() << " " << pair.second.getAge() << " " << pair.second.getScore() << endl;
     }
 }
 
-void loadFromFile(unordered_map<string, Student>& students) {
-    ifstream in("StudentAccount.txt");
+void loadFromFile(unordered_map<string, Student>& students,const string& path) {
+    ifstream in(path);
     if (!in) return;
     string name; int age; double score;
     while (in >> name >> age >> score) {

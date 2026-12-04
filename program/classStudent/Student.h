@@ -21,8 +21,9 @@ public:
 };
 
 // 独立函数的声明
-void saveToFile(const unordered_map<string, Student>& students);
-void loadFromFile(unordered_map<string, Student>& students);
+void saveToFile(const unordered_map<string,Student>& students,const string& path="StudentAccount.txt");
+
+void loadFromFile(unordered_map<string, Student>& students,const string& path="StudentAccount.txt");
 void findInfo(const unordered_map<string, Student>& students);
 void deleteInfo(unordered_map<string, Student>& students);
 void printAllStudents(const unordered_map<string, Student>& students);

@@ -1,8 +1,8 @@
 # 计概每日一题 · 覆盖率看板
 
-> 自动生成，别手改。更新于 **2026-11-20** · 已出到 **Day 13**。
+> 自动生成，别手改。更新于 **2026-12-04** · 已出到 **Day 13**。
 
-**总览**　考点 94 个 · 已考 **39**（41.5%） · stage ≥ 3（能长期记住）**0** · 今天到期 26 个
+**总览**　考点 124 个 · 已考 **39**（31.5%） · stage ≥ 3（能长期记住）**0** · 今天到期 39 个
 
 | 章 | 内容 | 考点数 | 考过 | 覆盖率 | 上次出题 |
 | --- | --- | --- | --- | --- | --- |
@@ -17,6 +17,11 @@
 | 9 | OOD 与高级语言 | 7 | 1 | 14% | 2026-11-20 |
 | 10 | 操作系统 | 10 | 2 | 20% | 2026-11-20 |
 | 11 | 文件系统与目录 | 10 | 2 | 20% | 2026-11-17 |
+| 12 | 信息系统 | 5 | 0 | 0% | — |
+| 13 | 人工智能 | 5 | 0 | 0% | — |
+| 14 | 模拟与图形 | 4 | 0 | 0% | — |
+| 15 | 网络 | 5 | 0 | 0% | — |
+| 16 | 万维网 | 11 | 0 | 0% | — |
 
 ## 最近出过的七天
 
@@ -41,3 +46,8 @@
 - **第 9 章**（6）：`OOD's four stages, responsibilities and CRC cards`、`Assembler, compiler and interpreter`、`Java Bytecode, the JVM and two kinds of portability`、`Four programming paradigms`、`Encapsulation, inheritance and polymorphism`、`Strong typing, declarations and case sensitivity`
 - **第 10 章**（8）：`Operating system: system software with three roles`、`Logical vs physical address, single contiguous management`、`Partitioned memory, base and bounds registers`、`First fit, best fit and worst fit`、`Paging: page, offset, PMT and physical address`、`Demand paging, virtual memory and thrashing`、`PCB contents and context switching`、`Average turnaround for FCFS, SJN and Round Robin`
 - **第 11 章**（8）：`Text vs binary files and what an extension proves`、`File operations and the file pointer`、`File protection and least privilege`、`UNIX owner/group/others and permission digits`、`Directory tree, root, parent and child`、`Absolute vs relative paths, . and ..`、`Disk scheduling basics and FCFS`、`SSTF and SCAN`
+- **第 12 章**（5）：`Data versus information`、`Spreadsheet formulas, references and what-if analysis`、`Database management system versus plain files`、`Relational model, primary key and foreign key`、`Basic SQL query structure`
+- **第 13 章**（5）：`The Turing test`、`Knowledge representation and semantic networks`、`Expert systems: knowledge base and inference engine`、`Neural networks and training`、`Natural language processing and robotics`
+- **第 14 章**（4）：`Why simulate`、`Continuous versus discrete simulation`、`Queueing simulation`、`CAD, animation and visualization`
+- **第 15 章**（5）：`Network nodes, links and topologies`、`The seven OSI layers`、`TCP/IP and packets`、`IP addresses and DNS`、`Wireless networks`
+- **第 16 章**（11）：`Hypertext and hypermedia`、`HTML structure and tags`、`URL structure and HTTP`、`Static versus dynamic web pages`、`How search engines work`、`HTML content versus CSS style`、`Cookies and web analytics`、`HTML5 semantic elements`、`XML, DTD and XSL`、`Java applets versus JSP`、`Social networks and six degrees`

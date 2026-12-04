@@ -1,1497 +1,2329 @@
 [
-  {
-    "id": "ch1-six-layers",
-    "chapter": 1,
-    "title_en": "Six layers of a computing system",
-    "title_zh": "计算机系统的六层",
-    "scope": "Name the six layers from the outside in and explain why an outer layer only needs the interface of the layer beneath it.",
-    "qtypes": ["mcq", "order", "shortanswer"],
-    "must_test": [
-      "Outside in: Communications → Applications → Operating systems → Programming → Hardware → Information",
-      "Hardware = the physical elements of a computing system, software = the programs that provide the instructions",
-      "Swapping a graphics card (layer 5) needs no change to an application (layer 2) because only the interface is used"
-    ],
-    "trap": "Drawing the six layers side by side, putting Hardware at the top, or forgetting that Information is the innermost layer.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch1-abstraction",
-    "chapter": 1,
-    "title_en": "Abstraction as a mental model that removes detail",
-    "title_zh": "抽象",
-    "scope": "Define abstraction in the lecturer's wording and identify it in the car-engine and cout examples.",
-    "qtypes": ["mcq", "shortanswer", "truefalse"],
-    "must_test": [
-      "Abstraction = a mental model that removes complex details",
-      "Slide 6 flags it as \"a key concept\", and it is idea 2 of the seven big ideas",
-      "The abstraction view of a car is steering wheel, accelerator and brake - you can drive without knowing the engine"
-    ],
-    "trap": "Defining abstraction as \"hiding all the data\" or as \"writing functions\" instead of keeping a simple interface while removing detail.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch1-hardware-generations",
-    "chapter": 1,
-    "title_en": "Hardware generations and the shift from sequential to direct access",
-    "title_zh": "硬件五代与存储介质",
-    "scope": "Match each hardware generation with its key component and state what magnetic disks added over magnetic tape.",
-    "qtypes": ["mcq", "fillblank", "shortanswer"],
-    "must_test": [
-      "1st 1951-1959 vacuum tubes, 2nd 1959-1965 transistors, 3rd 1965-1971 integrated circuits, 4th 1971- large-scale integration",
-      "1st-gen memory was the magnetic drum, secondary storage was punched cards then magnetic tape (sequential only)",
-      "2nd-gen magnetic cores and magnetic disks gave direct (random) access"
-    ],
-    "trap": "Swapping the transistor and integrated-circuit generations, or claiming magnetic tape allows direct access.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch1-software-generations",
-    "chapter": 1,
-    "title_en": "Software generations and the two programmer roles",
-    "title_zh": "软件五代与程序员分工",
-    "scope": "Place machine language, assembly language and high-level languages in the five software generations and tell systems programmers from applications programmers.",
-    "qtypes": ["mcq", "order", "shortanswer"],
-    "must_test": [
-      "1st gen 1951-1959: machine language, then assembly language with mnemonics converted by a translator",
-      "2nd gen 1959-1965 high-level languages (Fortran, COBOL, Lisp), 3rd gen 1965-1971 systems software",
-      "Systems programmer builds tools, applications programmer uses tools"
-    ],
-    "trap": "Saying a compiler translates assembly language, or placing high-level languages before assembly language.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch2-positional-notation",
-    "chapter": 2,
-    "title_en": "Positional notation and expansion by weights",
-    "title_zh": "位置记数法与按权展开",
-    "scope": "Convert an R-base numeral to decimal by expanding each digit times R to its position power.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "Value = d(n) × R^(n-1) + … + d2 × R^1 + d1 × R^0",
-      "Octal 642 = 6×8² + 4×8¹ + 2 = 384 + 32 + 2 = 418",
-      "Hex DEF = 13×16² + 14×16¹ + 15 = 3328 + 224 + 15 = 3567",
-      "642 read in base 13 = 6×169 + 4×13 + 2 = 1068"
-    ],
-    "trap": "Reading D, E, F as letters instead of 13, 14, 15, which ruins the whole expansion.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch2-legal-digits",
-    "chapter": 2,
-    "title_en": "Legal digits of a base",
-    "title_zh": "进制的合法数字",
-    "scope": "Given a digit string, state the smallest base it can belong to.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A base-R numeral may only use digits 0 to R-1",
-      "122 needs base at least 3, 198 needs base at least 10, 178 needs base at least 9",
-      "G1A4 needs base at least 17 because G is the 17th symbol (A = 10)"
-    ],
-    "trap": "Calling 178 octal because an 8 appears - every digit must be strictly less than the base.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch2-decimal-to-base",
-    "chapter": 2,
-    "title_en": "Decimal to base R by repeated division",
-    "title_zh": "十进制转 R 进制（除基取余）",
-    "scope": "Convert a decimal integer to base R, dividing repeatedly and reading the remainders bottom-up.",
-    "qtypes": ["calculate", "spoterror"],
-    "must_test": [
-      "Divide by the base, record the remainder, stop at quotient 0, read remainders bottom-up",
-      "1988 → 3704 octal via 1988÷8=248 r4, 248÷8=31 r0, 31÷8=3 r7, 3÷8=0 r3",
-      "3567 → DEF in hex with remainders 15 (F), 14 (E), 13 (D)"
-    ],
-    "trap": "Reading the remainders top-down, which turns 3704 into 4073.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch2-fraction-to-base",
-    "chapter": 2,
-    "title_en": "Fractional part by repeated multiplication",
-    "title_zh": "乘基取整",
-    "scope": "Convert a decimal fraction to base 2 and explain why the expansion often never terminates in the machine.",
-    "qtypes": ["calculate", "fillblank"],
-    "must_test": [
-      "Multiply the fraction by the base, take the integer part, repeat until the fraction reaches 0 or the required precision",
-      "0.243 × 2 gives integer parts 0, 0, 1, 1, 1, 1 … so 0.243 ≈ 0.001111…",
-      "The width of the storage unit limits binary precision - the tail is truncated, which is where floating-point error comes from"
-    ],
-    "trap": "Using divide-and-read-remainders on the fractional part instead of multiply-and-read-integer-parts.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch2-grouping",
-    "chapter": 2,
-    "title_en": "Regrouping bits for octal and hex",
-    "title_zh": "二进制 ↔ 八进制 / 十六进制（3 位 / 4 位分组）",
-    "scope": "Convert between binary and octal or hex by regrouping 3 or 4 bits from the right, without going through decimal.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "8 = 2³ so one octal digit is 3 bits, 16 = 2⁴ so one hex digit is 4 bits",
-      "10101011 → 10 101 011 = 253 octal",
-      "10101011 → 1010 1011 = AB hex"
-    ],
-    "trap": "Grouping from the left, or using 4-bit groups when converting to octal.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch2-bit-byte-word",
-    "chapter": 2,
-    "title_en": "bit, byte, word and word length",
-    "title_zh": "bit、byte 与字长",
-    "scope": "State how many bits a byte has and explain what a 32-bit or 64-bit machine means.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "1 byte = 8 bits",
-      "Low voltage = 0, high voltage = 1",
-      "Word length = the number of bits in a word, so \"32-bit machine\" means a 32-bit word",
-      "int is normally 4 bytes = 32 bits, giving about ±2.1 billion"
-    ],
-    "trap": "Treating a word as always 8 bits, or confusing word length with address width.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch3-bit-pattern",
-    "chapter": 3,
-    "title_en": "Bit patterns, analog vs digital, and digitizing",
-    "title_zh": "位模式、模拟与数字",
-    "scope": "Explain why one bit string can be a number, a character or a pixel, and why digitizing is needed.",
-    "qtypes": ["shortanswer", "mcq", "truefalse"],
-    "must_test": [
-      "All data (numbers, text, images, audio, video) must be encoded into a bit pattern before it is stored",
-      "0101100101 has no meaning until an interpretation is supplied - the program supplies it",
-      "Analog is continuous, digital is discrete, and digitize = cut the data into pieces and represent each piece",
-      "Both signal kinds attenuate, but a digital signal can be reclocked and reshaped while analog distortion cannot be undone"
-    ],
-    "trap": "Saying the bit pattern itself carries a type, or that digital signals never attenuate.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch3-bit-capacity",
-    "chapter": 3,
-    "title_en": "Capacity units and how many values n bits give",
-    "title_zh": "容量单位与 2ⁿ",
-    "scope": "Use powers of two for bit, byte, KB, MB and GB, and work out how many bits a given number of distinct values needs.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "1 byte = 8 bits, KB = 2^10 = 1024 B, MB = 2^20, GB = 2^30, TB = 2^40",
-      "n bits give exactly 2ⁿ distinct values, so 8 bits give 256",
-      "32 values need 5 bits, and 100 values need 7 bits because 2⁶ = 64 is too few and 2⁷ = 128 is enough"
-    ],
-    "trap": "Using 1000 instead of 1024 for a kilobyte, or answering 6 bits for 100 values.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-compression-ratio",
-    "chapter": 3,
-    "title_en": "Compression ratio, lossy and lossless",
-    "title_zh": "压缩比与有损 / 无损",
-    "scope": "Compute a compression ratio and classify a method or format as lossy or lossless.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "Compression ratio = compressed size ÷ original size, so the smaller the number the harder the compression",
-      "Keyword-encoding example 596 / 656 = 0.9085",
-      "Lossless: PNG, GIF, ZIP, lossy: JPEG, MP3",
-      "Huffman example 4 bytes vs 18 bytes = 0.222"
-    ],
-    "trap": "Computing original ÷ compressed, which makes a stronger compression look like a larger number.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-twos-complement",
-    "chapter": 3,
-    "title_en": "Sign-magnitude, one's complement, two's complement",
-    "title_zh": "原码、反码、补码",
-    "scope": "Write the three negative-number forms of a given true value at a fixed word length.",
-    "qtypes": ["calculate", "fillblank"],
-    "must_test": [
-      "For positive numbers all three forms are identical",
-      "−11111 at 8 bits: 原码 1 0011111, 反码 1 1100000, 补码 1 1100001",
-      "The two's complement of 10110110 is 11001010",
-      "Rule for negatives: sign bit unchanged, invert the rest, add 1 to the last bit"
-    ],
-    "trap": "Inverting the sign bit together with the magnitude, or forgetting the final +1.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-twos-add",
-    "chapter": 3,
-    "title_en": "Two's complement addition and overflow",
-    "title_zh": "补码加法与溢出判断",
-    "scope": "Add two two's complement values and decide whether the 8-bit result overflowed.",
-    "qtypes": ["calculate", "truefalse"],
-    "must_test": [
-      "+24 + (−17) = 00011000 + 11101111 = 00000111 = +7, carry out discarded",
-      "+127 + (+3) = 01111111 + 00000011 = 10000010, which is −126",
-      "The 8-bit two's complement range is −128 to +127",
-      "Overflow iff two positives give a negative or two negatives give a positive"
-    ],
-    "trap": "Reading 10000010 as +130 instead of calling it overflow, or keeping the carry-out bit.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch3-twos-sub",
-    "chapter": 3,
-    "title_en": "Two's complement subtraction and the 8-bit exam question",
-    "title_zh": "补码减法与真题",
-    "scope": "Turn a subtraction into adding the negated value and evaluate the lecturer's three-part 8-bit exercise.",
-    "qtypes": ["calculate", "spoterror"],
-    "must_test": [
-      "101 − 62 = 01100101 + 11000010 = 00100111 = 39",
-      "125 + 77 = 01111101 + 01001101 = 11001010 → overflow, since 202 > 127",
-      "−30 + 70 = 11100010 + 01000110 = 00101000 = 40",
-      "−38 − 16 = 11011010 + 11110000 = 11001010 = −54"
-    ],
-    "trap": "Accepting 11001010 in part (1) because it decodes to −54 - legality depends on whether the true result fits −128 to +127, not on the bits.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch3-ieee754-layout",
-    "chapter": 3,
-    "title_en": "IEEE 754 field layout",
-    "title_zh": "IEEE 754 字段布局",
-    "scope": "Give the exact field widths of single and double precision and say what each field stores.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Single: 1 sign + 8 exponent + 23 mantissa = 32 bits, excess_127",
-      "Double: 1 sign + 11 exponent + 52 mantissa = 64 bits, excess_1023",
-      "After normalisation the digit before the radix point is always 1 and is not stored",
-      "The mantissa field holds only the bits after the radix point"
-    ],
-    "trap": "Storing the leading 1 in the mantissa, or swapping the 8-bit and 11-bit exponent widths.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch3-excess",
-    "chapter": 3,
-    "title_en": "Excess (biased) exponent encoding",
-    "title_zh": "余码（偏移码）",
-    "scope": "Encode and decode a signed exponent with excess_127.",
-    "qtypes": ["calculate", "spoterror"],
-    "must_test": [
-      "Excess code = integer value + magic number, then convert to binary",
-      "8-bit excess with magic 127 covers −127 to +128, magic 128 covers −128 to +127",
-      "+25 with excess_127 = 25 + 127 = 152 = 1001 1000",
-      "−25 with excess_127 = −25 + 127 = 102 = 0110 0110"
-    ],
-    "trap": "Forgetting to add 127 before converting, or memorising the slide's printed −25 row, which is a typo.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-ieee754-encode",
-    "chapter": 3,
-    "title_en": "Decimal real to IEEE 754 single precision in five steps",
-    "title_zh": "十进制实数转单精度（五步法）",
-    "scope": "Encode a decimal real such as 5.75 or 54.25 into single precision, showing S, E and M.",
-    "qtypes": ["calculate", "spoterror"],
-    "must_test": [
-      "5.75 = 101.11 = 1.0111 × 2², so S = 0 and E = 2 + 127 = 129 = 10000001",
-      "5.75 → 0 10000001 01110000000000000000000 (mantissa 0111 padded with 19 zeros)",
-      "54.25 = 110110.01 = 1.1011001 × 2⁵, so E = 5 + 127 = 132 = 10000100",
-      "54.25 mantissa = 10110010000000000000000"
-    ],
-    "trap": "Padding the mantissa on the left or to fewer than 23 bits, which silently changes the value.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch3-ascii",
-    "chapter": 3,
-    "title_en": "ASCII codes and ordering",
-    "title_zh": "ASCII 编码",
-    "scope": "Recall the ASCII codes for 0, A, a, space, CR and LF and apply the ordering rule.",
-    "qtypes": ["fillblank", "mcq"],
-    "must_test": [
-      "ASCII is 7 bits and 128 characters (95 printable + 33 control), extended ASCII is 8 bits and 256",
-      "\"0\" = 30H, \"A\" = 41H, \"a\" = 61H, space = 20H, CR = 0DH, LF = 0AH",
-      "Uppercase is 32 (20H) less than lowercase",
-      "Ordering is digits 0-9 < A-Z < a-z, each run incrementing by 1"
-    ],
-    "trap": "Reversing the case relation and claiming \"a\" is smaller than \"A\", or treating the first 32 codes as printable.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-unicode-utf8",
-    "chapter": 3,
-    "title_en": "Unicode and variable-length UTF-8",
-    "title_zh": "Unicode 与 UTF-8",
-    "scope": "Apply the UTF-8 length rules and encode a character such as 汉.",
-    "qtypes": ["calculate", "shortanswer"],
-    "must_test": [
-      "UTF-8 is variable length in bytes: 0000-007F 1 byte, 0080-07FF 2, 0800-FFFF 3, 10000-10FFFF 4",
-      "汉 = U+6C49 lies in 0800-FFFF, so it takes 3 bytes: E6 B1 89",
-      "A 16-bit Unicode mapping holds 65536 characters, and its first 256 equal extended ASCII",
-      "In UTF-8 an English letter is 1 byte and a Chinese character is 3 bytes"
-    ],
-    "trap": "Assuming a Chinese character takes 2 bytes because Unicode is 16-bit.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch3-text-compression",
-    "chapter": 3,
-    "title_en": "Keyword, run-length and Huffman encoding",
-    "title_zh": "关键词编码、游程编码与 Huffman",
-    "scope": "Apply keyword and run-length encoding to a string and say which scheme suits which data.",
-    "qtypes": ["calculate", "shortanswer"],
-    "must_test": [
-      "Keyword encoding: # = the, $ = that, ~ = their, + = and, and 656 characters become 596",
-      "RLE writes marker + value + count, so bbbbbbbbjjjkllqqqqqq+++++ becomes *b8jjjkll*q6*+5 with ratio 15/25 = 0.6",
-      "j and l stay unencoded because a run of one would grow longer",
-      "Huffman gives frequent characters shorter codes and is a prefix code: ballboard is 4 bytes vs 18 bytes in Unicode, ratio ≈ 0.222"
-    ],
-    "trap": "Run-length-encoding single characters, which lengthens the data, or calling Huffman lossy.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch3-audio",
-    "chapter": 3,
-    "title_en": "Audio digitization: sampling, quantization, coding",
-    "title_zh": "音频数字化",
-    "scope": "Put the three audio steps in order, read the sample-and-quantize example, and say why MP3 is lossy.",
-    "qtypes": ["order", "mcq", "shortanswer"],
-    "must_test": [
-      "Order: sampling → quantization → coding",
-      "Samples 4 6 5 4 3 4 quantized into 0-63 and coded as 4 → 000 100, 6 → 000 110",
-      "About 40,000 samples per second already reproduces reasonably good sound",
-      "MP3 = MPEG-2 audio layer 3: drop frequencies the ear cannot perceive, then apply Huffman - mainly lossy"
-    ],
-    "trap": "Swapping sampling and quantization, or calling MP3 lossless because it uses Huffman inside.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-image",
-    "chapter": 3,
-    "title_en": "Colour depth, image size, bitmap vs vector",
-    "title_zh": "颜色深度、图像大小与位图 / 矢量图",
-    "scope": "Compute the raw size of an uncompressed image and choose between a bitmap and a vector representation.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "HiColor = 16 bits (RGB 5+5+5), TrueColor = 24 bits (RGB 8+8+8), and 24-bit gives 2²⁴ = 16,777,216 colours",
-      "Bytes = pixel count × colour depth ÷ 8, so 640 × 480 at 24 bits = 640×480×24÷8 = 921,600 B ≈ 900 KB",
-      "BMP suits run-length encoding, GIF is indexed (≤256 colours) with animation, PNG is lossless without animation, JPEG is lossy",
-      "Vector stores geometry as formulas (a circle is centre plus radius) and scales without loss, bitmap stores pixels and distorts"
-    ],
-    "trap": "Forgetting to divide by 8, which makes the answer eight times too large.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch3-video",
-    "chapter": 3,
-    "title_en": "Video compression: temporal and spatial",
-    "title_zh": "视频压缩",
-    "scope": "Explain what a codec is and distinguish temporal from spatial compression.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Video = frames ordered in time, and codec = COmpressor/DEcompressor",
-      "Almost all video codecs use lossy compression",
-      "Temporal compression works between frames and stores only what changed, spatial compression works inside one frame",
-      "30 frames per second of true colour is hundreds of MB per second"
-    ],
-    "trap": "Swapping temporal and spatial compression.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch4-gates",
-    "chapter": 4,
-    "title_en": "Six gates and their truth tables",
-    "title_zh": "六种门与真值表",
-    "scope": "Give the truth table of NOT, AND, OR, XOR, NAND and NOR and translate between a Boolean expression, a logic diagram and a truth table.",
-    "qtypes": ["mcq", "fillblank", "draw"],
-    "must_test": [
-      "AND outputs 1 only when all inputs are 1, OR outputs 0 only when all inputs are 0",
-      "XOR outputs 1 when the inputs differ, NAND is NOT AND (all 1s give 0), NOR is NOT OR (all 0s give 1)",
-      "A three-input gate has 2³ = 8 truth-table rows",
-      "Three ways to describe a circuit: Boolean expression, logic diagram, truth table"
-    ],
-    "trap": "Confusing XOR with OR on the 1,1 row, where OR gives 1 and XOR gives 0.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch4-masks",
-    "chapter": 4,
-    "title_en": "Masks: reset, set and toggle",
-    "title_zh": "三种掩码：复位、置位、反转",
-    "scope": "Build the 8-bit mask that clears, sets or toggles given bits and identify which operation produced a given result.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "Clear with AND 0, set with OR 1, toggle with XOR 1",
-      "To reset the rightmost 3 bits the mask is 11111000",
-      "To set or to toggle the rightmost 3 bits the mask is 00000111",
-      "00110101 applied to 10100110 giving 10010011 is XOR"
-    ],
-    "trap": "Believing the clear-mask and the set-mask are identical, or using OR to clear bits.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch4-shift",
-    "chapter": 4,
-    "title_en": "Arithmetic shift and overflow",
-    "title_zh": "算术移位与溢出",
-    "scope": "Shift a two's complement value left or right and decide from the sign bit whether it overflowed.",
-    "qtypes": ["calculate", "truefalse"],
-    "must_test": [
-      "Arithmetic left shift moves all bits left, drops the leftmost bit and enters 0 on the right",
-      "Left shift by 1 is about ×2, arithmetic right shift by 1 is about ÷2 and fills the sign bit",
-      "If the new sign bit differs from the old one the result overflowed, so 01010000 shifted left overflows",
-      "The same bit string can be a dropped bit (garbage) or a real negative number"
-    ],
-    "trap": "Shifting right with a 0 fill on a negative value instead of copying the sign bit.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch4-combinational-sequential",
-    "chapter": 4,
-    "title_en": "Combinational vs sequential circuits and circuit equivalence",
-    "title_zh": "组合电路与时序电路",
-    "scope": "Say whether a circuit's output depends only on the current inputs, and simplify with Boolean algebra.",
-    "qtypes": ["mcq", "spoterror", "shortanswer"],
-    "must_test": [
-      "Combinational output depends only on current inputs, sequential also depends on the circuit's present state because outputs feed back to inputs",
-      "A(B + C) = AB + AC, while slide 45 prints AB + BC, which is the typo",
-      "Equivalent circuits give the same output for the same inputs but can cost very different numbers of gates",
-      "A 3-control-line multiplexer selects among 2³ = 8 data inputs"
-    ],
-    "trap": "Copying the slide's A(B + C) = AB + BC, or calling an adder a sequential circuit.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch4-adders",
-    "chapter": 4,
-    "title_en": "Half adder and full adder",
-    "title_zh": "半加器与全加器",
-    "scope": "Give the sum and carry equations of a half adder and explain what the full adder adds.",
-    "qtypes": ["mcq", "fillblank", "draw"],
-    "must_test": [
-      "Half adder: sum = A ⊕ B and carry = A · B, i.e. one XOR plus one AND",
-      "Half-adder truth table: 1 + 1 gives sum 0 and carry 1",
-      "The full adder also takes the carry-in from the lower bit, so it has three inputs",
-      "Chaining n full adders gives an n-bit adder"
-    ],
-    "trap": "Thinking the half adder can be chained directly for multi-bit addition, which ignores the carry-in.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch4-sr-latch",
-    "chapter": 4,
-    "title_en": "S-R latch as one bit of memory",
-    "title_zh": "S-R 锁存器",
-    "scope": "Explain how a circuit with feedback can hold one bit, and state the condition that must not occur.",
-    "qtypes": ["shortanswer", "mcq"],
-    "must_test": [
-      "The S-R latch stores 1 binary digit, and its output X is fed back to its input, which makes it sequential",
-      "Outputs X and Y are always complementary, with X = 1 meaning a stored 1",
-      "S and R must not both be 0",
-      "This is the physical starting point of memory, hence of RAM and registers"
-    ],
-    "trap": "Treating the latch as combinational, or ignoring the S = R = 0 restriction.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-vonneumann",
-    "chapter": 5,
-    "title_en": "von Neumann architecture and the stored-program concept",
-    "title_zh": "冯·诺依曼结构与存储程序概念",
-    "scope": "List the four components and the two key ideas of the von Neumann machine.",
-    "qtypes": ["mcq", "shortanswer", "fillblank"],
-    "must_test": [
-      "Four components: ALU, control unit, memory, input/output",
-      "Two ideas: the stored program (instructions and data both live in memory) and sequential instruction execution",
-      "CPU = ALU + control unit, with memory and I/O completing the three subsystems",
-      "Before this, programs were loaded by wiring plugs, switches or punched cards"
-    ],
-    "trap": "Naming \"CPU + memory + I/O\" as four components, or forgetting that instructions are stored as data.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch5-fetch-execute",
-    "chapter": 5,
-    "title_en": "Fetch-decode-execute cycle, PC and IR",
-    "title_zh": "取指—译码—执行周期",
-    "scope": "Order the four steps of the cycle and say what PC and IR hold.",
-    "qtypes": ["order", "mcq", "shortanswer"],
-    "must_test": [
-      "Fetch → Decode → Get data → Execute, then back to fetch",
-      "PC holds the address of the next instruction, IR holds the instruction currently executing",
-      "A jump (if / for) is physically a change to PC",
-      "The cycle never stops while the machine is on"
-    ],
-    "trap": "Saying PC holds the current instruction, or placing Execute before Decode.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-buses",
-    "chapter": 5,
-    "title_en": "Three buses and their widths",
-    "title_zh": "三条总线与字长",
-    "scope": "Name the three buses, say what determines each width, and what an \"N-bit processor\" can mean.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Data bus carries data and its width equals the word length",
-      "Address bus carries addresses and its width equals the number of address bits",
-      "Control bus carries control signals, its width following the number of control instructions",
-      "\"N-bit\" may mean N-bit general registers, ALU, address or data bus"
-    ],
-    "trap": "Saying the address bus width is the word length, which is the data bus.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-memory-address",
-    "chapter": 5,
-    "title_en": "Memory cells, byte addressing and address space",
-    "title_zh": "内存单元、按字节寻址与地址空间",
-    "scope": "Compute an address space from memory size and explain why address width caps memory.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "Memory is a set of cells, each with a unique physical address",
-      "Byte-addressable means one address covers one byte, which is what most computers do",
-      "2⁸ bytes with 1-byte addressing gives addresses 0 to 255, so 8 address bits",
-      "A 32-bit address reaches 4GB"
-    ],
-    "trap": "Numbering a 256-cell space 1 to 256 instead of 0 to 255.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-storage-hierarchy",
-    "chapter": 5,
-    "title_en": "RAM, ROM, secondary storage and the hierarchy",
-    "title_zh": "RAM、ROM 与存储层次",
-    "scope": "Contrast RAM with ROM and place register, cache, main memory and disk on the speed/size/cost ladder.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "RAM is readable and writable but volatile, ROM is read-only and nonvolatile",
-      "Four secondary storage types: magnetic tape (sequential only), magnetic disk, optical disk (CD/DVD/Blu-ray), flash memory",
-      "Hierarchy: registers fastest/smallest/dearest → cache → main memory → disk slowest/largest/cheapest",
-      "In the lecturer's two choice questions cache is fastest and the hard disk has the largest capacity"
-    ],
-    "trap": "Calling ROM volatile, or saying cache is larger than main memory.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-disk-times",
-    "chapter": 5,
-    "title_en": "Seek time, latency, access time and transfer rate",
-    "title_zh": "磁盘的四个时间",
-    "scope": "Break disk access time into its parts and order them correctly.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "Seek time = moving the head to the right track, latency = waiting for the sector to rotate under the head",
-      "Access time = seek time + latency",
-      "Transfer rate = the rate data moves from disk to memory",
-      "CD 1× = 150KB/s and DVD 1× = 1350KB/s, and magnetic tape can only be accessed sequentially"
-    ],
-    "trap": "Adding transfer rate into access time, or swapping seek and latency.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch5-parallel",
-    "chapter": 5,
-    "title_en": "Four forms of parallelism, pipelining and multicore",
-    "title_zh": "并行四种形式、流水线与多核",
-    "scope": "Order the four levels of parallelism and explain why multicore replaced ever-higher clock rates.",
-    "qtypes": ["order", "mcq", "shortanswer"],
-    "must_test": [
-      "Four forms, smallest to largest: bit-level → instruction-level → data-level → task-level",
-      "Bit-level means a wider word (8 to 64 bits), instruction-level means pipelining and superscalar",
-      "Pipelining overlaps stages so several instructions are in flight, but each stage is still serial internally",
-      "Clock rate and power are exponentially related, so cooling cannot fix the heat - hence multiple cores"
-    ],
-    "trap": "Putting data-level before instruction-level, or claiming pipelining removes the need for multiple cores.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch6-machine-language",
-    "chapter": 6,
-    "title_en": "Machine language and its three properties",
-    "title_zh": "机器语言",
-    "scope": "State the definition of machine language and its three properties.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "Machine language is instructions encoded in binary and built into the hardware of a particular computer",
-      "Each processor family has its own instruction set, so x86 instructions do not run on ARM",
-      "The CPU's digital logic recognises the binary encoding directly, with no translator",
-      "One machine instruction does one very low-level thing, such as loading a value into the accumulator"
-    ],
-    "trap": "Claiming machine language is portable across CPUs, or that a translator is needed to run it.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch6-pep9",
-    "chapter": 6,
-    "title_en": "Pep/9 virtual computer: PC, IR, A and 64KB",
-    "title_zh": "Pep/9 虚拟机",
-    "scope": "Name what PC, IR and A hold in Pep/9 and give its memory size correctly.",
-    "qtypes": ["mcq", "fillblank", "spoterror"],
-    "must_test": [
-      "PC = address of the next instruction, IR = copy of the instruction being executed, A = accumulator holding operands and results",
-      "Pep/9 is Warford's virtual computer with 40 machine instructions",
-      "Main memory is 64KB with one byte per cell, and 64KB = 64 × 1024 = 65,536 bytes",
-      "The slide's \"65,636 bytes\" is a typo"
-    ],
-    "trap": "Quoting 65,636 bytes from the slide, or saying IR holds the next instruction.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch6-addressing",
-    "chapter": 6,
-    "title_en": "Instruction format and immediate vs direct addressing",
-    "title_zh": "指令格式与立即寻址 / 直接寻址",
-    "scope": "Split an instruction into its three parts and say whether the operand field is a value or an address.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Three parts: operation code, register specifier, addressing-mode specifier",
-      "Immediate (i) means the operand is the data itself, e.g. LDBA 'H',i",
-      "Direct (d) means the operand is the address of the data, e.g. STBA 0xFC16,d",
-      "In Pep/9 the register specifier always names the accumulator A"
-    ],
-    "trap": "Reversing i and d, which the notes flag as the most common mistake.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch6-assembler",
-    "chapter": 6,
-    "title_en": "Assembly language, the assembler and pseudo operations",
-    "title_zh": "汇编语言、汇编器与伪操作",
-    "scope": "Say what an assembler does and separate executable instructions from pseudo operations.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A mnemonic is the readable name of a machine instruction (LDBA, STBA, ADDA, BR, STOP)",
-      "The assembler replaces each mnemonic instruction with the equivalent machine code and produces a listing",
-      "The listing has three columns: address, machine code, source line",
-      "Pseudo operations (.END, .BLOCK, .WORD/.BYTE) instruct the assembler and produce no machine instruction"
-    ],
-    "trap": "Calling .END an executable instruction, or saying the assembler optimises rather than translating one-for-one.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch6-pseudocode",
-    "chapter": 6,
-    "title_en": "Pseudocode: no grammar rules, six functions",
-    "title_zh": "伪代码",
-    "scope": "State what pseudocode is and is not, and recognise its assignment, I/O, selection and loop forms.",
-    "qtypes": ["truefalse", "shortanswer", "mcq"],
-    "must_test": [
-      "Pseudocode is English phrases plus indentation, has no grammar rules, and must be consistent and unambiguous",
-      "It cannot be compiled or interpreted into executable code",
-      "Functions: variables, assignment (Set … to …), Write/Print, Read/Get, IF/ELSE IF/ELSE, WHILE",
-      "Three ways to express an algorithm are natural language, flow chart and pseudocode, where natural language is ambiguous and a flow chart gets unwieldy"
-    ],
-    "trap": "Claiming pseudocode can be compiled, or that it must obey strict syntax.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch6-write-algorithm",
-    "chapter": 6,
-    "title_en": "Writing a scored pseudocode algorithm",
-    "title_zh": "手写算法（按步给分）",
-    "scope": "Write a pseudocode algorithm for the lecturer's three-number question or the narcissistic-number task.",
-    "qtypes": ["shortanswer", "simulate"],
-    "must_test": [
-      "Exam question: read three numbers, set result to num1 + num3 − num2, print result, marked as Set result to 0 (1), Read num1/num2/num3 (2 each), the computation (2), Print result (1)",
-      "A narcissistic number equals the sum of the cubes of its digits",
-      "Under 1000 there are exactly four: 153, 370, 371, 407",
-      "153 = 1³ + 5³ + 3³, using DIV for integer division and MOD for the remainder"
-    ],
-    "trap": "Writing the expression as num1 + num2 − num3, or listing 371 and 407 but missing 370.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch6-testing",
-    "chapter": 6,
-    "title_en": "Test plans, code coverage and data coverage",
-    "title_zh": "测试计划与代码 / 数据覆盖",
-    "scope": "Define a test plan and choose between code coverage and data coverage for a given testing situation.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A test plan is a document stating how many times the program must run and with what data to test it thoroughly",
-      "Code coverage looks at the code and requires every branch and path to be executed",
-      "Data coverage looks at the permitted data values and is black-box testing",
-      "Test plan implementation means running the listed cases and checking the output against the expectation"
-    ],
-    "trap": "Calling data coverage white-box, or thinking a test plan is the source code of the tests.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-polya",
-    "chapter": 7,
-    "title_en": "Polya's four steps",
-    "title_zh": "Polya 四步",
-    "scope": "List Polya's four steps and explain why the fourth one matters.",
-    "qtypes": ["order", "shortanswer"],
-    "must_test": [
-      "Understand the problem → Devise a plan → Carry out the plan → Look back",
-      "Look back is the step students drop, and it is where checking and improving happen",
-      "The checklist comes from How to Solve It and generalises beyond mathematics",
-      "Devise a plan covers strategies such as asking questions, not reinventing the wheel and divide and conquer"
-    ],
-    "trap": "Stopping after step 3 and omitting Look back.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch7-phases",
-    "chapter": 7,
-    "title_en": "Four phases of solving a problem by computer",
-    "title_zh": "计算机求解问题的四个阶段",
-    "scope": "Name the four phases in order and explain why they flow backwards.",
-    "qtypes": ["order", "mcq", "shortanswer"],
-    "must_test": [
-      "Analysis and Specification → Algorithm Development → Implementation → Maintenance",
-      "Algorithm development = develop the algorithm plus test it, implementation = code it plus test it",
-      "Every phase contains testing or verification",
-      "A changed requirement sends you back to an earlier phase, so the arrows run both ways"
-    ],
-    "trap": "Putting Implementation before Algorithm Development, or claiming the phases run strictly forward.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-algorithm-abstract",
-    "chapter": 7,
-    "title_en": "Algorithm definition, abstract vs concrete steps, top-down design",
-    "title_zh": "算法的定义与抽象步骤",
-    "scope": "Give the formal definition of an algorithm and turn an abstract step into a concrete one.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Algorithm = a set of unambiguous instructions to solve a problem in finite time using finite data",
-      "\"Determine Dress\" is an abstract step, while \"if temperature > 90 write Texas weather: wear shorts\" is concrete",
-      "Algorithm development is the process of turning abstract steps into concrete ones",
-      "Top-down design looks at which tasks are needed, object-oriented design looks at which data are involved"
-    ],
-    "trap": "Defining an algorithm without the words finite and unambiguous, or calling a vague plan an algorithm.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-control-structures",
-    "chapter": 7,
-    "title_en": "Control structures: count-controlled and event-controlled loops",
-    "title_zh": "控制结构与两种循环",
-    "scope": "Classify a loop as count- or event-controlled and evaluate a multi-way IF/ELSE IF chain.",
-    "qtypes": ["mcq", "simulate"],
-    "must_test": [
-      "A control structure is an instruction that determines the order in which other instructions execute",
-      "A count-controlled loop stops when a count reaches a limit, an event-controlled loop stops when an event occurs",
-      "In the event-controlled sum the event is reading a non-positive number",
-      "In an IF / ELSE IF chain the first true branch wins, so stricter conditions go first"
-    ],
-    "trap": "Calling \"read until a non-positive value\" count-controlled, or ordering the IF branches loosely.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-records-arrays",
-    "chapter": 7,
-    "title_en": "Records vs arrays",
-    "title_zh": "记录与数组",
-    "scope": "Choose between a record and an array for a given collection and index an array correctly.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Record: heterogeneous fields accessed by name (employee.name, employee.age)",
-      "Array: homogeneous elements accessed by index, with subscripts from 0 to length-1",
-      "The last valid subscript is length-1, not length",
-      "Filling an array needs a separate counter for how many slots are in use"
-    ],
-    "trap": "Using length as the last subscript, causing an off-by-one.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-sequential-search",
-    "chapter": 7,
-    "title_en": "Sequential search and its two stopping conditions",
-    "title_zh": "顺序查找",
-    "scope": "Trace a sequential search and explain how a sorted array allows an early stop.",
-    "qtypes": ["simulate", "shortanswer"],
-    "must_test": [
-      "Sequential search compares from the first element one by one",
-      "Two ways to stop: the item is found, or every element has been examined",
-      "In a sorted array, once data[index] > searchItem you can stop and report not found",
-      "The early stop only saves part of the work, since it is still a linear scan"
-    ],
-    "trap": "Forgetting the \"examined everything\" condition and looping past the end.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch7-binary-search",
-    "chapter": 7,
-    "title_en": "Binary search: precondition, trace and limits",
-    "title_zh": "二分查找",
-    "scope": "Trace a binary search on a sorted array and justify when it is not worth using.",
-    "qtypes": ["simulate", "calculate", "truefalse"],
-    "must_test": [
-      "Precondition: the array must be sorted",
-      "Compare with the middle element, discard one half and repeat, with first = 0, last = length-1, middle = (first + last) / 2",
-      "Average comparisons: n = 100 about 50 vs 7, n = 1 000 about 500 vs 10, n = 1 000 000 about 500 000 vs 20",
-      "Not always better: if the data is unsorted, sorting first can cost more than a linear scan, and for tiny n the difference does not matter"
-    ],
-    "trap": "Claiming binary search works on unsorted data, or that it is always better than sequential search.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch7-selection-sort",
-    "chapter": 7,
-    "title_en": "Selection sort trace",
-    "title_zh": "选择排序",
-    "scope": "Run selection sort on a small array round by round.",
-    "qtypes": ["simulate", "calculate"],
-    "must_test": [
-      "Each round finds the smallest remaining item and swaps it with data[firstUnsorted]",
-      "35 12 90 4 7 → 4 12 90 35 7 → 4 7 90 35 12 → 4 7 12 35 90",
-      "About n²/2 comparisons, independent of the initial order",
-      "If the smallest item is already in place, that round swaps nothing and the array looks unchanged"
-    ],
-    "trap": "Assuming every round must change the array, and marking a round wrong when nothing moved.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch7-bubble-insertion",
-    "chapter": 7,
-    "title_en": "Bubble sort and insertion sort",
-    "title_zh": "冒泡排序与插入排序",
-    "scope": "Run bubble or insertion sort on a small array and say when each is fastest.",
-    "qtypes": ["simulate", "mcq"],
-    "must_test": [
-      "Bubble sort compares adjacent pairs from the end towards the front, so the smallest bubbles up",
-      "A swap flag lets bubble sort exit as soon as a round makes no swap, which is fastest when the data is already sorted",
-      "Insertion sort keeps a sorted prefix and bubbles the new element up into place",
-      "Insertion on 5 1 4 2 8 gives 5 then 1 → 1 5 → 1 4 5 → 1 2 4 5 → 1 2 4 5 8"
-    ],
-    "trap": "Describing bubble sort as comparing from the front, or mixing it up with selection sort.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch7-quicksort",
-    "chapter": 7,
-    "title_en": "Quicksort: split value and recursion",
-    "title_zh": "快速排序",
-    "scope": "Apply one quicksort split and state what the recursion sorts.",
-    "qtypes": ["simulate", "shortanswer"],
-    "must_test": [
-      "Choose a splitVal, partition so the left part is ≤ splitVal and the right part is > splitVal, then sort each part recursively",
-      "Split: left moves right until it finds a value > splitVal and right moves left until it finds a value < splitVal, the pair is swapped, finally splitVal goes to splitPoint",
-      "Quicksort(first, last) with first < last recurses on (first, splitPoint-1) and (splitPoint+1, last)",
-      "Average about n·log₂n comparisons, worst case when every split is lopsided, and the split value never changes the final result"
-    ],
-    "trap": "Forgetting the base case first < last, or believing the choice of splitVal changes the sorted output.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch7-recursion",
-    "chapter": 7,
-    "title_en": "Recursion: base case and general case",
-    "title_zh": "递归的两件套",
-    "scope": "Write or trace a recursive routine and explain what happens without a base case.",
-    "qtypes": ["shortanswer", "simulate", "spoterror"],
-    "must_test": [
-      "Base case = a case with an answer already known (Factorial(0) = 1), general case = express the answer using a smaller instance",
-      "Factorial(N) = N × Factorial(N-1)",
-      "Without a base case the routine calls itself forever, which in C++ is a stack overflow",
-      "Each call must shrink the problem (n-1, half, one element less)"
-    ],
-    "trap": "Writing only the general case, or recursing without shrinking the problem.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch7-abstraction-hiding",
-    "chapter": 7,
-    "title_en": "Information hiding and the three abstractions",
-    "title_zh": "信息隐藏与三种抽象",
-    "scope": "Distinguish information hiding from abstraction and classify data, procedural and control abstraction.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Information hiding = concealing a module's details in order to control access to it",
-      "Abstraction = a model of a complex system keeping only the details the observer needs",
-      "The two are two sides of the same coin",
-      "Data abstraction separates the logical view of data from its implementation, procedural does it for actions and control for control structures"
-    ],
-    "trap": "Treating abstraction and information hiding as unrelated, or assigning control abstraction to data.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-adt",
-    "chapter": 8,
-    "title_en": "Abstract data type and the three views",
-    "title_zh": "抽象数据类型与三种视图",
-    "scope": "Define an ADT and place a statement at the application, logical or implementation level.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "An ADT specifies the properties (data) and operations of a type independently of any implementation",
-      "Application level = what the data means in this problem, logical level = the common operations, implementation level = the concrete structure",
-      "\"Stack implemented with an array\" is implementation level, \"a stack inserts and deletes only at the top\" is logical level",
-      "A data structure is the implementation of an ADT's composite fields, and a container is an object whose job is to hold other objects"
-    ],
-    "trap": "Answering a level question with the wrong layer, e.g. calling the array implementation logical.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-array-vs-list",
-    "chapter": 8,
-    "title_en": "Array vs list, and array-based vs linked implementation",
-    "title_zh": "数组与表、数组式与链接式",
-    "scope": "Tell a concrete array from the list ADT and describe how the two implementations store elements.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "An array is a concrete structure (same type, contiguous, accessed by index), a list is an ADT accessed through Add, Remove, Get next and More items",
-      "List operations are Add item, Remove item, Get next item and More items, and traversal starts with Reset",
-      "Array-based: elements contiguous, the next element found by index + 1",
-      "Linked-based: elements need not be adjacent, each element records where the next one is"
-    ],
-    "trap": "Saying an array is an ADT, or that a list can only be implemented with an array.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-stack",
-    "chapter": 8,
-    "title_en": "Stack: LIFO, Push and Pop",
-    "title_zh": "栈",
-    "scope": "Predict the output order for a stack and name the operations.",
-    "qtypes": ["simulate", "mcq"],
-    "must_test": [
-      "A stack is an abstract type accessed at one end only, the top",
-      "LIFO (Last In, First Out), with Push inserting, Pop removing and IsEmpty testing",
-      "Input A B C produces output C B A",
-      "The review page's FILO (First In, Last Out) describes the same rule"
-    ],
-    "trap": "Predicting A B C for a stack, i.e. confusing it with a queue.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-queue",
-    "chapter": 8,
-    "title_en": "Queue: FIFO, Enqueue and Dequeue",
-    "title_zh": "队列",
-    "scope": "Predict the output order for a queue and recognise its operation synonyms.",
-    "qtypes": ["simulate", "mcq"],
-    "must_test": [
-      "A queue lets elements enter at one end and leave at the other",
-      "FIFO (First In, First Out), with Enqueue/Enque inserting and Dequeue/Deque removing",
-      "Input A B C produces output A B C",
-      "Synonyms to recognise: Enter/Insert for enqueue and Delete/Remove for dequeue"
-    ],
-    "trap": "Thinking a queue reverses the input order.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-binary-tree-bst",
-    "chapter": 8,
-    "title_en": "Binary tree and the BST property",
-    "title_zh": "二叉树与二叉搜索树",
-    "scope": "State what makes a tree binary and what extra condition makes it a BST.",
-    "qtypes": ["mcq", "truefalse", "draw"],
-    "must_test": [
-      "A binary tree has one root, each node has at most two children, and there is exactly one path from the root to any node",
-      "Terms: root, child, leaf (no children), subtree, path",
-      "BST: for every node, all values in the left subtree are smaller and all in the right subtree are greater",
-      "A BST is always a binary tree, but a binary tree need not be a BST"
-    ],
-    "trap": "Checking the BST property only at the root instead of at every node.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-bst-search",
-    "chapter": 8,
-    "title_en": "BST search path and insertion",
-    "title_zh": "BST 的查找与插入",
-    "scope": "Trace the nodes visited while searching a BST and explain why only one side is followed.",
-    "qtypes": ["simulate", "shortanswer"],
-    "must_test": [
-      "At each node: equal means found, smaller goes left, larger goes right, null means absent",
-      "On the sample tree 18 is found via 15 → 17 → 19 → 18, while 4 gives 15 → 7 → 5 → 1 → null and is not found",
-      "Each comparison eliminates a whole subtree, so only one side is ever followed",
-      "Insertion follows the same path and hangs the new value on the empty slot, and insertion order changes the tree's shape"
-    ],
-    "trap": "Visiting both subtrees, or reversing the left/right rule for smaller and larger.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch8-inorder",
-    "chapter": 8,
-    "title_en": "In-order traversal of a BST",
-    "title_zh": "中序遍历",
-    "scope": "Give the output of the lecturer's Print routine on a given BST.",
-    "qtypes": ["simulate", "shortanswer"],
-    "must_test": [
-      "Print(tree) does Print(left), write the node, Print(right), i.e. left → root → right",
-      "That order is called in-order traversal",
-      "On the sample tree the output is 1, 5, 6, 7, 8, 10, 15, 16, 17, 18, 19, 21",
-      "In-order traversal of any BST yields sorted order"
-    ],
-    "trap": "Printing the node first (pre-order), which destroys the sorted output.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch8-graphs",
-    "chapter": 8,
-    "title_en": "Graphs: vertices, edges, directed vs undirected",
-    "title_zh": "图与有向 / 无向图",
-    "scope": "Define a graph and distinguish it from a tree.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A graph is a set of vertices plus a set of edges joining them",
-      "Undirected edges have no direction (siblings), directed edges point from one vertex to another and may self-loop",
-      "A tree has a root, no cycles and exactly one path from the root to each node, while a graph may have cycles and several paths",
-      "A tree is a special case of a graph"
-    ],
-    "trap": "Saying a tree can contain a cycle, or that every graph has a root.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch8-dfs-bfs",
-    "chapter": 8,
-    "title_en": "DFS with a stack, BFS with a queue",
-    "title_zh": "深度优先与广度优先",
-    "scope": "Decide which search uses which container and which one answers \"fewest transfers\".",
-    "qtypes": ["mcq", "shortanswer", "simulate"],
-    "must_test": [
-      "DFS uses a stack and follows one path as deep as possible before backing up",
-      "BFS uses a queue and expands one layer at a time",
-      "BFS guarantees the fewest edges or fewest transfers on an unweighted graph, DFS does not",
-      "Both must mark vertices as visited or a cyclic graph loops forever"
-    ],
-    "trap": "Swapping the containers, or choosing DFS for a fewest-steps question.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch8-subprogram-params",
-    "chapter": 8,
-    "title_en": "Parameters vs arguments, value vs reference",
-    "title_zh": "形参 / 实参与值参数 / 引用参数",
-    "scope": "Decide whether a parameter must be passed by reference and say what each parameter kind passes.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Parameters (formal parameters) appear in the subprogram definition, arguments (actual parameters) appear in the call",
-      "A value parameter passes a copy, so changes never reach the caller, a reference parameter passes an address, so they do",
-      "In Insert(list, item) the list must be by reference because the routine changes list.values[...] and list.length",
-      "item may be by value because it is only read"
-    ],
-    "trap": "Passing the list by value and expecting the caller's list to grow.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch9-class-object",
-    "chapter": 9,
-    "title_en": "Class, object, fields and methods",
-    "title_zh": "类与对象",
-    "scope": "Distinguish a class from an object and label fields and methods.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A class is a description of a group of similar objects, i.e. a template",
-      "An object is a concrete instance of a class, and instance emphasises membership of a class",
-      "Fields hold attribute data (name, colour, date) and methods are named algorithms defining behaviour",
-      "Instantiation creates an object, e.g. with new"
-    ],
-    "trap": "Saying a class is an object, or swapping fields and methods.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch9-ood-stages",
-    "chapter": 9,
-    "title_en": "OOD's four stages, responsibilities and CRC cards",
-    "title_zh": "面向对象设计四阶段",
-    "scope": "Order OOD's four stages and classify a responsibility as knowledge or behaviour.",
-    "qtypes": ["order", "mcq", "shortanswer"],
-    "must_test": [
-      "Brainstorming → Filtering → Scenarios → Responsibility Algorithms",
-      "Knowledge responsibility = what the class must know about itself, behaviour responsibility = what it must be able to do",
-      "A CRC card records Class, Responsibility and Collaborator",
-      "Top-down design splits by task while OOD splits by object"
-    ],
-    "trap": "Putting \"write the responsibility algorithms\" first, or labelling \"return the month\" as behaviour.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch9-translators",
-    "chapter": 9,
-    "title_en": "Assembler, compiler and interpreter",
-    "title_zh": "汇编器、编译器与解释器",
-    "scope": "Say what each translator takes in, puts out, and when it executes.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "Assembler: assembly language in, machine code out, translated first and executed separately",
-      "Compiler: high-level language in, machine code out, translated as a whole before execution",
-      "Interpreter: translates one statement and executes it immediately, producing no separate executable file",
-      "An interpreter can be viewed as a simulator"
-    ],
-    "trap": "Claiming an interpreter produces a standalone machine-code file.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch9-java-bytecode",
-    "chapter": 9,
-    "title_en": "Java Bytecode, the JVM and two kinds of portability",
-    "title_zh": "Java 字节码、JVM 与可移植性",
-    "scope": "Trace Java's translation route and distinguish compiler portability from bytecode portability.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Java source → compiled Bytecode → executed by the JVM",
-      "Bytecode is the standard intermediate machine language and the JVM is the software interpreter that runs it",
-      "Compiler portability means source code plus a compiler on each platform, recompiled per machine",
-      "Bytecode portability means compiling once and running anywhere a JVM exists"
-    ],
-    "trap": "Saying Java needs no translation, instead of translation to a standard bytecode.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch9-paradigms",
-    "chapter": 9,
-    "title_en": "Four programming paradigms",
-    "title_zh": "四种编程范型",
-    "scope": "Classify a paradigm as imperative or declarative and match it to its languages.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Imperative describes steps and declarative describes results",
-      "Imperative covers procedural (Fortran, C, C++) and object-oriented (Python, Java, Smalltalk, Simula)",
-      "Declarative covers functional (Lisp, Scheme, ML) and logic (PROLOG)",
-      "C++ is a procedural language with some OO features while Java is an OO language with some procedural features"
-    ],
-    "trap": "Putting C++ and Java on the same side, or calling Lisp logic-based.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch9-oop-trio",
-    "chapter": 9,
-    "title_en": "Encapsulation, inheritance and polymorphism",
-    "title_zh": "封装、继承与多态",
-    "scope": "Match each of the OOP trio to the problem it solves.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "Encapsulation bundles data with operations and separates logical properties from implementation detail",
-      "Inheritance reuses another class's data and actions to derive a new class",
-      "Polymorphism lets the same method name have different implementations chosen by the object's actual type",
-      "Objects share the class's methods but keep their own field values"
-    ],
-    "trap": "Describing inheritance as \"the same method name behaving differently\", which is polymorphism.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch9-language-features",
-    "chapter": 9,
-    "title_en": "Strong typing, declarations and case sensitivity",
-    "title_zh": "强类型、声明与大小写",
-    "scope": "Apply strong typing and separate declaration from assignment.",
-    "qtypes": ["mcq", "truefalse", "spoterror"],
-    "must_test": [
-      "A data type is a set of values plus the operations allowed on them, and strong typing requires only values of the correct type to be stored in a variable",
-      "A declaration binds an identifier to an entity, while an assignment computes the right-hand side and stores it in the left-hand location",
-      "Case-sensitive means A and a are different identifiers, and the slide's definition is reversed",
-      "Imperative languages rest on sequence, selection and iteration, and a reserved word cannot be used as an ordinary name"
-    ],
-    "trap": "Copying the slide and saying case-sensitive means case is ignored.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-os-roles",
-    "chapter": 10,
-    "title_en": "Operating system: system software with three roles",
-    "title_zh": "操作系统的角色",
-    "scope": "Classify the OS as system or application software and list its three roles plus the resource-sharing terms.",
-    "qtypes": ["mcq", "truefalse", "shortanswer"],
-    "must_test": [
-      "The OS is system software, not application software",
-      "Three roles: manage resources (memory, I/O), provide the human-computer interface, and let applications use those resources",
-      "Multiprogramming keeps several programs in main memory competing for one CPU",
-      "Timesharing makes users take turns and creates the virtual-machine illusion, which is not exclusive use, and real-time systems care about response time"
-    ],
-    "trap": "Saying timesharing gives each user a dedicated machine, or that the OS is application software.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-logical-physical",
-    "chapter": 10,
-    "title_en": "Logical vs physical address, single contiguous management",
-    "title_zh": "逻辑地址与物理地址",
-    "scope": "Distinguish the two address kinds and compute a physical address under single contiguous management.",
-    "qtypes": ["mcq", "calculate"],
-    "must_test": [
-      "A logical address is relative to the program's own start, a physical address is the real address in main memory",
-      "Single contiguous memory management holds only the OS and one application",
-      "Physical address = start address of the program + logical address",
-      "A start of 100 and logical address 23 give physical address 123"
-    ],
-    "trap": "Using the program's logical address as the physical address, or adding the whole memory size.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-partitions",
-    "chapter": 10,
-    "title_en": "Partitioned memory, base and bounds registers",
-    "title_zh": "分区管理与基址 / 界限寄存器",
-    "scope": "State the two-step address translation under partitioned memory and say what each register holds.",
-    "qtypes": ["calculate", "shortanswer"],
-    "must_test": [
-      "Partitioned management allows the OS plus any number of programs, with fixed partitions cut in advance and dynamic partitions created on demand",
-      "The base register holds the start address of the current partition and the bounds register holds its length",
-      "Check first that the logical address L < length, then compute physical = base A + L",
-      "Without the bounds check a bad subscript could reach another program's memory"
-    ],
-    "trap": "Adding the base before checking the bounds, or using the base as the partition length.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch10-fit",
-    "chapter": 10,
-    "title_en": "First fit, best fit and worst fit",
-    "title_zh": "首次 / 最佳 / 最坏适配",
-    "scope": "Assign each of the five requests to a block under first, best and worst fit.",
-    "qtypes": ["simulate", "calculate"],
-    "must_test": [
-      "Blocks A 1000, B 700, C 750, D 1500, E 300, F 350 with requests 1000, 25, 780, 1600, 325, each treated as an independent event",
-      "First fit takes the first big enough block: A, A, A, none, A",
-      "Best fit takes the smallest big enough block: A, E, A, none, F",
-      "Worst fit takes the largest big enough block: D, D, D, none, D"
-    ],
-    "trap": "Carrying earlier allocations forward when the question says each request is independent.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch10-paging",
-    "chapter": 10,
-    "title_en": "Paging: page, offset, PMT and physical address",
-    "title_zh": "分页与页表",
-    "scope": "Split a logical address into page number and offset, look it up in the PMT and build the physical address.",
-    "qtypes": ["calculate", "simulate"],
-    "must_test": [
-      "A page is a fixed-size chunk of the process and a frame a fixed-size chunk of memory, and we assume page size = frame size",
-      "Page = address DIV page size and offset = address MOD page size",
-      "2566 with page size 1024 is <2, 518>",
-      "The PMT maps page 2 to frame 15, so the physical address is 15 × 1024 + 518 = 15,878"
-    ],
-    "trap": "Multiplying the page number by the page size instead of the frame number, or forgetting the offset.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch10-demand-paging",
-    "chapter": 10,
-    "title_en": "Demand paging, virtual memory and thrashing",
-    "title_zh": "按需调页、虚拟内存与抖动",
-    "scope": "Define demand paging, virtual memory and thrashing, and relate them.",
-    "qtypes": ["mcq", "truefalse", "shortanswer"],
-    "must_test": [
-      "Demand paging loads a page only when it is needed",
-      "Page swap brings a page in from secondary storage and usually writes another back",
-      "Virtual memory is the illusion that program size is unlimited, because the whole process need not be resident",
-      "Thrashing is constant page swapping that destroys throughput, a tradeoff rather than \"more memory is always better\""
-    ],
-    "trap": "Calling virtual memory \"unlimited physical memory\", or using thrashing for a single page fault.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-process-states",
-    "chapter": 10,
-    "title_en": "Process states and transitions",
-    "title_zh": "进程的五种状态",
-    "scope": "Name the five states and give the trigger for each transition.",
-    "qtypes": ["mcq", "order", "shortanswer"],
-    "must_test": [
-      "A process is a program in execution, so a program is static and a process dynamic",
-      "Five states: New, Ready, Running, Waiting, Terminated",
-      "Admitted New→Ready, Dispatch Ready→Running, Interrupt Running→Ready, I/O or event wait Running→Waiting, completion Waiting→Ready, Exit Running→Terminated",
-      "Waiting can never go straight to Running - it returns to Ready and waits to be dispatched"
-    ],
-    "trap": "Sending a waiting process straight back to Running when its I/O completes.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-pcb-context",
-    "chapter": 10,
-    "title_en": "PCB contents and context switching",
-    "title_zh": "PCB 与上下文切换",
-    "scope": "List what a PCB stores and describe what a context switch saves and restores.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A PCB holds the current PC value, all CPU register values, base/bounds values or the page table, and accounting information",
-      "One CPU means one set of registers, so the registers belong to whichever process is running",
-      "A context switch saves the running process's registers into its PCB, moves its PCB to the new state list and loads the new process's registers from its PCB",
-      "Each state is represented by a list of PCBs"
-    ],
-    "trap": "Saying a context switch copies the process's memory instead of its registers.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-scheduling-policy",
-    "chapter": 10,
-    "title_en": "Preemptive vs nonpreemptive scheduling and turnaround time",
-    "title_zh": "抢占 / 非抢占与周转时间",
-    "scope": "Classify an algorithm as preemptive or nonpreemptive and define turnaround time.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "CPU scheduling picks which Ready process moves to Running, and only one process runs at a time",
-      "Nonpreemptive means the running process gives up the CPU voluntarily, preemptive means the OS can interrupt it",
-      "FCFS, SJN and LJN are nonpreemptive while Round Robin is preemptive because its time slice expires",
-      "Turnaround time runs from first entering Ready to last leaving Running, and with all arrivals at time 0 it equals the completion time"
-    ],
-    "trap": "Calling SJN preemptive, or measuring turnaround from arrival to first dispatch.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch10-turnaround-calc",
-    "chapter": 10,
-    "title_en": "Average turnaround for FCFS, SJN and Round Robin",
-    "title_zh": "平均周转时间计算",
-    "scope": "Compute completion times and the average turnaround for the lecturer's five-process example.",
-    "qtypes": ["calculate", "simulate"],
-    "must_test": [
-      "Service times p1 140, p2 75, p3 320, p4 280, p5 125, all arriving at time 0",
-      "FCFS order p1 to p5 gives 140, 215, 535, 815, 940 and the average 2645 ÷ 5 = 529",
-      "SJN order p2, p5, p1, p4, p3 gives 75, 200, 340, 620, 940 and the average 2175 ÷ 5 = 435",
-      "Round Robin with slice 50 gives 515, 325, 940, 920, 640 and the average 3340 ÷ 5 = 668"
-    ],
-    "trap": "Averaging the service times instead of the completion times, or forgetting that RR moves unfinished jobs to the back of the queue.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch11-three-definitions",
-    "chapter": 11,
-    "title_en": "File, file system and directory",
-    "title_zh": "文件、文件系统与目录",
-    "scope": "Give the three definitions and explain what \"logical view\" means.",
-    "qtypes": ["mcq", "fillblank", "shortanswer"],
-    "must_test": [
-      "File = a named collection of related data",
-      "File system = the operating system's logical view for managing files",
-      "Directory = a named grouping of files",
-      "The file system maps names, paths and permissions onto tracks, sectors and blocks"
-    ],
-    "trap": "Defining the file system as the disk itself or as one particular file.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch11-text-binary",
-    "chapter": 11,
-    "title_en": "Text vs binary files and what an extension proves",
-    "title_zh": "文本文件与二进制文件",
-    "scope": "Classify a file as text or binary and say what an extension does and does not guarantee.",
-    "qtypes": ["mcq", "truefalse"],
-    "must_test": [
-      "A text file stores ASCII/Unicode character codes, a binary file stores bytes in a specific format",
-      "All information is ultimately stored as binary bits, so text is bits plus a character-encoding rule",
-      "The extension indicates type and purpose so the OS can pick an application",
-      "The extension does not guarantee the content, since renaming a.jpg to a.txt does not make it text"
-    ],
-    "trap": "Claiming a text file is not stored in binary, or trusting the extension as proof of content.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch11-file-operations",
-    "chapter": 11,
-    "title_en": "File operations and the file pointer",
-    "title_zh": "文件操作与文件指针",
-    "scope": "Name the common file operations and explain what the file pointer tracks.",
-    "qtypes": ["mcq", "fillblank"],
-    "must_test": [
-      "Operations: create, delete, open, close, read, write, seek/reposition, append, truncate",
-      "The file pointer (file offset) records where the next read or write happens",
-      "Each read or write advances the pointer, and seek moves it directly",
-      "The file pointer is a logical position, not the physical disk head"
-    ],
-    "trap": "Confusing the file pointer with the disk head or with the file length.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch11-access-modes",
-    "chapter": 11,
-    "title_en": "Sequential vs direct access",
-    "title_zh": "顺序访问与直接访问",
-    "scope": "Choose an access method for a task and explain why sequential access is easier to implement.",
-    "qtypes": ["mcq", "shortanswer", "calculate"],
-    "must_test": [
-      "Sequential access reads linearly and needs only the current position, so it is relatively easy to implement",
-      "Direct (random) access jumps by logical record number",
-      "The start of record n = file start + n × record length, so fixed-length records or an index are required",
-      "Reading record 999999 of a million suits direct access, while scanning every record suits sequential access"
-    ],
-    "trap": "Saying sequential access is \"more advanced\", or describing direct access as reading from the start of the disk.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch11-protection",
-    "chapter": 11,
-    "title_en": "File protection and least privilege",
-    "title_zh": "文件保护与最小权限",
-    "scope": "Say what file protection controls and interpret r/w/x on a directory.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "File protection is the process of limiting access to files, deciding who may use a file and for what purpose",
-      "It matters most in multi-user systems, where otherwise anyone could read or delete another user's files",
-      "For a directory r means list names, w means create/delete/rename entries and x means enter the directory to reach items inside",
-      "Principle of least privilege: grant only the permissions the task requires"
-    ],
-    "trap": "Reading directory permissions as \"read the contents\" or \"run the directory\".",
-    "difficulty": 2
-  },
-  {
-    "id": "ch11-unix-permissions",
-    "chapter": 11,
-    "title_en": "UNIX owner/group/others and permission digits",
-    "title_zh": "UNIX 三类用户与权限数字",
-    "scope": "Read a nine-character permission string and convert it to and from its octal digits.",
-    "qtypes": ["calculate", "mcq", "fillblank"],
-    "must_test": [
-      "Three user classes in fixed order - owner, group, others - with three permission letters each",
-      "r = 4, w = 2, x = 1, so each triple sums to 0-7",
-      "rwxr-x--- = 750 and rw-r--r-- = 644",
-      "rwx------ = 700, rwxr-xr-x = 755 and rw-rw---- = 660"
-    ],
-    "trap": "Reading the triples in the wrong order, or giving others more digits than the owner.",
-    "difficulty": 2
-  },
-  {
-    "id": "ch11-directory-tree",
-    "chapter": 11,
-    "title_en": "Directory tree, root, parent and child",
-    "title_zh": "目录树与根目录",
-    "scope": "Describe a directory hierarchy and identify root, parent and child in a path.",
-    "qtypes": ["mcq", "shortanswer"],
-    "must_test": [
-      "A directory may be contained in another directory, which gives a tree",
-      "The root directory sits at the top, written / on UNIX and with a drive letter such as D:\\ on Windows",
-      "The parent is the directory directly containing it and the child is a directory it directly contains",
-      "In /home/lin/notes/cs.md the parent of notes is lin and the parent of lin is home"
-    ],
-    "trap": "Calling \"..\" the root directory, or saying a tree node can have two parents.",
-    "difficulty": 1
-  },
-  {
-    "id": "ch11-paths",
-    "chapter": 11,
-    "title_en": "Absolute vs relative paths, . and ..",
-    "title_zh": "绝对路径与相对路径",
-    "scope": "Decide whether a path is absolute or relative and resolve it against a given working directory.",
-    "qtypes": ["calculate", "mcq"],
-    "must_test": [
-      "An absolute path starts at the root, a relative path at the current working directory",
-      "\".\" is the current directory and \"..\" the parent directory",
-      "With CWD /home/lin, notes/cs.md resolves to /home/lin/notes/cs.md and ../etc/config.txt to /home/etc/config.txt, while /etc/config.txt is unaffected",
-      "/home/lin/notes/../code/hello.cpp is /home/lin/code/hello.cpp"
-    ],
-    "trap": "Resolving \"..\" to the root, or treating a relative path as fixed regardless of the working directory.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch11-disk-fcfs",
-    "chapter": 11,
-    "title_en": "Disk scheduling basics and FCFS",
-    "title_zh": "磁盘调度与 FCFS",
-    "scope": "State what disk scheduling optimises and produce the FCFS service order and total head movement.",
-    "qtypes": ["calculate", "shortanswer"],
-    "must_test": [
-      "Disk scheduling decides the service order of requests and mainly optimises seek time",
-      "Seek time = head movement to the track, rotational latency = waiting for the sector, transfer time = the actual read/write",
-      "With the head at 53 and requests 98, 183, 37, 122, 14, 124, 65, 67, FCFS serves them in arrival order",
-      "FCFS total movement is 45+85+146+85+108+110+59+2 = 640"
-    ],
-    "trap": "Including rotational latency in the movement sum, or reordering the requests under FCFS.",
-    "difficulty": 3
-  },
-  {
-    "id": "ch11-disk-sstf-scan",
-    "chapter": 11,
-    "title_en": "SSTF and SCAN",
-    "title_zh": "SSTF 与 SCAN",
-    "scope": "Produce the SSTF and SCAN service orders for the same queue and explain starvation and the elevator analogy.",
-    "qtypes": ["simulate", "mcq", "shortanswer"],
-    "must_test": [
-      "SSTF picks the nearest request each time: 65, 67, 37, 14, 98, 122, 124, 183 with total movement 12+2+30+23+84+24+2+59 = 236",
-      "SSTF can starve far-away requests if new ones keep arriving near the head",
-      "SCAN sweeps one direction to the end then reverses, like an elevator: 65, 67, 98, 122, 124, 183, 37, 14",
-      "SCAN to cylinder 199 totals 331, while the LOOK variant that turns at 183 totals 299"
-    ],
-    "trap": "Swapping SSTF and SCAN, or turning SCAN around at the nearest request instead of at the endpoint.",
-    "difficulty": 3
-  }
+ {
+  "id": "ch1-six-layers",
+  "chapter": 1,
+  "title_en": "Six layers of a computing system",
+  "title_zh": "计算机系统的六层",
+  "scope": "Name the six layers from the outside in and explain why an outer layer only needs the interface of the layer beneath it.",
+  "qtypes": [
+   "mcq",
+   "order",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Outside in: Communications → Applications → Operating systems → Programming → Hardware → Information",
+   "Hardware = the physical elements of a computing system, software = the programs that provide the instructions",
+   "Swapping a graphics card (layer 5) needs no change to an application (layer 2) because only the interface is used"
+  ],
+  "trap": "Drawing the six layers side by side, putting Hardware at the top, or forgetting that Information is the innermost layer.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch1-abstraction",
+  "chapter": 1,
+  "title_en": "Abstraction as a mental model that removes detail",
+  "title_zh": "抽象",
+  "scope": "Define abstraction in the lecturer's wording and identify it in the car-engine and cout examples.",
+  "qtypes": [
+   "mcq",
+   "shortanswer",
+   "truefalse"
+  ],
+  "must_test": [
+   "Abstraction = a mental model that removes complex details",
+   "Slide 6 flags it as \"a key concept\", and it is idea 2 of the seven big ideas",
+   "The abstraction view of a car is steering wheel, accelerator and brake - you can drive without knowing the engine"
+  ],
+  "trap": "Defining abstraction as \"hiding all the data\" or as \"writing functions\" instead of keeping a simple interface while removing detail.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch1-hardware-generations",
+  "chapter": 1,
+  "title_en": "Hardware generations and the shift from sequential to direct access",
+  "title_zh": "硬件五代与存储介质",
+  "scope": "Match each hardware generation with its key component and state what magnetic disks added over magnetic tape.",
+  "qtypes": [
+   "mcq",
+   "fillblank",
+   "shortanswer"
+  ],
+  "must_test": [
+   "1st 1951-1959 vacuum tubes, 2nd 1959-1965 transistors, 3rd 1965-1971 integrated circuits, 4th 1971- large-scale integration",
+   "1st-gen memory was the magnetic drum, secondary storage was punched cards then magnetic tape (sequential only)",
+   "2nd-gen magnetic cores and magnetic disks gave direct (random) access"
+  ],
+  "trap": "Swapping the transistor and integrated-circuit generations, or claiming magnetic tape allows direct access.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch1-software-generations",
+  "chapter": 1,
+  "title_en": "Software generations and the two programmer roles",
+  "title_zh": "软件五代与程序员分工",
+  "scope": "Place machine language, assembly language and high-level languages in the five software generations and tell systems programmers from applications programmers.",
+  "qtypes": [
+   "mcq",
+   "order",
+   "shortanswer"
+  ],
+  "must_test": [
+   "1st gen 1951-1959: machine language, then assembly language with mnemonics converted by a translator",
+   "2nd gen 1959-1965 high-level languages (Fortran, COBOL, Lisp), 3rd gen 1965-1971 systems software",
+   "Systems programmer builds tools, applications programmer uses tools"
+  ],
+  "trap": "Saying a compiler translates assembly language, or placing high-level languages before assembly language.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch2-positional-notation",
+  "chapter": 2,
+  "title_en": "Positional notation and expansion by weights",
+  "title_zh": "位置记数法与按权展开",
+  "scope": "Convert an R-base numeral to decimal by expanding each digit times R to its position power.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "Value = d(n) × R^(n-1) + … + d2 × R^1 + d1 × R^0",
+   "Octal 642 = 6×8² + 4×8¹ + 2 = 384 + 32 + 2 = 418",
+   "Hex DEF = 13×16² + 14×16¹ + 15 = 3328 + 224 + 15 = 3567",
+   "642 read in base 13 = 6×169 + 4×13 + 2 = 1068"
+  ],
+  "trap": "Reading D, E, F as letters instead of 13, 14, 15, which ruins the whole expansion.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch2-legal-digits",
+  "chapter": 2,
+  "title_en": "Legal digits of a base",
+  "title_zh": "进制的合法数字",
+  "scope": "Given a digit string, state the smallest base it can belong to.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A base-R numeral may only use digits 0 to R-1",
+   "122 needs base at least 3, 198 needs base at least 10, 178 needs base at least 9",
+   "G1A4 needs base at least 17 because G is the 17th symbol (A = 10)"
+  ],
+  "trap": "Calling 178 octal because an 8 appears - every digit must be strictly less than the base.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch2-decimal-to-base",
+  "chapter": 2,
+  "title_en": "Decimal to base R by repeated division",
+  "title_zh": "十进制转 R 进制（除基取余）",
+  "scope": "Convert a decimal integer to base R, dividing repeatedly and reading the remainders bottom-up.",
+  "qtypes": [
+   "calculate",
+   "spoterror"
+  ],
+  "must_test": [
+   "Divide by the base, record the remainder, stop at quotient 0, read remainders bottom-up",
+   "1988 → 3704 octal via 1988÷8=248 r4, 248÷8=31 r0, 31÷8=3 r7, 3÷8=0 r3",
+   "3567 → DEF in hex with remainders 15 (F), 14 (E), 13 (D)"
+  ],
+  "trap": "Reading the remainders top-down, which turns 3704 into 4073.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch2-fraction-to-base",
+  "chapter": 2,
+  "title_en": "Fractional part by repeated multiplication",
+  "title_zh": "乘基取整",
+  "scope": "Convert a decimal fraction to base 2 and explain why the expansion often never terminates in the machine.",
+  "qtypes": [
+   "calculate",
+   "fillblank"
+  ],
+  "must_test": [
+   "Multiply the fraction by the base, take the integer part, repeat until the fraction reaches 0 or the required precision",
+   "0.243 × 2 gives integer parts 0, 0, 1, 1, 1, 1 … so 0.243 ≈ 0.001111…",
+   "The width of the storage unit limits binary precision - the tail is truncated, which is where floating-point error comes from"
+  ],
+  "trap": "Using divide-and-read-remainders on the fractional part instead of multiply-and-read-integer-parts.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch2-grouping",
+  "chapter": 2,
+  "title_en": "Regrouping bits for octal and hex",
+  "title_zh": "二进制 ↔ 八进制 / 十六进制（3 位 / 4 位分组）",
+  "scope": "Convert between binary and octal or hex by regrouping 3 or 4 bits from the right, without going through decimal.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "8 = 2³ so one octal digit is 3 bits, 16 = 2⁴ so one hex digit is 4 bits",
+   "10101011 → 10 101 011 = 253 octal",
+   "10101011 → 1010 1011 = AB hex"
+  ],
+  "trap": "Grouping from the left, or using 4-bit groups when converting to octal.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch2-bit-byte-word",
+  "chapter": 2,
+  "title_en": "bit, byte, word and word length",
+  "title_zh": "bit、byte 与字长",
+  "scope": "State how many bits a byte has and explain what a 32-bit or 64-bit machine means.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "1 byte = 8 bits",
+   "Low voltage = 0, high voltage = 1",
+   "Word length = the number of bits in a word, so \"32-bit machine\" means a 32-bit word",
+   "int is normally 4 bytes = 32 bits, giving about ±2.1 billion"
+  ],
+  "trap": "Treating a word as always 8 bits, or confusing word length with address width.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch3-bit-pattern",
+  "chapter": 3,
+  "title_en": "Bit patterns, analog vs digital, and digitizing",
+  "title_zh": "位模式、模拟与数字",
+  "scope": "Explain why one bit string can be a number, a character or a pixel, and why digitizing is needed.",
+  "qtypes": [
+   "shortanswer",
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "All data (numbers, text, images, audio, video) must be encoded into a bit pattern before it is stored",
+   "0101100101 has no meaning until an interpretation is supplied - the program supplies it",
+   "Analog is continuous, digital is discrete, and digitize = cut the data into pieces and represent each piece",
+   "Both signal kinds attenuate, but a digital signal can be reclocked and reshaped while analog distortion cannot be undone"
+  ],
+  "trap": "Saying the bit pattern itself carries a type, or that digital signals never attenuate.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch3-bit-capacity",
+  "chapter": 3,
+  "title_en": "Capacity units and how many values n bits give",
+  "title_zh": "容量单位与 2ⁿ",
+  "scope": "Use powers of two for bit, byte, KB, MB and GB, and work out how many bits a given number of distinct values needs.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "1 byte = 8 bits, KB = 2^10 = 1024 B, MB = 2^20, GB = 2^30, TB = 2^40",
+   "n bits give exactly 2ⁿ distinct values, so 8 bits give 256",
+   "32 values need 5 bits, and 100 values need 7 bits because 2⁶ = 64 is too few and 2⁷ = 128 is enough"
+  ],
+  "trap": "Using 1000 instead of 1024 for a kilobyte, or answering 6 bits for 100 values.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-compression-ratio",
+  "chapter": 3,
+  "title_en": "Compression ratio, lossy and lossless",
+  "title_zh": "压缩比与有损 / 无损",
+  "scope": "Compute a compression ratio and classify a method or format as lossy or lossless.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "Compression ratio = compressed size ÷ original size, so the smaller the number the harder the compression",
+   "Keyword-encoding example 596 / 656 = 0.9085",
+   "Lossless: PNG, GIF, ZIP, lossy: JPEG, MP3",
+   "Huffman example 4 bytes vs 18 bytes = 0.222"
+  ],
+  "trap": "Computing original ÷ compressed, which makes a stronger compression look like a larger number.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-twos-complement",
+  "chapter": 3,
+  "title_en": "Sign-magnitude, one's complement, two's complement",
+  "title_zh": "原码、反码、补码",
+  "scope": "Write the three negative-number forms of a given true value at a fixed word length.",
+  "qtypes": [
+   "calculate",
+   "fillblank"
+  ],
+  "must_test": [
+   "For positive numbers all three forms are identical",
+   "−11111 at 8 bits: 原码 1 0011111, 反码 1 1100000, 补码 1 1100001",
+   "The two's complement of 10110110 is 11001010",
+   "Rule for negatives: sign bit unchanged, invert the rest, add 1 to the last bit"
+  ],
+  "trap": "Inverting the sign bit together with the magnitude, or forgetting the final +1.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-twos-add",
+  "chapter": 3,
+  "title_en": "Two's complement addition and overflow",
+  "title_zh": "补码加法与溢出判断",
+  "scope": "Add two two's complement values and decide whether the 8-bit result overflowed.",
+  "qtypes": [
+   "calculate",
+   "truefalse"
+  ],
+  "must_test": [
+   "+24 + (−17) = 00011000 + 11101111 = 00000111 = +7, carry out discarded",
+   "+127 + (+3) = 01111111 + 00000011 = 10000010, which is −126",
+   "The 8-bit two's complement range is −128 to +127",
+   "Overflow iff two positives give a negative or two negatives give a positive"
+  ],
+  "trap": "Reading 10000010 as +130 instead of calling it overflow, or keeping the carry-out bit.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch3-twos-sub",
+  "chapter": 3,
+  "title_en": "Two's complement subtraction and the 8-bit exam question",
+  "title_zh": "补码减法与真题",
+  "scope": "Turn a subtraction into adding the negated value and evaluate the lecturer's three-part 8-bit exercise.",
+  "qtypes": [
+   "calculate",
+   "spoterror"
+  ],
+  "must_test": [
+   "101 − 62 = 01100101 + 11000010 = 00100111 = 39",
+   "125 + 77 = 01111101 + 01001101 = 11001010 → overflow, since 202 > 127",
+   "−30 + 70 = 11100010 + 01000110 = 00101000 = 40",
+   "−38 − 16 = 11011010 + 11110000 = 11001010 = −54"
+  ],
+  "trap": "Accepting 11001010 in part (1) because it decodes to −54 - legality depends on whether the true result fits −128 to +127, not on the bits.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch3-ieee754-layout",
+  "chapter": 3,
+  "title_en": "IEEE 754 field layout",
+  "title_zh": "IEEE 754 字段布局",
+  "scope": "Give the exact field widths of single and double precision and say what each field stores.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Single: 1 sign + 8 exponent + 23 mantissa = 32 bits, excess_127",
+   "Double: 1 sign + 11 exponent + 52 mantissa = 64 bits, excess_1023",
+   "After normalisation the digit before the radix point is always 1 and is not stored",
+   "The mantissa field holds only the bits after the radix point"
+  ],
+  "trap": "Storing the leading 1 in the mantissa, or swapping the 8-bit and 11-bit exponent widths.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch3-excess",
+  "chapter": 3,
+  "title_en": "Excess (biased) exponent encoding",
+  "title_zh": "余码（偏移码）",
+  "scope": "Encode and decode a signed exponent with excess_127.",
+  "qtypes": [
+   "calculate",
+   "spoterror"
+  ],
+  "must_test": [
+   "Excess code = integer value + magic number, then convert to binary",
+   "8-bit excess with magic 127 covers −127 to +128, magic 128 covers −128 to +127",
+   "+25 with excess_127 = 25 + 127 = 152 = 1001 1000",
+   "−25 with excess_127 = −25 + 127 = 102 = 0110 0110"
+  ],
+  "trap": "Forgetting to add 127 before converting, or memorising the slide's printed −25 row, which is a typo.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-ieee754-encode",
+  "chapter": 3,
+  "title_en": "Decimal real to IEEE 754 single precision in five steps",
+  "title_zh": "十进制实数转单精度（五步法）",
+  "scope": "Encode a decimal real such as 5.75 or 54.25 into single precision, showing S, E and M.",
+  "qtypes": [
+   "calculate",
+   "spoterror"
+  ],
+  "must_test": [
+   "5.75 = 101.11 = 1.0111 × 2², so S = 0 and E = 2 + 127 = 129 = 10000001",
+   "5.75 → 0 10000001 01110000000000000000000 (mantissa 0111 padded with 19 zeros)",
+   "54.25 = 110110.01 = 1.1011001 × 2⁵, so E = 5 + 127 = 132 = 10000100",
+   "54.25 mantissa = 10110010000000000000000"
+  ],
+  "trap": "Padding the mantissa on the left or to fewer than 23 bits, which silently changes the value.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch3-ascii",
+  "chapter": 3,
+  "title_en": "ASCII codes and ordering",
+  "title_zh": "ASCII 编码",
+  "scope": "Recall the ASCII codes for 0, A, a, space, CR and LF and apply the ordering rule.",
+  "qtypes": [
+   "fillblank",
+   "mcq"
+  ],
+  "must_test": [
+   "ASCII is 7 bits and 128 characters (95 printable + 33 control), extended ASCII is 8 bits and 256",
+   "\"0\" = 30H, \"A\" = 41H, \"a\" = 61H, space = 20H, CR = 0DH, LF = 0AH",
+   "Uppercase is 32 (20H) less than lowercase",
+   "Ordering is digits 0-9 < A-Z < a-z, each run incrementing by 1"
+  ],
+  "trap": "Reversing the case relation and claiming \"a\" is smaller than \"A\", or treating the first 32 codes as printable.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-unicode-utf8",
+  "chapter": 3,
+  "title_en": "Unicode and variable-length UTF-8",
+  "title_zh": "Unicode 与 UTF-8",
+  "scope": "Apply the UTF-8 length rules and encode a character such as 汉.",
+  "qtypes": [
+   "calculate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "UTF-8 is variable length in bytes: 0000-007F 1 byte, 0080-07FF 2, 0800-FFFF 3, 10000-10FFFF 4",
+   "汉 = U+6C49 lies in 0800-FFFF, so it takes 3 bytes: E6 B1 89",
+   "A 16-bit Unicode mapping holds 65536 characters, and its first 256 equal extended ASCII",
+   "In UTF-8 an English letter is 1 byte and a Chinese character is 3 bytes"
+  ],
+  "trap": "Assuming a Chinese character takes 2 bytes because Unicode is 16-bit.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch3-text-compression",
+  "chapter": 3,
+  "title_en": "Keyword, run-length and Huffman encoding",
+  "title_zh": "关键词编码、游程编码与 Huffman",
+  "scope": "Apply keyword and run-length encoding to a string and say which scheme suits which data.",
+  "qtypes": [
+   "calculate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Keyword encoding: # = the, $ = that, ~ = their, + = and, and 656 characters become 596",
+   "RLE writes marker + value + count, so bbbbbbbbjjjkllqqqqqq+++++ becomes *b8jjjkll*q6*+5 with ratio 15/25 = 0.6",
+   "j and l stay unencoded because a run of one would grow longer",
+   "Huffman gives frequent characters shorter codes and is a prefix code: ballboard is 4 bytes vs 18 bytes in Unicode, ratio ≈ 0.222"
+  ],
+  "trap": "Run-length-encoding single characters, which lengthens the data, or calling Huffman lossy.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch3-audio",
+  "chapter": 3,
+  "title_en": "Audio digitization: sampling, quantization, coding",
+  "title_zh": "音频数字化",
+  "scope": "Put the three audio steps in order, read the sample-and-quantize example, and say why MP3 is lossy.",
+  "qtypes": [
+   "order",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Order: sampling → quantization → coding",
+   "Samples 4 6 5 4 3 4 quantized into 0-63 and coded as 4 → 000 100, 6 → 000 110",
+   "About 40,000 samples per second already reproduces reasonably good sound",
+   "MP3 = MPEG-2 audio layer 3: drop frequencies the ear cannot perceive, then apply Huffman - mainly lossy"
+  ],
+  "trap": "Swapping sampling and quantization, or calling MP3 lossless because it uses Huffman inside.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-image",
+  "chapter": 3,
+  "title_en": "Colour depth, image size, bitmap vs vector",
+  "title_zh": "颜色深度、图像大小与位图 / 矢量图",
+  "scope": "Compute the raw size of an uncompressed image and choose between a bitmap and a vector representation.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "HiColor = 16 bits (RGB 5+5+5), TrueColor = 24 bits (RGB 8+8+8), and 24-bit gives 2²⁴ = 16,777,216 colours",
+   "Bytes = pixel count × colour depth ÷ 8, so 640 × 480 at 24 bits = 640×480×24÷8 = 921,600 B ≈ 900 KB",
+   "BMP suits run-length encoding, GIF is indexed (≤256 colours) with animation, PNG is lossless without animation, JPEG is lossy",
+   "Vector stores geometry as formulas (a circle is centre plus radius) and scales without loss, bitmap stores pixels and distorts"
+  ],
+  "trap": "Forgetting to divide by 8, which makes the answer eight times too large.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch3-video",
+  "chapter": 3,
+  "title_en": "Video compression: temporal and spatial",
+  "title_zh": "视频压缩",
+  "scope": "Explain what a codec is and distinguish temporal from spatial compression.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Video = frames ordered in time, and codec = COmpressor/DEcompressor",
+   "Almost all video codecs use lossy compression",
+   "Temporal compression works between frames and stores only what changed, spatial compression works inside one frame",
+   "30 frames per second of true colour is hundreds of MB per second"
+  ],
+  "trap": "Swapping temporal and spatial compression.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch4-gates",
+  "chapter": 4,
+  "title_en": "Six gates and their truth tables",
+  "title_zh": "六种门与真值表",
+  "scope": "Give the truth table of NOT, AND, OR, XOR, NAND and NOR and translate between a Boolean expression, a logic diagram and a truth table.",
+  "qtypes": [
+   "mcq",
+   "fillblank",
+   "draw"
+  ],
+  "must_test": [
+   "AND outputs 1 only when all inputs are 1, OR outputs 0 only when all inputs are 0",
+   "XOR outputs 1 when the inputs differ, NAND is NOT AND (all 1s give 0), NOR is NOT OR (all 0s give 1)",
+   "A three-input gate has 2³ = 8 truth-table rows",
+   "Three ways to describe a circuit: Boolean expression, logic diagram, truth table"
+  ],
+  "trap": "Confusing XOR with OR on the 1,1 row, where OR gives 1 and XOR gives 0.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch4-masks",
+  "chapter": 4,
+  "title_en": "Masks: reset, set and toggle",
+  "title_zh": "三种掩码：复位、置位、反转",
+  "scope": "Build the 8-bit mask that clears, sets or toggles given bits and identify which operation produced a given result.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "Clear with AND 0, set with OR 1, toggle with XOR 1",
+   "To reset the rightmost 3 bits the mask is 11111000",
+   "To set or to toggle the rightmost 3 bits the mask is 00000111",
+   "00110101 applied to 10100110 giving 10010011 is XOR"
+  ],
+  "trap": "Believing the clear-mask and the set-mask are identical, or using OR to clear bits.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch4-shift",
+  "chapter": 4,
+  "title_en": "Arithmetic shift and overflow",
+  "title_zh": "算术移位与溢出",
+  "scope": "Shift a two's complement value left or right and decide from the sign bit whether it overflowed.",
+  "qtypes": [
+   "calculate",
+   "truefalse"
+  ],
+  "must_test": [
+   "Arithmetic left shift moves all bits left, drops the leftmost bit and enters 0 on the right",
+   "Left shift by 1 is about ×2, arithmetic right shift by 1 is about ÷2 and fills the sign bit",
+   "If the new sign bit differs from the old one the result overflowed, so 01010000 shifted left overflows",
+   "The same bit string can be a dropped bit (garbage) or a real negative number"
+  ],
+  "trap": "Shifting right with a 0 fill on a negative value instead of copying the sign bit.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch4-combinational-sequential",
+  "chapter": 4,
+  "title_en": "Combinational vs sequential circuits and circuit equivalence",
+  "title_zh": "组合电路与时序电路",
+  "scope": "Say whether a circuit's output depends only on the current inputs, and simplify with Boolean algebra.",
+  "qtypes": [
+   "mcq",
+   "spoterror",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Combinational output depends only on current inputs, sequential also depends on the circuit's present state because outputs feed back to inputs",
+   "A(B + C) = AB + AC, while slide 45 prints AB + BC, which is the typo",
+   "Equivalent circuits give the same output for the same inputs but can cost very different numbers of gates",
+   "A 3-control-line multiplexer selects among 2³ = 8 data inputs"
+  ],
+  "trap": "Copying the slide's A(B + C) = AB + BC, or calling an adder a sequential circuit.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch4-adders",
+  "chapter": 4,
+  "title_en": "Half adder and full adder",
+  "title_zh": "半加器与全加器",
+  "scope": "Give the sum and carry equations of a half adder and explain what the full adder adds.",
+  "qtypes": [
+   "mcq",
+   "fillblank",
+   "draw"
+  ],
+  "must_test": [
+   "Half adder: sum = A ⊕ B and carry = A · B, i.e. one XOR plus one AND",
+   "Half-adder truth table: 1 + 1 gives sum 0 and carry 1",
+   "The full adder also takes the carry-in from the lower bit, so it has three inputs",
+   "Chaining n full adders gives an n-bit adder"
+  ],
+  "trap": "Thinking the half adder can be chained directly for multi-bit addition, which ignores the carry-in.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch4-sr-latch",
+  "chapter": 4,
+  "title_en": "S-R latch as one bit of memory",
+  "title_zh": "S-R 锁存器",
+  "scope": "Explain how a circuit with feedback can hold one bit, and state the condition that must not occur.",
+  "qtypes": [
+   "shortanswer",
+   "mcq"
+  ],
+  "must_test": [
+   "The S-R latch stores 1 binary digit, and its output X is fed back to its input, which makes it sequential",
+   "Outputs X and Y are always complementary, with X = 1 meaning a stored 1",
+   "S and R must not both be 0",
+   "This is the physical starting point of memory, hence of RAM and registers"
+  ],
+  "trap": "Treating the latch as combinational, or ignoring the S = R = 0 restriction.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-vonneumann",
+  "chapter": 5,
+  "title_en": "von Neumann architecture and the stored-program concept",
+  "title_zh": "冯·诺依曼结构与存储程序概念",
+  "scope": "List the four components and the two key ideas of the von Neumann machine.",
+  "qtypes": [
+   "mcq",
+   "shortanswer",
+   "fillblank"
+  ],
+  "must_test": [
+   "Four components: ALU, control unit, memory, input/output",
+   "Two ideas: the stored program (instructions and data both live in memory) and sequential instruction execution",
+   "CPU = ALU + control unit, with memory and I/O completing the three subsystems",
+   "Before this, programs were loaded by wiring plugs, switches or punched cards"
+  ],
+  "trap": "Naming \"CPU + memory + I/O\" as four components, or forgetting that instructions are stored as data.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch5-fetch-execute",
+  "chapter": 5,
+  "title_en": "Fetch-decode-execute cycle, PC and IR",
+  "title_zh": "取指—译码—执行周期",
+  "scope": "Order the four steps of the cycle and say what PC and IR hold.",
+  "qtypes": [
+   "order",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Fetch → Decode → Get data → Execute, then back to fetch",
+   "PC holds the address of the next instruction, IR holds the instruction currently executing",
+   "A jump (if / for) is physically a change to PC",
+   "The cycle never stops while the machine is on"
+  ],
+  "trap": "Saying PC holds the current instruction, or placing Execute before Decode.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-buses",
+  "chapter": 5,
+  "title_en": "Three buses and their widths",
+  "title_zh": "三条总线与字长",
+  "scope": "Name the three buses, say what determines each width, and what an \"N-bit processor\" can mean.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Data bus carries data and its width equals the word length",
+   "Address bus carries addresses and its width equals the number of address bits",
+   "Control bus carries control signals, its width following the number of control instructions",
+   "\"N-bit\" may mean N-bit general registers, ALU, address or data bus"
+  ],
+  "trap": "Saying the address bus width is the word length, which is the data bus.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-memory-address",
+  "chapter": 5,
+  "title_en": "Memory cells, byte addressing and address space",
+  "title_zh": "内存单元、按字节寻址与地址空间",
+  "scope": "Compute an address space from memory size and explain why address width caps memory.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "Memory is a set of cells, each with a unique physical address",
+   "Byte-addressable means one address covers one byte, which is what most computers do",
+   "2⁸ bytes with 1-byte addressing gives addresses 0 to 255, so 8 address bits",
+   "A 32-bit address reaches 4GB"
+  ],
+  "trap": "Numbering a 256-cell space 1 to 256 instead of 0 to 255.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-storage-hierarchy",
+  "chapter": 5,
+  "title_en": "RAM, ROM, secondary storage and the hierarchy",
+  "title_zh": "RAM、ROM 与存储层次",
+  "scope": "Contrast RAM with ROM and place register, cache, main memory and disk on the speed/size/cost ladder.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "RAM is readable and writable but volatile, ROM is read-only and nonvolatile",
+   "Four secondary storage types: magnetic tape (sequential only), magnetic disk, optical disk (CD/DVD/Blu-ray), flash memory",
+   "Hierarchy: registers fastest/smallest/dearest → cache → main memory → disk slowest/largest/cheapest",
+   "In the lecturer's two choice questions cache is fastest and the hard disk has the largest capacity"
+  ],
+  "trap": "Calling ROM volatile, or saying cache is larger than main memory.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-disk-times",
+  "chapter": 5,
+  "title_en": "Seek time, latency, access time and transfer rate",
+  "title_zh": "磁盘的四个时间",
+  "scope": "Break disk access time into its parts and order them correctly.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "Seek time = moving the head to the right track, latency = waiting for the sector to rotate under the head",
+   "Access time = seek time + latency",
+   "Transfer rate = the rate data moves from disk to memory",
+   "CD 1× = 150KB/s and DVD 1× = 1350KB/s, and magnetic tape can only be accessed sequentially"
+  ],
+  "trap": "Adding transfer rate into access time, or swapping seek and latency.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch5-parallel",
+  "chapter": 5,
+  "title_en": "Four forms of parallelism, pipelining and multicore",
+  "title_zh": "并行四种形式、流水线与多核",
+  "scope": "Order the four levels of parallelism and explain why multicore replaced ever-higher clock rates.",
+  "qtypes": [
+   "order",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Four forms, smallest to largest: bit-level → instruction-level → data-level → task-level",
+   "Bit-level means a wider word (8 to 64 bits), instruction-level means pipelining and superscalar",
+   "Pipelining overlaps stages so several instructions are in flight, but each stage is still serial internally",
+   "Clock rate and power are exponentially related, so cooling cannot fix the heat - hence multiple cores"
+  ],
+  "trap": "Putting data-level before instruction-level, or claiming pipelining removes the need for multiple cores.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch6-machine-language",
+  "chapter": 6,
+  "title_en": "Machine language and its three properties",
+  "title_zh": "机器语言",
+  "scope": "State the definition of machine language and its three properties.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Machine language is instructions encoded in binary and built into the hardware of a particular computer",
+   "Each processor family has its own instruction set, so x86 instructions do not run on ARM",
+   "The CPU's digital logic recognises the binary encoding directly, with no translator",
+   "One machine instruction does one very low-level thing, such as loading a value into the accumulator"
+  ],
+  "trap": "Claiming machine language is portable across CPUs, or that a translator is needed to run it.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch6-pep9",
+  "chapter": 6,
+  "title_en": "Pep/9 virtual computer: PC, IR, A and 64KB",
+  "title_zh": "Pep/9 虚拟机",
+  "scope": "Name what PC, IR and A hold in Pep/9 and give its memory size correctly.",
+  "qtypes": [
+   "mcq",
+   "fillblank",
+   "spoterror"
+  ],
+  "must_test": [
+   "PC = address of the next instruction, IR = copy of the instruction being executed, A = accumulator holding operands and results",
+   "Pep/9 is Warford's virtual computer with 40 machine instructions",
+   "Main memory is 64KB with one byte per cell, and 64KB = 64 × 1024 = 65,536 bytes",
+   "The slide's \"65,636 bytes\" is a typo"
+  ],
+  "trap": "Quoting 65,636 bytes from the slide, or saying IR holds the next instruction.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch6-addressing",
+  "chapter": 6,
+  "title_en": "Instruction format and immediate vs direct addressing",
+  "title_zh": "指令格式与立即寻址 / 直接寻址",
+  "scope": "Split an instruction into its three parts and say whether the operand field is a value or an address.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Three parts: operation code, register specifier, addressing-mode specifier",
+   "Immediate (i) means the operand is the data itself, e.g. LDBA 'H',i",
+   "Direct (d) means the operand is the address of the data, e.g. STBA 0xFC16,d",
+   "In Pep/9 the register specifier always names the accumulator A"
+  ],
+  "trap": "Reversing i and d, which the notes flag as the most common mistake.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch6-assembler",
+  "chapter": 6,
+  "title_en": "Assembly language, the assembler and pseudo operations",
+  "title_zh": "汇编语言、汇编器与伪操作",
+  "scope": "Say what an assembler does and separate executable instructions from pseudo operations.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A mnemonic is the readable name of a machine instruction (LDBA, STBA, ADDA, BR, STOP)",
+   "The assembler replaces each mnemonic instruction with the equivalent machine code and produces a listing",
+   "The listing has three columns: address, machine code, source line",
+   "Pseudo operations (.END, .BLOCK, .WORD/.BYTE) instruct the assembler and produce no machine instruction"
+  ],
+  "trap": "Calling .END an executable instruction, or saying the assembler optimises rather than translating one-for-one.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch6-pseudocode",
+  "chapter": 6,
+  "title_en": "Pseudocode: no grammar rules, six functions",
+  "title_zh": "伪代码",
+  "scope": "State what pseudocode is and is not, and recognise its assignment, I/O, selection and loop forms.",
+  "qtypes": [
+   "truefalse",
+   "shortanswer",
+   "mcq"
+  ],
+  "must_test": [
+   "Pseudocode is English phrases plus indentation, has no grammar rules, and must be consistent and unambiguous",
+   "It cannot be compiled or interpreted into executable code",
+   "Functions: variables, assignment (Set … to …), Write/Print, Read/Get, IF/ELSE IF/ELSE, WHILE",
+   "Three ways to express an algorithm are natural language, flow chart and pseudocode, where natural language is ambiguous and a flow chart gets unwieldy"
+  ],
+  "trap": "Claiming pseudocode can be compiled, or that it must obey strict syntax.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch6-write-algorithm",
+  "chapter": 6,
+  "title_en": "Writing a scored pseudocode algorithm",
+  "title_zh": "手写算法（按步给分）",
+  "scope": "Write a pseudocode algorithm for the lecturer's three-number question or the narcissistic-number task.",
+  "qtypes": [
+   "shortanswer",
+   "simulate"
+  ],
+  "must_test": [
+   "Exam question: read three numbers, set result to num1 + num3 − num2, print result, marked as Set result to 0 (1), Read num1/num2/num3 (2 each), the computation (2), Print result (1)",
+   "A narcissistic number equals the sum of the cubes of its digits",
+   "Under 1000 there are exactly four: 153, 370, 371, 407",
+   "153 = 1³ + 5³ + 3³, using DIV for integer division and MOD for the remainder"
+  ],
+  "trap": "Writing the expression as num1 + num2 − num3, or listing 371 and 407 but missing 370.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch6-testing",
+  "chapter": 6,
+  "title_en": "Test plans, code coverage and data coverage",
+  "title_zh": "测试计划与代码 / 数据覆盖",
+  "scope": "Define a test plan and choose between code coverage and data coverage for a given testing situation.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A test plan is a document stating how many times the program must run and with what data to test it thoroughly",
+   "Code coverage looks at the code and requires every branch and path to be executed",
+   "Data coverage looks at the permitted data values and is black-box testing",
+   "Test plan implementation means running the listed cases and checking the output against the expectation"
+  ],
+  "trap": "Calling data coverage white-box, or thinking a test plan is the source code of the tests.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-polya",
+  "chapter": 7,
+  "title_en": "Polya's four steps",
+  "title_zh": "Polya 四步",
+  "scope": "List Polya's four steps and explain why the fourth one matters.",
+  "qtypes": [
+   "order",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Understand the problem → Devise a plan → Carry out the plan → Look back",
+   "Look back is the step students drop, and it is where checking and improving happen",
+   "The checklist comes from How to Solve It and generalises beyond mathematics",
+   "Devise a plan covers strategies such as asking questions, not reinventing the wheel and divide and conquer"
+  ],
+  "trap": "Stopping after step 3 and omitting Look back.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch7-phases",
+  "chapter": 7,
+  "title_en": "Four phases of solving a problem by computer",
+  "title_zh": "计算机求解问题的四个阶段",
+  "scope": "Name the four phases in order and explain why they flow backwards.",
+  "qtypes": [
+   "order",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Analysis and Specification → Algorithm Development → Implementation → Maintenance",
+   "Algorithm development = develop the algorithm plus test it, implementation = code it plus test it",
+   "Every phase contains testing or verification",
+   "A changed requirement sends you back to an earlier phase, so the arrows run both ways"
+  ],
+  "trap": "Putting Implementation before Algorithm Development, or claiming the phases run strictly forward.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-algorithm-abstract",
+  "chapter": 7,
+  "title_en": "Algorithm definition, abstract vs concrete steps, top-down design",
+  "title_zh": "算法的定义与抽象步骤",
+  "scope": "Give the formal definition of an algorithm and turn an abstract step into a concrete one.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Algorithm = a set of unambiguous instructions to solve a problem in finite time using finite data",
+   "\"Determine Dress\" is an abstract step, while \"if temperature > 90 write Texas weather: wear shorts\" is concrete",
+   "Algorithm development is the process of turning abstract steps into concrete ones",
+   "Top-down design looks at which tasks are needed, object-oriented design looks at which data are involved"
+  ],
+  "trap": "Defining an algorithm without the words finite and unambiguous, or calling a vague plan an algorithm.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-control-structures",
+  "chapter": 7,
+  "title_en": "Control structures: count-controlled and event-controlled loops",
+  "title_zh": "控制结构与两种循环",
+  "scope": "Classify a loop as count- or event-controlled and evaluate a multi-way IF/ELSE IF chain.",
+  "qtypes": [
+   "mcq",
+   "simulate"
+  ],
+  "must_test": [
+   "A control structure is an instruction that determines the order in which other instructions execute",
+   "A count-controlled loop stops when a count reaches a limit, an event-controlled loop stops when an event occurs",
+   "In the event-controlled sum the event is reading a non-positive number",
+   "In an IF / ELSE IF chain the first true branch wins, so stricter conditions go first"
+  ],
+  "trap": "Calling \"read until a non-positive value\" count-controlled, or ordering the IF branches loosely.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-records-arrays",
+  "chapter": 7,
+  "title_en": "Records vs arrays",
+  "title_zh": "记录与数组",
+  "scope": "Choose between a record and an array for a given collection and index an array correctly.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Record: heterogeneous fields accessed by name (employee.name, employee.age)",
+   "Array: homogeneous elements accessed by index, with subscripts from 0 to length-1",
+   "The last valid subscript is length-1, not length",
+   "Filling an array needs a separate counter for how many slots are in use"
+  ],
+  "trap": "Using length as the last subscript, causing an off-by-one.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-sequential-search",
+  "chapter": 7,
+  "title_en": "Sequential search and its two stopping conditions",
+  "title_zh": "顺序查找",
+  "scope": "Trace a sequential search and explain how a sorted array allows an early stop.",
+  "qtypes": [
+   "simulate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Sequential search compares from the first element one by one",
+   "Two ways to stop: the item is found, or every element has been examined",
+   "In a sorted array, once data[index] > searchItem you can stop and report not found",
+   "The early stop only saves part of the work, since it is still a linear scan"
+  ],
+  "trap": "Forgetting the \"examined everything\" condition and looping past the end.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch7-binary-search",
+  "chapter": 7,
+  "title_en": "Binary search: precondition, trace and limits",
+  "title_zh": "二分查找",
+  "scope": "Trace a binary search on a sorted array and justify when it is not worth using.",
+  "qtypes": [
+   "simulate",
+   "calculate",
+   "truefalse"
+  ],
+  "must_test": [
+   "Precondition: the array must be sorted",
+   "Compare with the middle element, discard one half and repeat, with first = 0, last = length-1, middle = (first + last) / 2",
+   "Average comparisons: n = 100 about 50 vs 7, n = 1 000 about 500 vs 10, n = 1 000 000 about 500 000 vs 20",
+   "Not always better: if the data is unsorted, sorting first can cost more than a linear scan, and for tiny n the difference does not matter"
+  ],
+  "trap": "Claiming binary search works on unsorted data, or that it is always better than sequential search.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch7-selection-sort",
+  "chapter": 7,
+  "title_en": "Selection sort trace",
+  "title_zh": "选择排序",
+  "scope": "Run selection sort on a small array round by round.",
+  "qtypes": [
+   "simulate",
+   "calculate"
+  ],
+  "must_test": [
+   "Each round finds the smallest remaining item and swaps it with data[firstUnsorted]",
+   "35 12 90 4 7 → 4 12 90 35 7 → 4 7 90 35 12 → 4 7 12 35 90",
+   "About n²/2 comparisons, independent of the initial order",
+   "If the smallest item is already in place, that round swaps nothing and the array looks unchanged"
+  ],
+  "trap": "Assuming every round must change the array, and marking a round wrong when nothing moved.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch7-bubble-insertion",
+  "chapter": 7,
+  "title_en": "Bubble sort and insertion sort",
+  "title_zh": "冒泡排序与插入排序",
+  "scope": "Run bubble or insertion sort on a small array and say when each is fastest.",
+  "qtypes": [
+   "simulate",
+   "mcq"
+  ],
+  "must_test": [
+   "Bubble sort compares adjacent pairs from the end towards the front, so the smallest bubbles up",
+   "A swap flag lets bubble sort exit as soon as a round makes no swap, which is fastest when the data is already sorted",
+   "Insertion sort keeps a sorted prefix and bubbles the new element up into place",
+   "Insertion on 5 1 4 2 8 gives 5 then 1 → 1 5 → 1 4 5 → 1 2 4 5 → 1 2 4 5 8"
+  ],
+  "trap": "Describing bubble sort as comparing from the front, or mixing it up with selection sort.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch7-quicksort",
+  "chapter": 7,
+  "title_en": "Quicksort: split value and recursion",
+  "title_zh": "快速排序",
+  "scope": "Apply one quicksort split and state what the recursion sorts.",
+  "qtypes": [
+   "simulate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Choose a splitVal, partition so the left part is ≤ splitVal and the right part is > splitVal, then sort each part recursively",
+   "Split: left moves right until it finds a value > splitVal and right moves left until it finds a value < splitVal, the pair is swapped, finally splitVal goes to splitPoint",
+   "Quicksort(first, last) with first < last recurses on (first, splitPoint-1) and (splitPoint+1, last)",
+   "Average about n·log₂n comparisons, worst case when every split is lopsided, and the split value never changes the final result"
+  ],
+  "trap": "Forgetting the base case first < last, or believing the choice of splitVal changes the sorted output.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch7-recursion",
+  "chapter": 7,
+  "title_en": "Recursion: base case and general case",
+  "title_zh": "递归的两件套",
+  "scope": "Write or trace a recursive routine and explain what happens without a base case.",
+  "qtypes": [
+   "shortanswer",
+   "simulate",
+   "spoterror"
+  ],
+  "must_test": [
+   "Base case = a case with an answer already known (Factorial(0) = 1), general case = express the answer using a smaller instance",
+   "Factorial(N) = N × Factorial(N-1)",
+   "Without a base case the routine calls itself forever, which in C++ is a stack overflow",
+   "Each call must shrink the problem (n-1, half, one element less)"
+  ],
+  "trap": "Writing only the general case, or recursing without shrinking the problem.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch7-abstraction-hiding",
+  "chapter": 7,
+  "title_en": "Information hiding and the three abstractions",
+  "title_zh": "信息隐藏与三种抽象",
+  "scope": "Distinguish information hiding from abstraction and classify data, procedural and control abstraction.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Information hiding = concealing a module's details in order to control access to it",
+   "Abstraction = a model of a complex system keeping only the details the observer needs",
+   "The two are two sides of the same coin",
+   "Data abstraction separates the logical view of data from its implementation, procedural does it for actions and control for control structures"
+  ],
+  "trap": "Treating abstraction and information hiding as unrelated, or assigning control abstraction to data.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-adt",
+  "chapter": 8,
+  "title_en": "Abstract data type and the three views",
+  "title_zh": "抽象数据类型与三种视图",
+  "scope": "Define an ADT and place a statement at the application, logical or implementation level.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "An ADT specifies the properties (data) and operations of a type independently of any implementation",
+   "Application level = what the data means in this problem, logical level = the common operations, implementation level = the concrete structure",
+   "\"Stack implemented with an array\" is implementation level, \"a stack inserts and deletes only at the top\" is logical level",
+   "A data structure is the implementation of an ADT's composite fields, and a container is an object whose job is to hold other objects"
+  ],
+  "trap": "Answering a level question with the wrong layer, e.g. calling the array implementation logical.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-array-vs-list",
+  "chapter": 8,
+  "title_en": "Array vs list, and array-based vs linked implementation",
+  "title_zh": "数组与表、数组式与链接式",
+  "scope": "Tell a concrete array from the list ADT and describe how the two implementations store elements.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "An array is a concrete structure (same type, contiguous, accessed by index), a list is an ADT accessed through Add, Remove, Get next and More items",
+   "List operations are Add item, Remove item, Get next item and More items, and traversal starts with Reset",
+   "Array-based: elements contiguous, the next element found by index + 1",
+   "Linked-based: elements need not be adjacent, each element records where the next one is"
+  ],
+  "trap": "Saying an array is an ADT, or that a list can only be implemented with an array.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-stack",
+  "chapter": 8,
+  "title_en": "Stack: LIFO, Push and Pop",
+  "title_zh": "栈",
+  "scope": "Predict the output order for a stack and name the operations.",
+  "qtypes": [
+   "simulate",
+   "mcq"
+  ],
+  "must_test": [
+   "A stack is an abstract type accessed at one end only, the top",
+   "LIFO (Last In, First Out), with Push inserting, Pop removing and IsEmpty testing",
+   "Input A B C produces output C B A",
+   "The review page's FILO (First In, Last Out) describes the same rule"
+  ],
+  "trap": "Predicting A B C for a stack, i.e. confusing it with a queue.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-queue",
+  "chapter": 8,
+  "title_en": "Queue: FIFO, Enqueue and Dequeue",
+  "title_zh": "队列",
+  "scope": "Predict the output order for a queue and recognise its operation synonyms.",
+  "qtypes": [
+   "simulate",
+   "mcq"
+  ],
+  "must_test": [
+   "A queue lets elements enter at one end and leave at the other",
+   "FIFO (First In, First Out), with Enqueue/Enque inserting and Dequeue/Deque removing",
+   "Input A B C produces output A B C",
+   "Synonyms to recognise: Enter/Insert for enqueue and Delete/Remove for dequeue"
+  ],
+  "trap": "Thinking a queue reverses the input order.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-binary-tree-bst",
+  "chapter": 8,
+  "title_en": "Binary tree and the BST property",
+  "title_zh": "二叉树与二叉搜索树",
+  "scope": "State what makes a tree binary and what extra condition makes it a BST.",
+  "qtypes": [
+   "mcq",
+   "truefalse",
+   "draw"
+  ],
+  "must_test": [
+   "A binary tree has one root, each node has at most two children, and there is exactly one path from the root to any node",
+   "Terms: root, child, leaf (no children), subtree, path",
+   "BST: for every node, all values in the left subtree are smaller and all in the right subtree are greater",
+   "A BST is always a binary tree, but a binary tree need not be a BST"
+  ],
+  "trap": "Checking the BST property only at the root instead of at every node.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-bst-search",
+  "chapter": 8,
+  "title_en": "BST search path and insertion",
+  "title_zh": "BST 的查找与插入",
+  "scope": "Trace the nodes visited while searching a BST and explain why only one side is followed.",
+  "qtypes": [
+   "simulate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "At each node: equal means found, smaller goes left, larger goes right, null means absent",
+   "On the sample tree 18 is found via 15 → 17 → 19 → 18, while 4 gives 15 → 7 → 5 → 1 → null and is not found",
+   "Each comparison eliminates a whole subtree, so only one side is ever followed",
+   "Insertion follows the same path and hangs the new value on the empty slot, and insertion order changes the tree's shape"
+  ],
+  "trap": "Visiting both subtrees, or reversing the left/right rule for smaller and larger.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch8-inorder",
+  "chapter": 8,
+  "title_en": "In-order traversal of a BST",
+  "title_zh": "中序遍历",
+  "scope": "Give the output of the lecturer's Print routine on a given BST.",
+  "qtypes": [
+   "simulate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Print(tree) does Print(left), write the node, Print(right), i.e. left → root → right",
+   "That order is called in-order traversal",
+   "On the sample tree the output is 1, 5, 6, 7, 8, 10, 15, 16, 17, 18, 19, 21",
+   "In-order traversal of any BST yields sorted order"
+  ],
+  "trap": "Printing the node first (pre-order), which destroys the sorted output.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch8-graphs",
+  "chapter": 8,
+  "title_en": "Graphs: vertices, edges, directed vs undirected",
+  "title_zh": "图与有向 / 无向图",
+  "scope": "Define a graph and distinguish it from a tree.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A graph is a set of vertices plus a set of edges joining them",
+   "Undirected edges have no direction (siblings), directed edges point from one vertex to another and may self-loop",
+   "A tree has a root, no cycles and exactly one path from the root to each node, while a graph may have cycles and several paths",
+   "A tree is a special case of a graph"
+  ],
+  "trap": "Saying a tree can contain a cycle, or that every graph has a root.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch8-dfs-bfs",
+  "chapter": 8,
+  "title_en": "DFS with a stack, BFS with a queue",
+  "title_zh": "深度优先与广度优先",
+  "scope": "Decide which search uses which container and which one answers \"fewest transfers\".",
+  "qtypes": [
+   "mcq",
+   "shortanswer",
+   "simulate"
+  ],
+  "must_test": [
+   "DFS uses a stack and follows one path as deep as possible before backing up",
+   "BFS uses a queue and expands one layer at a time",
+   "BFS guarantees the fewest edges or fewest transfers on an unweighted graph, DFS does not",
+   "Both must mark vertices as visited or a cyclic graph loops forever"
+  ],
+  "trap": "Swapping the containers, or choosing DFS for a fewest-steps question.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch8-subprogram-params",
+  "chapter": 8,
+  "title_en": "Parameters vs arguments, value vs reference",
+  "title_zh": "形参 / 实参与值参数 / 引用参数",
+  "scope": "Decide whether a parameter must be passed by reference and say what each parameter kind passes.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Parameters (formal parameters) appear in the subprogram definition, arguments (actual parameters) appear in the call",
+   "A value parameter passes a copy, so changes never reach the caller, a reference parameter passes an address, so they do",
+   "In Insert(list, item) the list must be by reference because the routine changes list.values[...] and list.length",
+   "item may be by value because it is only read"
+  ],
+  "trap": "Passing the list by value and expecting the caller's list to grow.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch9-class-object",
+  "chapter": 9,
+  "title_en": "Class, object, fields and methods",
+  "title_zh": "类与对象",
+  "scope": "Distinguish a class from an object and label fields and methods.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A class is a description of a group of similar objects, i.e. a template",
+   "An object is a concrete instance of a class, and instance emphasises membership of a class",
+   "Fields hold attribute data (name, colour, date) and methods are named algorithms defining behaviour",
+   "Instantiation creates an object, e.g. with new"
+  ],
+  "trap": "Saying a class is an object, or swapping fields and methods.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch9-ood-stages",
+  "chapter": 9,
+  "title_en": "OOD's four stages, responsibilities and CRC cards",
+  "title_zh": "面向对象设计四阶段",
+  "scope": "Order OOD's four stages and classify a responsibility as knowledge or behaviour.",
+  "qtypes": [
+   "order",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Brainstorming → Filtering → Scenarios → Responsibility Algorithms",
+   "Knowledge responsibility = what the class must know about itself, behaviour responsibility = what it must be able to do",
+   "A CRC card records Class, Responsibility and Collaborator",
+   "Top-down design splits by task while OOD splits by object"
+  ],
+  "trap": "Putting \"write the responsibility algorithms\" first, or labelling \"return the month\" as behaviour.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch9-translators",
+  "chapter": 9,
+  "title_en": "Assembler, compiler and interpreter",
+  "title_zh": "汇编器、编译器与解释器",
+  "scope": "Say what each translator takes in, puts out, and when it executes.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Assembler: assembly language in, machine code out, translated first and executed separately",
+   "Compiler: high-level language in, machine code out, translated as a whole before execution",
+   "Interpreter: translates one statement and executes it immediately, producing no separate executable file",
+   "An interpreter can be viewed as a simulator"
+  ],
+  "trap": "Claiming an interpreter produces a standalone machine-code file.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch9-java-bytecode",
+  "chapter": 9,
+  "title_en": "Java Bytecode, the JVM and two kinds of portability",
+  "title_zh": "Java 字节码、JVM 与可移植性",
+  "scope": "Trace Java's translation route and distinguish compiler portability from bytecode portability.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Java source → compiled Bytecode → executed by the JVM",
+   "Bytecode is the standard intermediate machine language and the JVM is the software interpreter that runs it",
+   "Compiler portability means source code plus a compiler on each platform, recompiled per machine",
+   "Bytecode portability means compiling once and running anywhere a JVM exists"
+  ],
+  "trap": "Saying Java needs no translation, instead of translation to a standard bytecode.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch9-paradigms",
+  "chapter": 9,
+  "title_en": "Four programming paradigms",
+  "title_zh": "四种编程范型",
+  "scope": "Classify a paradigm as imperative or declarative and match it to its languages.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Imperative describes steps and declarative describes results",
+   "Imperative covers procedural (Fortran, C, C++) and object-oriented (Python, Java, Smalltalk, Simula)",
+   "Declarative covers functional (Lisp, Scheme, ML) and logic (PROLOG)",
+   "C++ is a procedural language with some OO features while Java is an OO language with some procedural features"
+  ],
+  "trap": "Putting C++ and Java on the same side, or calling Lisp logic-based.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch9-oop-trio",
+  "chapter": 9,
+  "title_en": "Encapsulation, inheritance and polymorphism",
+  "title_zh": "封装、继承与多态",
+  "scope": "Match each of the OOP trio to the problem it solves.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Encapsulation bundles data with operations and separates logical properties from implementation detail",
+   "Inheritance reuses another class's data and actions to derive a new class",
+   "Polymorphism lets the same method name have different implementations chosen by the object's actual type",
+   "Objects share the class's methods but keep their own field values"
+  ],
+  "trap": "Describing inheritance as \"the same method name behaving differently\", which is polymorphism.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch9-language-features",
+  "chapter": 9,
+  "title_en": "Strong typing, declarations and case sensitivity",
+  "title_zh": "强类型、声明与大小写",
+  "scope": "Apply strong typing and separate declaration from assignment.",
+  "qtypes": [
+   "mcq",
+   "truefalse",
+   "spoterror"
+  ],
+  "must_test": [
+   "A data type is a set of values plus the operations allowed on them, and strong typing requires only values of the correct type to be stored in a variable",
+   "A declaration binds an identifier to an entity, while an assignment computes the right-hand side and stores it in the left-hand location",
+   "Case-sensitive means A and a are different identifiers, and the slide's definition is reversed",
+   "Imperative languages rest on sequence, selection and iteration, and a reserved word cannot be used as an ordinary name"
+  ],
+  "trap": "Copying the slide and saying case-sensitive means case is ignored.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-os-roles",
+  "chapter": 10,
+  "title_en": "Operating system: system software with three roles",
+  "title_zh": "操作系统的角色",
+  "scope": "Classify the OS as system or application software and list its three roles plus the resource-sharing terms.",
+  "qtypes": [
+   "mcq",
+   "truefalse",
+   "shortanswer"
+  ],
+  "must_test": [
+   "The OS is system software, not application software",
+   "Three roles: manage resources (memory, I/O), provide the human-computer interface, and let applications use those resources",
+   "Multiprogramming keeps several programs in main memory competing for one CPU",
+   "Timesharing makes users take turns and creates the virtual-machine illusion, which is not exclusive use, and real-time systems care about response time"
+  ],
+  "trap": "Saying timesharing gives each user a dedicated machine, or that the OS is application software.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-logical-physical",
+  "chapter": 10,
+  "title_en": "Logical vs physical address, single contiguous management",
+  "title_zh": "逻辑地址与物理地址",
+  "scope": "Distinguish the two address kinds and compute a physical address under single contiguous management.",
+  "qtypes": [
+   "mcq",
+   "calculate"
+  ],
+  "must_test": [
+   "A logical address is relative to the program's own start, a physical address is the real address in main memory",
+   "Single contiguous memory management holds only the OS and one application",
+   "Physical address = start address of the program + logical address",
+   "A start of 100 and logical address 23 give physical address 123"
+  ],
+  "trap": "Using the program's logical address as the physical address, or adding the whole memory size.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-partitions",
+  "chapter": 10,
+  "title_en": "Partitioned memory, base and bounds registers",
+  "title_zh": "分区管理与基址 / 界限寄存器",
+  "scope": "State the two-step address translation under partitioned memory and say what each register holds.",
+  "qtypes": [
+   "calculate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Partitioned management allows the OS plus any number of programs, with fixed partitions cut in advance and dynamic partitions created on demand",
+   "The base register holds the start address of the current partition and the bounds register holds its length",
+   "Check first that the logical address L < length, then compute physical = base A + L",
+   "Without the bounds check a bad subscript could reach another program's memory"
+  ],
+  "trap": "Adding the base before checking the bounds, or using the base as the partition length.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch10-fit",
+  "chapter": 10,
+  "title_en": "First fit, best fit and worst fit",
+  "title_zh": "首次 / 最佳 / 最坏适配",
+  "scope": "Assign each of the five requests to a block under first, best and worst fit.",
+  "qtypes": [
+   "simulate",
+   "calculate"
+  ],
+  "must_test": [
+   "Blocks A 1000, B 700, C 750, D 1500, E 300, F 350 with requests 1000, 25, 780, 1600, 325, each treated as an independent event",
+   "First fit takes the first big enough block: A, A, A, none, A",
+   "Best fit takes the smallest big enough block: A, E, A, none, F",
+   "Worst fit takes the largest big enough block: D, D, D, none, D"
+  ],
+  "trap": "Carrying earlier allocations forward when the question says each request is independent.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch10-paging",
+  "chapter": 10,
+  "title_en": "Paging: page, offset, PMT and physical address",
+  "title_zh": "分页与页表",
+  "scope": "Split a logical address into page number and offset, look it up in the PMT and build the physical address.",
+  "qtypes": [
+   "calculate",
+   "simulate"
+  ],
+  "must_test": [
+   "A page is a fixed-size chunk of the process and a frame a fixed-size chunk of memory, and we assume page size = frame size",
+   "Page = address DIV page size and offset = address MOD page size",
+   "2566 with page size 1024 is <2, 518>",
+   "The PMT maps page 2 to frame 15, so the physical address is 15 × 1024 + 518 = 15,878"
+  ],
+  "trap": "Multiplying the page number by the page size instead of the frame number, or forgetting the offset.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch10-demand-paging",
+  "chapter": 10,
+  "title_en": "Demand paging, virtual memory and thrashing",
+  "title_zh": "按需调页、虚拟内存与抖动",
+  "scope": "Define demand paging, virtual memory and thrashing, and relate them.",
+  "qtypes": [
+   "mcq",
+   "truefalse",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Demand paging loads a page only when it is needed",
+   "Page swap brings a page in from secondary storage and usually writes another back",
+   "Virtual memory is the illusion that program size is unlimited, because the whole process need not be resident",
+   "Thrashing is constant page swapping that destroys throughput, a tradeoff rather than \"more memory is always better\""
+  ],
+  "trap": "Calling virtual memory \"unlimited physical memory\", or using thrashing for a single page fault.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-process-states",
+  "chapter": 10,
+  "title_en": "Process states and transitions",
+  "title_zh": "进程的五种状态",
+  "scope": "Name the five states and give the trigger for each transition.",
+  "qtypes": [
+   "mcq",
+   "order",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A process is a program in execution, so a program is static and a process dynamic",
+   "Five states: New, Ready, Running, Waiting, Terminated",
+   "Admitted New→Ready, Dispatch Ready→Running, Interrupt Running→Ready, I/O or event wait Running→Waiting, completion Waiting→Ready, Exit Running→Terminated",
+   "Waiting can never go straight to Running - it returns to Ready and waits to be dispatched"
+  ],
+  "trap": "Sending a waiting process straight back to Running when its I/O completes.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-pcb-context",
+  "chapter": 10,
+  "title_en": "PCB contents and context switching",
+  "title_zh": "PCB 与上下文切换",
+  "scope": "List what a PCB stores and describe what a context switch saves and restores.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A PCB holds the current PC value, all CPU register values, base/bounds values or the page table, and accounting information",
+   "One CPU means one set of registers, so the registers belong to whichever process is running",
+   "A context switch saves the running process's registers into its PCB, moves its PCB to the new state list and loads the new process's registers from its PCB",
+   "Each state is represented by a list of PCBs"
+  ],
+  "trap": "Saying a context switch copies the process's memory instead of its registers.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-scheduling-policy",
+  "chapter": 10,
+  "title_en": "Preemptive vs nonpreemptive scheduling and turnaround time",
+  "title_zh": "抢占 / 非抢占与周转时间",
+  "scope": "Classify an algorithm as preemptive or nonpreemptive and define turnaround time.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "CPU scheduling picks which Ready process moves to Running, and only one process runs at a time",
+   "Nonpreemptive means the running process gives up the CPU voluntarily, preemptive means the OS can interrupt it",
+   "FCFS, SJN and LJN are nonpreemptive while Round Robin is preemptive because its time slice expires",
+   "Turnaround time runs from first entering Ready to last leaving Running, and with all arrivals at time 0 it equals the completion time"
+  ],
+  "trap": "Calling SJN preemptive, or measuring turnaround from arrival to first dispatch.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch10-turnaround-calc",
+  "chapter": 10,
+  "title_en": "Average turnaround for FCFS, SJN and Round Robin",
+  "title_zh": "平均周转时间计算",
+  "scope": "Compute completion times and the average turnaround for the lecturer's five-process example.",
+  "qtypes": [
+   "calculate",
+   "simulate"
+  ],
+  "must_test": [
+   "Service times p1 140, p2 75, p3 320, p4 280, p5 125, all arriving at time 0",
+   "FCFS order p1 to p5 gives 140, 215, 535, 815, 940 and the average 2645 ÷ 5 = 529",
+   "SJN order p2, p5, p1, p4, p3 gives 75, 200, 340, 620, 940 and the average 2175 ÷ 5 = 435",
+   "Round Robin with slice 50 gives 515, 325, 940, 920, 640 and the average 3340 ÷ 5 = 668"
+  ],
+  "trap": "Averaging the service times instead of the completion times, or forgetting that RR moves unfinished jobs to the back of the queue.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch11-three-definitions",
+  "chapter": 11,
+  "title_en": "File, file system and directory",
+  "title_zh": "文件、文件系统与目录",
+  "scope": "Give the three definitions and explain what \"logical view\" means.",
+  "qtypes": [
+   "mcq",
+   "fillblank",
+   "shortanswer"
+  ],
+  "must_test": [
+   "File = a named collection of related data",
+   "File system = the operating system's logical view for managing files",
+   "Directory = a named grouping of files",
+   "The file system maps names, paths and permissions onto tracks, sectors and blocks"
+  ],
+  "trap": "Defining the file system as the disk itself or as one particular file.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch11-text-binary",
+  "chapter": 11,
+  "title_en": "Text vs binary files and what an extension proves",
+  "title_zh": "文本文件与二进制文件",
+  "scope": "Classify a file as text or binary and say what an extension does and does not guarantee.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "A text file stores ASCII/Unicode character codes, a binary file stores bytes in a specific format",
+   "All information is ultimately stored as binary bits, so text is bits plus a character-encoding rule",
+   "The extension indicates type and purpose so the OS can pick an application",
+   "The extension does not guarantee the content, since renaming a.jpg to a.txt does not make it text"
+  ],
+  "trap": "Claiming a text file is not stored in binary, or trusting the extension as proof of content.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch11-file-operations",
+  "chapter": 11,
+  "title_en": "File operations and the file pointer",
+  "title_zh": "文件操作与文件指针",
+  "scope": "Name the common file operations and explain what the file pointer tracks.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Operations: create, delete, open, close, read, write, seek/reposition, append, truncate",
+   "The file pointer (file offset) records where the next read or write happens",
+   "Each read or write advances the pointer, and seek moves it directly",
+   "The file pointer is a logical position, not the physical disk head"
+  ],
+  "trap": "Confusing the file pointer with the disk head or with the file length.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch11-access-modes",
+  "chapter": 11,
+  "title_en": "Sequential vs direct access",
+  "title_zh": "顺序访问与直接访问",
+  "scope": "Choose an access method for a task and explain why sequential access is easier to implement.",
+  "qtypes": [
+   "mcq",
+   "shortanswer",
+   "calculate"
+  ],
+  "must_test": [
+   "Sequential access reads linearly and needs only the current position, so it is relatively easy to implement",
+   "Direct (random) access jumps by logical record number",
+   "The start of record n = file start + n × record length, so fixed-length records or an index are required",
+   "Reading record 999999 of a million suits direct access, while scanning every record suits sequential access"
+  ],
+  "trap": "Saying sequential access is \"more advanced\", or describing direct access as reading from the start of the disk.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch11-protection",
+  "chapter": 11,
+  "title_en": "File protection and least privilege",
+  "title_zh": "文件保护与最小权限",
+  "scope": "Say what file protection controls and interpret r/w/x on a directory.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "File protection is the process of limiting access to files, deciding who may use a file and for what purpose",
+   "It matters most in multi-user systems, where otherwise anyone could read or delete another user's files",
+   "For a directory r means list names, w means create/delete/rename entries and x means enter the directory to reach items inside",
+   "Principle of least privilege: grant only the permissions the task requires"
+  ],
+  "trap": "Reading directory permissions as \"read the contents\" or \"run the directory\".",
+  "difficulty": 2
+ },
+ {
+  "id": "ch11-unix-permissions",
+  "chapter": 11,
+  "title_en": "UNIX owner/group/others and permission digits",
+  "title_zh": "UNIX 三类用户与权限数字",
+  "scope": "Read a nine-character permission string and convert it to and from its octal digits.",
+  "qtypes": [
+   "calculate",
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Three user classes in fixed order - owner, group, others - with three permission letters each",
+   "r = 4, w = 2, x = 1, so each triple sums to 0-7",
+   "rwxr-x--- = 750 and rw-r--r-- = 644",
+   "rwx------ = 700, rwxr-xr-x = 755 and rw-rw---- = 660"
+  ],
+  "trap": "Reading the triples in the wrong order, or giving others more digits than the owner.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch11-directory-tree",
+  "chapter": 11,
+  "title_en": "Directory tree, root, parent and child",
+  "title_zh": "目录树与根目录",
+  "scope": "Describe a directory hierarchy and identify root, parent and child in a path.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A directory may be contained in another directory, which gives a tree",
+   "The root directory sits at the top, written / on UNIX and with a drive letter such as D:\\ on Windows",
+   "The parent is the directory directly containing it and the child is a directory it directly contains",
+   "In /home/lin/notes/cs.md the parent of notes is lin and the parent of lin is home"
+  ],
+  "trap": "Calling \"..\" the root directory, or saying a tree node can have two parents.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch11-paths",
+  "chapter": 11,
+  "title_en": "Absolute vs relative paths, . and ..",
+  "title_zh": "绝对路径与相对路径",
+  "scope": "Decide whether a path is absolute or relative and resolve it against a given working directory.",
+  "qtypes": [
+   "calculate",
+   "mcq"
+  ],
+  "must_test": [
+   "An absolute path starts at the root, a relative path at the current working directory",
+   "\".\" is the current directory and \"..\" the parent directory",
+   "With CWD /home/lin, notes/cs.md resolves to /home/lin/notes/cs.md and ../etc/config.txt to /home/etc/config.txt, while /etc/config.txt is unaffected",
+   "/home/lin/notes/../code/hello.cpp is /home/lin/code/hello.cpp"
+  ],
+  "trap": "Resolving \"..\" to the root, or treating a relative path as fixed regardless of the working directory.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch11-disk-fcfs",
+  "chapter": 11,
+  "title_en": "Disk scheduling basics and FCFS",
+  "title_zh": "磁盘调度与 FCFS",
+  "scope": "State what disk scheduling optimises and produce the FCFS service order and total head movement.",
+  "qtypes": [
+   "calculate",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Disk scheduling decides the service order of requests and mainly optimises seek time",
+   "Seek time = head movement to the track, rotational latency = waiting for the sector, transfer time = the actual read/write",
+   "With the head at 53 and requests 98, 183, 37, 122, 14, 124, 65, 67, FCFS serves them in arrival order",
+   "FCFS total movement is 45+85+146+85+108+110+59+2 = 640"
+  ],
+  "trap": "Including rotational latency in the movement sum, or reordering the requests under FCFS.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch11-disk-sstf-scan",
+  "chapter": 11,
+  "title_en": "SSTF and SCAN",
+  "title_zh": "SSTF 与 SCAN",
+  "scope": "Produce the SSTF and SCAN service orders for the same queue and explain starvation and the elevator analogy.",
+  "qtypes": [
+   "simulate",
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "SSTF picks the nearest request each time: 65, 67, 37, 14, 98, 122, 124, 183 with total movement 12+2+30+23+84+24+2+59 = 236",
+   "SSTF can starve far-away requests if new ones keep arriving near the head",
+   "SCAN sweeps one direction to the end then reverses, like an elevator: 65, 67, 98, 122, 124, 183, 37, 14",
+   "SCAN to cylinder 199 totals 331, while the LOOK variant that turns at 183 totals 299"
+  ],
+  "trap": "Swapping SSTF and SCAN, or turning SCAN around at the nearest request instead of at the endpoint.",
+  "difficulty": 3
+ },
+ {
+  "id": "ch12-data-vs-info",
+  "chapter": 12,
+  "title_en": "Data versus information",
+  "title_zh": "数据与信息",
+  "scope": "Distinguish raw data from information that has been organised and given meaning.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Data are raw symbols; information is data organised and given meaning",
+   "The same data can yield different information depending on how it is organised"
+  ],
+  "trap": "Treating data and information as synonyms.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch12-spreadsheet",
+  "chapter": 12,
+  "title_en": "Spreadsheet formulas, references and what-if analysis",
+  "title_zh": "电子表格：公式与引用",
+  "scope": "Trace how a formula changes when copied, and explain what-if analysis.",
+  "qtypes": [
+   "mcq",
+   "calculate"
+  ],
+  "must_test": [
+   "Relative reference A1 shifts when copied; absolute $A$1 does not",
+   "A formula begins with '=' and its displayed value is computed",
+   "what-if analysis: change one input and observe dependent results"
+  ],
+  "trap": "Assuming $B$1 also shifts when the formula is copied down.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch12-dbms",
+  "chapter": 12,
+  "title_en": "Database management system versus plain files",
+  "title_zh": "DBMS 与文件的区别",
+  "scope": "State what a DBMS provides beyond storing bytes in a file.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A DBMS manages storage, queries, concurrent access, permissions and recovery",
+   "A database is an organised collection of related data; a DBMS is the software that manages it"
+  ],
+  "trap": "Calling the database 'just a big file'.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch12-relational-keys",
+  "chapter": 12,
+  "title_en": "Relational model, primary key and foreign key",
+  "title_zh": "关系模型与主外键",
+  "scope": "Identify rows/columns and tell a primary key from a foreign key.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "Table = relation; row = record; column = field",
+   "Primary key uniquely identifies a row in its own table",
+   "Foreign key refers to the primary key of another table"
+  ],
+  "trap": "Swapping primary and foreign keys.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch12-sql",
+  "chapter": 12,
+  "title_en": "Basic SQL query structure",
+  "title_zh": "SQL 查询结构",
+  "scope": "Read a simple SELECT statement and say which clause filters rows and which selects columns.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "SELECT chooses columns; FROM names tables; WHERE filters rows; ORDER BY sorts",
+   "WHERE filters rows, not columns - the most common confusion"
+  ],
+  "trap": "Thinking WHERE selects which columns appear.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch13-turing-test",
+  "chapter": 13,
+  "title_en": "The Turing test",
+  "title_zh": "图灵测试",
+  "scope": "Explain what the Turing test measures and what it does not.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "The test judges behaviour: if an interrogator cannot tell machine from human, the machine passes",
+   "It does not test consciousness or understanding (cf. the Chinese room)"
+  ],
+  "trap": "Saying the test measures whether the machine is conscious.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch13-knowledge-rep",
+  "chapter": 13,
+  "title_en": "Knowledge representation and semantic networks",
+  "title_zh": "知识表示与语义网络",
+  "scope": "Say what the nodes and edges of a semantic network stand for.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Nodes are concepts; edges are relationships such as is-a, has-a, can",
+   "Rules (if-then productions) are another form of knowledge representation"
+  ],
+  "trap": "Reading the edges as data flow or program flow.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch13-expert-system",
+  "chapter": 13,
+  "title_en": "Expert systems: knowledge base and inference engine",
+  "title_zh": "专家系统",
+  "scope": "Name the two components and tell forward from backward chaining.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Knowledge base holds human-written rules and facts; the inference engine applies them",
+   "Forward chaining: facts to conclusions (data driven); backward chaining: hypothesis to conditions (goal driven)"
+  ],
+  "trap": "Calling an expert system a machine-learning system.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch13-neural-network",
+  "chapter": 13,
+  "title_en": "Neural networks and training",
+  "title_zh": "神经网络与训练",
+  "scope": "Explain where a neural network stores its knowledge and what training changes.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Knowledge is stored in the connection weights",
+   "Training adjusts the weights using examples so the output approaches the right answer"
+  ],
+  "trap": "Saying a neural network's knowledge is a set of if-then rules.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch13-nlp-robotics",
+  "chapter": 13,
+  "title_en": "Natural language processing and robotics",
+  "title_zh": "自然语言处理与机器人",
+  "scope": "Outline NLP's two halves and the sense-plan-act loop.",
+  "qtypes": [
+   "mcq",
+   "order"
+  ],
+  "must_test": [
+   "NLP = speech recognition/synthesis plus natural language understanding",
+   "A robot senses, plans and acts; robots need not look human"
+  ],
+  "trap": "Assuming every robot must be humanoid.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch14-simulation-purpose",
+  "chapter": 14,
+  "title_en": "Why simulate",
+  "title_zh": "为什么用模拟",
+  "scope": "Give reasons for simulating instead of experimenting on the real system.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Simulation builds a model and experiments on the model",
+   "Used when the real experiment is too expensive, too slow, too dangerous or impossible",
+   "Conclusions hold only for the model"
+  ],
+  "trap": "Claiming simulation results are automatically more accurate than reality.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch14-continuous-discrete",
+  "chapter": 14,
+  "title_en": "Continuous versus discrete simulation",
+  "title_zh": "连续与离散模拟",
+  "scope": "Classify a scenario as continuous or discrete event simulation.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Continuous: variables change smoothly over time (weather, flight)",
+   "Discrete: state jumps only when events occur (queues, traffic lights)"
+  ],
+  "trap": "Classifying a queue as continuous because time is continuous.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch14-queueing",
+  "chapter": 14,
+  "title_en": "Queueing simulation",
+  "title_zh": "排队模型",
+  "scope": "Describe arrival, queue and service, and why random numbers are needed.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Arrival intervals and service times are generated with random numbers",
+   "Outputs of interest: average waiting time, queue length, server utilisation"
+  ],
+  "trap": "Expecting one closed formula to answer all queueing questions.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch14-graphics",
+  "chapter": 14,
+  "title_en": "CAD, animation and visualization",
+  "title_zh": "CAD、动画与可视化",
+  "scope": "Tell design (CAD) from display (visualization) and explain how animation moves.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "CAD designs objects; visualization displays existing data",
+   "Animation is a sequence of frames played in order"
+  ],
+  "trap": "Confusing CAD with data visualization.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch15-topology",
+  "chapter": 15,
+  "title_en": "Network nodes, links and topologies",
+  "title_zh": "节点、链路与拓扑",
+  "scope": "Identify a topology and state its failure behaviour.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Star: all nodes attach to a central device, whose failure breaks the whole network",
+   "Bus: one shared backbone; Ring: nodes form a loop",
+   "LAN is local, WAN spans cities, MAN spans a city"
+  ],
+  "trap": "Saying a star topology is the most fault tolerant.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch15-osi",
+  "chapter": 15,
+  "title_en": "The seven OSI layers",
+  "title_zh": "OSI 七层",
+  "scope": "Place a task or protocol at the right OSI layer.",
+  "qtypes": [
+   "mcq",
+   "order",
+   "fillblank"
+  ],
+  "must_test": [
+   "7 application, 6 presentation, 5 session, 4 transport, 3 network, 2 data link, 1 physical",
+   "Routing and IP are layer 3; TCP is layer 4; HTTP is layer 7"
+  ],
+  "trap": "Putting TCP and IP in the same layer.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch15-tcp-ip",
+  "chapter": 15,
+  "title_en": "TCP/IP and packets",
+  "title_zh": "TCP/IP 与分组",
+  "scope": "Say which protocol guarantees reliable ordered delivery.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "TCP provides reliable, ordered delivery: segmentation, acknowledgement, retransmission",
+   "IP handles addressing and routing and is best-effort",
+   "Data travel as packets and are reassembled at the destination"
+  ],
+  "trap": "Crediting IP with retransmission.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch15-addresses-dns",
+  "chapter": 15,
+  "title_en": "IP addresses and DNS",
+  "title_zh": "IP 地址与 DNS",
+  "scope": "Explain what DNS does and how an IP address differs from a MAC address.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "DNS translates domain names into IP addresses",
+   "IPv4 addresses are 32 bits, IPv6 are 128 bits",
+   "IP is a logical address; MAC is the physical address of the network card"
+  ],
+  "trap": "Saying DNS routes packets.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch15-wireless",
+  "chapter": 15,
+  "title_en": "Wireless networks",
+  "title_zh": "无线网络",
+  "scope": "Match Wi-Fi, Bluetooth and cellular to their range and use.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Wi-Fi: local area wireless via access points",
+   "Bluetooth: short range, low power, peripherals",
+   "Cellular: wide area via base stations (4G/5G)"
+  ],
+  "trap": "Treating all wireless as the same technology.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch16-hypertext",
+  "chapter": 16,
+  "title_en": "Hypertext and hypermedia",
+  "title_zh": "超文本与超媒体",
+  "scope": "Explain how hypertext changes the way documents are read.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Hypertext links documents so reading is a network rather than a line",
+   "Hypermedia = hypertext plus images, audio and video"
+  ],
+  "trap": "Describing hypertext as simply 'text on a screen'.",
+  "difficulty": 1
+ },
+ {
+  "id": "ch16-html",
+  "chapter": 16,
+  "title_en": "HTML structure and tags",
+  "title_zh": "HTML 结构与标签",
+  "scope": "Identify the role of common tags and of href versus src.",
+  "qtypes": [
+   "mcq",
+   "fillblank"
+  ],
+  "must_test": [
+   "HTML is a markup language describing structure, not a programming language",
+   "Tags normally come in pairs; img is an empty element",
+   "href gives a link target; src gives an embedded resource"
+  ],
+  "trap": "Calling HTML a programming language, or swapping href and src.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-url-http",
+  "chapter": 16,
+  "title_en": "URL structure and HTTP",
+  "title_zh": "URL 与 HTTP",
+  "scope": "Parse a URL and interpret common HTTP status codes.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "URL = protocol, host, port, path, query string, fragment",
+   "200 success, 301/302 redirect, 404 not found, 500 server error",
+   "HTTPS is HTTP over TLS (encrypted)"
+  ],
+  "trap": "Reading 404 as a server crash rather than a missing resource.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-dynamic-web",
+  "chapter": 16,
+  "title_en": "Static versus dynamic web pages",
+  "title_zh": "静态与动态网页",
+  "scope": "Tell client-side from server-side generation.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "Static pages are returned as stored; dynamic pages are generated per request",
+   "JavaScript runs in the browser; server-side code runs on the server",
+   "Web 2.0 lets users contribute content (UGC)"
+  ],
+  "trap": "Believing a page is static just because the URL ends in .html.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-search-engine",
+  "chapter": 16,
+  "title_en": "How search engines work",
+  "title_zh": "搜索引擎",
+  "scope": "Describe crawling, indexing and ranking.",
+  "qtypes": [
+   "mcq",
+   "order"
+  ],
+  "must_test": [
+   "Crawl the web following links, build an index, then rank results by relevance",
+   "A query consults the pre-built index, not the live web"
+  ],
+  "trap": "Saying the engine scans the whole web at query time.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-css",
+  "chapter": 16,
+  "title_en": "HTML content versus CSS style",
+  "title_zh": "HTML 与 CSS 分工",
+  "scope": "Say which language defines content and which defines presentation.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "HTML defines content; CSS defines display style",
+   "CSS cascades: more specific/later rules override",
+   "CSS can be external, in head, or inline style attribute"
+  ],
+  "trap": "Thinking HTML controls colours and alignment.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-cookie-analytics",
+  "chapter": 16,
+  "title_en": "Cookies and web analytics",
+  "title_zh": "Cookie 与 Web 分析",
+  "scope": "Explain what a cookie stores and what web analytics measures.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "A cookie is a text file the server stores on the client, recording visit information",
+   "Uses: visitor statistics, personalisation, shopping carts",
+   "Web analytics tracks visitor numbers and behaviour: location, referrer, pages, dwell time, bounce"
+  ],
+  "trap": "Calling cookies inherently dangerous; they are data, risk comes from misuse.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-html5",
+  "chapter": 16,
+  "title_en": "HTML5 semantic elements",
+  "title_zh": "HTML5 语义标签",
+  "scope": "Match HTML5 semantic tags to their roles.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "header/footer, nav, article, aside are semantic elements",
+   "HTML5 supports dynamic content, async loading and new form input types",
+   "HTML5 is the current standard, released in 2012"
+  ],
+  "trap": "Using div for everything instead of semantic tags.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-xml-dtd",
+  "chapter": 16,
+  "title_en": "XML, DTD and XSL",
+  "title_zh": "XML、DTD 与 XSL",
+  "scope": "Contrast HTML and XML, and say what DTD and XSL do.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "XML is a meta-language describing the meaning of content; HTML describes appearance",
+   "DTD describes the structure of an XML document",
+   "XSL transforms XML into another format"
+  ],
+  "trap": "Saying XML defines appearance like HTML.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-jsp-applets",
+  "chapter": 16,
+  "title_en": "Java applets versus JSP",
+  "title_zh": "Applet 与 JSP",
+  "scope": "State where an applet runs and where a JSP runs.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Applets are Java programs embedded in HTML and executed on the client",
+   "JSP embeds code in HTML, runs on the server, generates the page then sends it",
+   "JSP suits database interaction"
+  ],
+  "trap": "Placing JSP in the browser.",
+  "difficulty": 2
+ },
+ {
+  "id": "ch16-social",
+  "chapter": 16,
+  "title_en": "Social networks and six degrees",
+  "title_zh": "社交网络与六度分隔",
+  "scope": "Define a social network and its sociological model.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Social networks are online communication services (Facebook, Twitter; earlier BBS, MySpace)",
+   "Six degrees of separation: any two people are about six acquaintance links apart"
+  ],
+  "trap": "Treating social networks as only entertainment platforms.",
+  "difficulty": 1
+ }
 ]
