@@ -16,7 +16,8 @@
    "Swapping a graphics card (layer 5) needs no change to an application (layer 2) because only the interface is used"
   ],
   "trap": "Drawing the six layers side by side, putting Hardware at the top, or forgetting that Information is the innermost layer.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch1-abstraction",
@@ -35,7 +36,8 @@
    "The abstraction view of a car is steering wheel, accelerator and brake - you can drive without knowing the engine"
   ],
   "trap": "Defining abstraction as \"hiding all the data\" or as \"writing functions\" instead of keeping a simple interface while removing detail.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch1-hardware-generations",
@@ -54,7 +56,8 @@
    "2nd-gen magnetic cores and magnetic disks gave direct (random) access"
   ],
   "trap": "Swapping the transistor and integrated-circuit generations, or claiming magnetic tape allows direct access.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch1-software-generations",
@@ -73,7 +76,8 @@
    "Systems programmer builds tools, applications programmer uses tools"
   ],
   "trap": "Saying a compiler translates assembly language, or placing high-level languages before assembly language.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch2-positional-notation",
@@ -92,7 +96,8 @@
    "642 read in base 13 = 6×169 + 4×13 + 2 = 1068"
   ],
   "trap": "Reading D, E, F as letters instead of 13, 14, 15, which ruins the whole expansion.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch2-legal-digits",
@@ -110,7 +115,8 @@
    "G1A4 needs base at least 17 because G is the 17th symbol (A = 10)"
   ],
   "trap": "Calling 178 octal because an 8 appears - every digit must be strictly less than the base.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch2-decimal-to-base",
@@ -128,7 +134,8 @@
    "3567 → DEF in hex with remainders 15 (F), 14 (E), 13 (D)"
   ],
   "trap": "Reading the remainders top-down, which turns 3704 into 4073.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch2-fraction-to-base",
@@ -146,7 +153,8 @@
    "The width of the storage unit limits binary precision - the tail is truncated, which is where floating-point error comes from"
   ],
   "trap": "Using divide-and-read-remainders on the fractional part instead of multiply-and-read-integer-parts.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch2-grouping",
@@ -164,7 +172,8 @@
    "10101011 → 1010 1011 = AB hex"
   ],
   "trap": "Grouping from the left, or using 4-bit groups when converting to octal.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch2-bit-byte-word",
@@ -183,7 +192,8 @@
    "int is normally 4 bytes = 32 bits, giving about ±2.1 billion"
   ],
   "trap": "Treating a word as always 8 bits, or confusing word length with address width.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.8
  },
  {
   "id": "ch3-bit-pattern",
@@ -203,7 +213,8 @@
    "Both signal kinds attenuate, but a digital signal can be reclocked and reshaped while analog distortion cannot be undone"
   ],
   "trap": "Saying the bit pattern itself carries a type, or that digital signals never attenuate.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 3.3
  },
  {
   "id": "ch3-bit-capacity",
@@ -221,7 +232,8 @@
    "32 values need 5 bits, and 100 values need 7 bits because 2⁶ = 64 is too few and 2⁷ = 128 is enough"
   ],
   "trap": "Using 1000 instead of 1024 for a kilobyte, or answering 6 bits for 100 values.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch3-compression-ratio",
@@ -240,7 +252,8 @@
    "Huffman example 4 bytes vs 18 bytes = 0.222"
   ],
   "trap": "Computing original ÷ compressed, which makes a stronger compression look like a larger number.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch3-twos-complement",
@@ -259,7 +272,8 @@
    "Rule for negatives: sign bit unchanged, invert the rest, add 1 to the last bit"
   ],
   "trap": "Inverting the sign bit together with the magnitude, or forgetting the final +1.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch3-twos-add",
@@ -278,7 +292,8 @@
    "Overflow iff two positives give a negative or two negatives give a positive"
   ],
   "trap": "Reading 10000010 as +130 instead of calling it overflow, or keeping the carry-out bit.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch3-twos-sub",
@@ -297,7 +312,8 @@
    "−38 − 16 = 11011010 + 11110000 = 11001010 = −54"
   ],
   "trap": "Accepting 11001010 in part (1) because it decodes to −54 - legality depends on whether the true result fits −128 to +127, not on the bits.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch3-ieee754-layout",
@@ -316,7 +332,8 @@
    "The mantissa field holds only the bits after the radix point"
   ],
   "trap": "Storing the leading 1 in the mantissa, or swapping the 8-bit and 11-bit exponent widths.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 3.3
  },
  {
   "id": "ch3-excess",
@@ -335,7 +352,8 @@
    "−25 with excess_127 = −25 + 127 = 102 = 0110 0110"
   ],
   "trap": "Forgetting to add 127 before converting, or memorising the slide's printed −25 row, which is a typo.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch3-ieee754-encode",
@@ -354,7 +372,8 @@
    "54.25 mantissa = 10110010000000000000000"
   ],
   "trap": "Padding the mantissa on the left or to fewer than 23 bits, which silently changes the value.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch3-ascii",
@@ -373,7 +392,8 @@
    "Ordering is digits 0-9 < A-Z < a-z, each run incrementing by 1"
   ],
   "trap": "Reversing the case relation and claiming \"a\" is smaller than \"A\", or treating the first 32 codes as printable.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch3-unicode-utf8",
@@ -392,7 +412,8 @@
    "In UTF-8 an English letter is 1 byte and a Chinese character is 3 bytes"
   ],
   "trap": "Assuming a Chinese character takes 2 bytes because Unicode is 16-bit.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch3-text-compression",
@@ -411,7 +432,8 @@
    "Huffman gives frequent characters shorter codes and is a prefix code: ballboard is 4 bytes vs 18 bytes in Unicode, ratio ≈ 0.222"
   ],
   "trap": "Run-length-encoding single characters, which lengthens the data, or calling Huffman lossy.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch3-audio",
@@ -431,7 +453,8 @@
    "MP3 = MPEG-2 audio layer 3: drop frequencies the ear cannot perceive, then apply Huffman - mainly lossy"
   ],
   "trap": "Swapping sampling and quantization, or calling MP3 lossless because it uses Huffman inside.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch3-image",
@@ -450,7 +473,8 @@
    "Vector stores geometry as formulas (a circle is centre plus radius) and scales without loss, bitmap stores pixels and distorts"
   ],
   "trap": "Forgetting to divide by 8, which makes the answer eight times too large.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch3-video",
@@ -469,7 +493,8 @@
    "30 frames per second of true colour is hundreds of MB per second"
   ],
   "trap": "Swapping temporal and spatial compression.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch4-gates",
@@ -489,7 +514,8 @@
    "Three ways to describe a circuit: Boolean expression, logic diagram, truth table"
   ],
   "trap": "Confusing XOR with OR on the 1,1 row, where OR gives 1 and XOR gives 0.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch4-masks",
@@ -508,7 +534,8 @@
    "00110101 applied to 10100110 giving 10010011 is XOR"
   ],
   "trap": "Believing the clear-mask and the set-mask are identical, or using OR to clear bits.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.9
  },
  {
   "id": "ch4-shift",
@@ -527,7 +554,8 @@
    "The same bit string can be a dropped bit (garbage) or a real negative number"
   ],
   "trap": "Shifting right with a 0 fill on a negative value instead of copying the sign bit.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.2
  },
  {
   "id": "ch4-combinational-sequential",
@@ -547,7 +575,8 @@
    "A 3-control-line multiplexer selects among 2³ = 8 data inputs"
   ],
   "trap": "Copying the slide's A(B + C) = AB + BC, or calling an adder a sequential circuit.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 2.6
  },
  {
   "id": "ch4-adders",
@@ -567,7 +596,8 @@
    "Chaining n full adders gives an n-bit adder"
   ],
   "trap": "Thinking the half adder can be chained directly for multi-bit addition, which ignores the carry-in.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch4-sr-latch",
@@ -586,7 +616,8 @@
    "This is the physical starting point of memory, hence of RAM and registers"
   ],
   "trap": "Treating the latch as combinational, or ignoring the S = R = 0 restriction.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch5-vonneumann",
@@ -606,7 +637,8 @@
    "Before this, programs were loaded by wiring plugs, switches or punched cards"
   ],
   "trap": "Naming \"CPU + memory + I/O\" as four components, or forgetting that instructions are stored as data.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch5-fetch-execute",
@@ -626,7 +658,8 @@
    "The cycle never stops while the machine is on"
   ],
   "trap": "Saying PC holds the current instruction, or placing Execute before Decode.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch5-buses",
@@ -645,7 +678,8 @@
    "\"N-bit\" may mean N-bit general registers, ALU, address or data bus"
   ],
   "trap": "Saying the address bus width is the word length, which is the data bus.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch5-memory-address",
@@ -664,7 +698,8 @@
    "A 32-bit address reaches 4GB"
   ],
   "trap": "Numbering a 256-cell space 1 to 256 instead of 0 to 255.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.4
  },
  {
   "id": "ch5-storage-hierarchy",
@@ -683,7 +718,8 @@
    "In the lecturer's two choice questions cache is fastest and the hard disk has the largest capacity"
   ],
   "trap": "Calling ROM volatile, or saying cache is larger than main memory.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch5-disk-times",
@@ -702,7 +738,8 @@
    "CD 1× = 150KB/s and DVD 1× = 1350KB/s, and magnetic tape can only be accessed sequentially"
   ],
   "trap": "Adding transfer rate into access time, or swapping seek and latency.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.4
  },
  {
   "id": "ch5-parallel",
@@ -722,7 +759,8 @@
    "Clock rate and power are exponentially related, so cooling cannot fix the heat - hence multiple cores"
   ],
   "trap": "Putting data-level before instruction-level, or claiming pipelining removes the need for multiple cores.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch6-machine-language",
@@ -741,7 +779,8 @@
    "One machine instruction does one very low-level thing, such as loading a value into the accumulator"
   ],
   "trap": "Claiming machine language is portable across CPUs, or that a translator is needed to run it.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.8
  },
  {
   "id": "ch6-pep9",
@@ -761,7 +800,8 @@
    "The slide's \"65,636 bytes\" is a typo"
   ],
   "trap": "Quoting 65,636 bytes from the slide, or saying IR holds the next instruction.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch6-addressing",
@@ -780,7 +820,8 @@
    "In Pep/9 the register specifier always names the accumulator A"
   ],
   "trap": "Reversing i and d, which the notes flag as the most common mistake.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch6-assembler",
@@ -799,7 +840,8 @@
    "Pseudo operations (.END, .BLOCK, .WORD/.BYTE) instruct the assembler and produce no machine instruction"
   ],
   "trap": "Calling .END an executable instruction, or saying the assembler optimises rather than translating one-for-one.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch6-pseudocode",
@@ -819,7 +861,8 @@
    "Three ways to express an algorithm are natural language, flow chart and pseudocode, where natural language is ambiguous and a flow chart gets unwieldy"
   ],
   "trap": "Claiming pseudocode can be compiled, or that it must obey strict syntax.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch6-write-algorithm",
@@ -838,7 +881,8 @@
    "153 = 1³ + 5³ + 3³, using DIV for integer division and MOD for the remainder"
   ],
   "trap": "Writing the expression as num1 + num2 − num3, or listing 371 and 407 but missing 370.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 2.7
  },
  {
   "id": "ch6-testing",
@@ -857,7 +901,8 @@
    "Test plan implementation means running the listed cases and checking the output against the expectation"
   ],
   "trap": "Calling data coverage white-box, or thinking a test plan is the source code of the tests.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.8
  },
  {
   "id": "ch7-polya",
@@ -876,7 +921,8 @@
    "Devise a plan covers strategies such as asking questions, not reinventing the wheel and divide and conquer"
   ],
   "trap": "Stopping after step 3 and omitting Look back.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.8
  },
  {
   "id": "ch7-phases",
@@ -896,7 +942,8 @@
    "A changed requirement sends you back to an earlier phase, so the arrows run both ways"
   ],
   "trap": "Putting Implementation before Algorithm Development, or claiming the phases run strictly forward.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch7-algorithm-abstract",
@@ -915,7 +962,8 @@
    "Top-down design looks at which tasks are needed, object-oriented design looks at which data are involved"
   ],
   "trap": "Defining an algorithm without the words finite and unambiguous, or calling a vague plan an algorithm.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch7-control-structures",
@@ -934,7 +982,8 @@
    "In an IF / ELSE IF chain the first true branch wins, so stricter conditions go first"
   ],
   "trap": "Calling \"read until a non-positive value\" count-controlled, or ordering the IF branches loosely.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch7-records-arrays",
@@ -953,7 +1002,8 @@
    "Filling an array needs a separate counter for how many slots are in use"
   ],
   "trap": "Using length as the last subscript, causing an off-by-one.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch7-sequential-search",
@@ -972,7 +1022,8 @@
    "The early stop only saves part of the work, since it is still a linear scan"
   ],
   "trap": "Forgetting the \"examined everything\" condition and looping past the end.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch7-binary-search",
@@ -992,7 +1043,8 @@
    "Not always better: if the data is unsorted, sorting first can cost more than a linear scan, and for tiny n the difference does not matter"
   ],
   "trap": "Claiming binary search works on unsorted data, or that it is always better than sequential search.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch7-selection-sort",
@@ -1011,7 +1063,8 @@
    "If the smallest item is already in place, that round swaps nothing and the array looks unchanged"
   ],
   "trap": "Assuming every round must change the array, and marking a round wrong when nothing moved.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch7-bubble-insertion",
@@ -1030,7 +1083,8 @@
    "Insertion on 5 1 4 2 8 gives 5 then 1 → 1 5 → 1 4 5 → 1 2 4 5 → 1 2 4 5 8"
   ],
   "trap": "Describing bubble sort as comparing from the front, or mixing it up with selection sort.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch7-quicksort",
@@ -1049,7 +1103,8 @@
    "Average about n·log₂n comparisons, worst case when every split is lopsided, and the split value never changes the final result"
   ],
   "trap": "Forgetting the base case first < last, or believing the choice of splitVal changes the sorted output.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch7-recursion",
@@ -1069,7 +1124,8 @@
    "Each call must shrink the problem (n-1, half, one element less)"
   ],
   "trap": "Writing only the general case, or recursing without shrinking the problem.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch7-abstraction-hiding",
@@ -1088,7 +1144,8 @@
    "Data abstraction separates the logical view of data from its implementation, procedural does it for actions and control for control structures"
   ],
   "trap": "Treating abstraction and information hiding as unrelated, or assigning control abstraction to data.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch8-adt",
@@ -1107,7 +1164,8 @@
    "A data structure is the implementation of an ADT's composite fields, and a container is an object whose job is to hold other objects"
   ],
   "trap": "Answering a level question with the wrong layer, e.g. calling the array implementation logical.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch8-array-vs-list",
@@ -1126,7 +1184,8 @@
    "Linked-based: elements need not be adjacent, each element records where the next one is"
   ],
   "trap": "Saying an array is an ADT, or that a list can only be implemented with an array.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch8-stack",
@@ -1145,7 +1204,8 @@
    "The review page's FILO (First In, Last Out) describes the same rule"
   ],
   "trap": "Predicting A B C for a stack, i.e. confusing it with a queue.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.9
  },
  {
   "id": "ch8-queue",
@@ -1164,7 +1224,8 @@
    "Synonyms to recognise: Enter/Insert for enqueue and Delete/Remove for dequeue"
   ],
   "trap": "Thinking a queue reverses the input order.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.9
  },
  {
   "id": "ch8-binary-tree-bst",
@@ -1184,7 +1245,8 @@
    "A BST is always a binary tree, but a binary tree need not be a BST"
   ],
   "trap": "Checking the BST property only at the root instead of at every node.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch8-bst-search",
@@ -1203,7 +1265,8 @@
    "Insertion follows the same path and hangs the new value on the empty slot, and insertion order changes the tree's shape"
   ],
   "trap": "Visiting both subtrees, or reversing the left/right rule for smaller and larger.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.2
  },
  {
   "id": "ch8-inorder",
@@ -1222,7 +1285,8 @@
    "In-order traversal of any BST yields sorted order"
   ],
   "trap": "Printing the node first (pre-order), which destroys the sorted output.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.2
  },
  {
   "id": "ch8-graphs",
@@ -1241,7 +1305,8 @@
    "A tree is a special case of a graph"
   ],
   "trap": "Saying a tree can contain a cycle, or that every graph has a root.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch8-dfs-bfs",
@@ -1261,7 +1326,8 @@
    "Both must mark vertices as visited or a cyclic graph loops forever"
   ],
   "trap": "Swapping the containers, or choosing DFS for a fewest-steps question.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.2
  },
  {
   "id": "ch8-subprogram-params",
@@ -1280,7 +1346,8 @@
    "item may be by value because it is only read"
   ],
   "trap": "Passing the list by value and expecting the caller's list to grow.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 2.6
  },
  {
   "id": "ch9-class-object",
@@ -1299,7 +1366,8 @@
    "Instantiation creates an object, e.g. with new"
   ],
   "trap": "Saying a class is an object, or swapping fields and methods.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.3
  },
  {
   "id": "ch9-ood-stages",
@@ -1319,7 +1387,8 @@
    "Top-down design splits by task while OOD splits by object"
   ],
   "trap": "Putting \"write the responsibility algorithms\" first, or labelling \"return the month\" as behaviour.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch9-translators",
@@ -1338,7 +1407,8 @@
    "An interpreter can be viewed as a simulator"
   ],
   "trap": "Claiming an interpreter produces a standalone machine-code file.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch9-java-bytecode",
@@ -1357,7 +1427,8 @@
    "Bytecode portability means compiling once and running anywhere a JVM exists"
   ],
   "trap": "Saying Java needs no translation, instead of translation to a standard bytecode.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch9-paradigms",
@@ -1376,7 +1447,8 @@
    "C++ is a procedural language with some OO features while Java is an OO language with some procedural features"
   ],
   "trap": "Putting C++ and Java on the same side, or calling Lisp logic-based.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch9-oop-trio",
@@ -1395,7 +1467,8 @@
    "Objects share the class's methods but keep their own field values"
   ],
   "trap": "Describing inheritance as \"the same method name behaving differently\", which is polymorphism.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch9-language-features",
@@ -1415,7 +1488,8 @@
    "Imperative languages rest on sequence, selection and iteration, and a reserved word cannot be used as an ordinary name"
   ],
   "trap": "Copying the slide and saying case-sensitive means case is ignored.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.3
  },
  {
   "id": "ch10-os-roles",
@@ -1435,7 +1509,8 @@
    "Timesharing makes users take turns and creates the virtual-machine illusion, which is not exclusive use, and real-time systems care about response time"
   ],
   "trap": "Saying timesharing gives each user a dedicated machine, or that the OS is application software.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch10-logical-physical",
@@ -1454,7 +1529,8 @@
    "A start of 100 and logical address 23 give physical address 123"
   ],
   "trap": "Using the program's logical address as the physical address, or adding the whole memory size.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.9
  },
  {
   "id": "ch10-partitions",
@@ -1473,7 +1549,8 @@
    "Without the bounds check a bad subscript could reach another program's memory"
   ],
   "trap": "Adding the base before checking the bounds, or using the base as the partition length.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch10-fit",
@@ -1492,7 +1569,8 @@
    "Worst fit takes the largest big enough block: D, D, D, none, D"
   ],
   "trap": "Carrying earlier allocations forward when the question says each request is independent.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch10-paging",
@@ -1511,7 +1589,8 @@
    "The PMT maps page 2 to frame 15, so the physical address is 15 × 1024 + 518 = 15,878"
   ],
   "trap": "Multiplying the page number by the page size instead of the frame number, or forgetting the offset.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch10-demand-paging",
@@ -1531,7 +1610,8 @@
    "Thrashing is constant page swapping that destroys throughput, a tradeoff rather than \"more memory is always better\""
   ],
   "trap": "Calling virtual memory \"unlimited physical memory\", or using thrashing for a single page fault.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch10-process-states",
@@ -1551,7 +1631,8 @@
    "Waiting can never go straight to Running - it returns to Ready and waits to be dispatched"
   ],
   "trap": "Sending a waiting process straight back to Running when its I/O completes.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch10-pcb-context",
@@ -1570,7 +1651,8 @@
    "Each state is represented by a list of PCBs"
   ],
   "trap": "Saying a context switch copies the process's memory instead of its registers.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch10-scheduling-policy",
@@ -1589,7 +1671,8 @@
    "Turnaround time runs from first entering Ready to last leaving Running, and with all arrivals at time 0 it equals the completion time"
   ],
   "trap": "Calling SJN preemptive, or measuring turnaround from arrival to first dispatch.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.3
  },
  {
   "id": "ch10-turnaround-calc",
@@ -1608,7 +1691,8 @@
    "Round Robin with slice 50 gives 515, 325, 940, 920, 640 and the average 3340 ÷ 5 = 668"
   ],
   "trap": "Averaging the service times instead of the completion times, or forgetting that RR moves unfinished jobs to the back of the queue.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 4.2
  },
  {
   "id": "ch11-three-definitions",
@@ -1628,7 +1712,8 @@
    "The file system maps names, paths and permissions onto tracks, sectors and blocks"
   ],
   "trap": "Defining the file system as the disk itself or as one particular file.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.8
  },
  {
   "id": "ch11-text-binary",
@@ -1647,7 +1732,8 @@
    "The extension does not guarantee the content, since renaming a.jpg to a.txt does not make it text"
   ],
   "trap": "Claiming a text file is not stored in binary, or trusting the extension as proof of content.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch11-file-operations",
@@ -1666,7 +1752,8 @@
    "The file pointer is a logical position, not the physical disk head"
   ],
   "trap": "Confusing the file pointer with the disk head or with the file length.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.8
  },
  {
   "id": "ch11-access-modes",
@@ -1686,7 +1773,8 @@
    "Reading record 999999 of a million suits direct access, while scanning every record suits sequential access"
   ],
   "trap": "Saying sequential access is \"more advanced\", or describing direct access as reading from the start of the disk.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch11-protection",
@@ -1705,7 +1793,8 @@
    "Principle of least privilege: grant only the permissions the task requires"
   ],
   "trap": "Reading directory permissions as \"read the contents\" or \"run the directory\".",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 2.8
  },
  {
   "id": "ch11-unix-permissions",
@@ -1725,7 +1814,8 @@
    "rwx------ = 700, rwxr-xr-x = 755 and rw-rw---- = 660"
   ],
   "trap": "Reading the triples in the wrong order, or giving others more digits than the owner.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 3.4
  },
  {
   "id": "ch11-directory-tree",
@@ -1744,7 +1834,8 @@
    "In /home/lin/notes/cs.md the parent of notes is lin and the parent of lin is home"
   ],
   "trap": "Calling \"..\" the root directory, or saying a tree node can have two parents.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 2.8
  },
  {
   "id": "ch11-paths",
@@ -1763,7 +1854,8 @@
    "/home/lin/notes/../code/hello.cpp is /home/lin/code/hello.cpp"
   ],
   "trap": "Resolving \"..\" to the root, or treating a relative path as fixed regardless of the working directory.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch11-disk-fcfs",
@@ -1782,7 +1874,8 @@
    "FCFS total movement is 45+85+146+85+108+110+59+2 = 640"
   ],
   "trap": "Including rotational latency in the movement sum, or reordering the requests under FCFS.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch11-disk-sstf-scan",
@@ -1802,7 +1895,8 @@
    "SCAN to cylinder 199 totals 331, while the LOOK variant that turns at 183 totals 299"
   ],
   "trap": "Swapping SSTF and SCAN, or turning SCAN around at the nearest request instead of at the endpoint.",
-  "difficulty": 3
+  "difficulty": 3,
+  "weight": 3.7
  },
  {
   "id": "ch12-data-vs-info",
@@ -1819,7 +1913,8 @@
    "The same data can yield different information depending on how it is organised"
   ],
   "trap": "Treating data and information as synonyms.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch12-spreadsheet",
@@ -1837,7 +1932,8 @@
    "what-if analysis: change one input and observe dependent results"
   ],
   "trap": "Assuming $B$1 also shifts when the formula is copied down.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.9
  },
  {
   "id": "ch12-dbms",
@@ -1854,7 +1950,8 @@
    "A database is an organised collection of related data; a DBMS is the software that manages it"
   ],
   "trap": "Calling the database 'just a big file'.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch12-relational-keys",
@@ -1872,7 +1969,8 @@
    "Foreign key refers to the primary key of another table"
   ],
   "trap": "Swapping primary and foreign keys.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch12-sql",
@@ -1889,7 +1987,8 @@
    "WHERE filters rows, not columns - the most common confusion"
   ],
   "trap": "Thinking WHERE selects which columns appear.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch13-turing-test",
@@ -1906,7 +2005,8 @@
    "It does not test consciousness or understanding (cf. the Chinese room)"
   ],
   "trap": "Saying the test measures whether the machine is conscious.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch13-knowledge-rep",
@@ -1923,7 +2023,8 @@
    "Rules (if-then productions) are another form of knowledge representation"
   ],
   "trap": "Reading the edges as data flow or program flow.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch13-expert-system",
@@ -1940,7 +2041,8 @@
    "Forward chaining: facts to conclusions (data driven); backward chaining: hypothesis to conditions (goal driven)"
   ],
   "trap": "Calling an expert system a machine-learning system.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch13-neural-network",
@@ -1957,7 +2059,8 @@
    "Training adjusts the weights using examples so the output approaches the right answer"
   ],
   "trap": "Saying a neural network's knowledge is a set of if-then rules.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch13-nlp-robotics",
@@ -1974,7 +2077,8 @@
    "A robot senses, plans and acts; robots need not look human"
   ],
   "trap": "Assuming every robot must be humanoid.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch14-simulation-purpose",
@@ -1992,7 +2096,8 @@
    "Conclusions hold only for the model"
   ],
   "trap": "Claiming simulation results are automatically more accurate than reality.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch14-continuous-discrete",
@@ -2009,7 +2114,8 @@
    "Discrete: state jumps only when events occur (queues, traffic lights)"
   ],
   "trap": "Classifying a queue as continuous because time is continuous.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch14-queueing",
@@ -2026,7 +2132,8 @@
    "Outputs of interest: average waiting time, queue length, server utilisation"
   ],
   "trap": "Expecting one closed formula to answer all queueing questions.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch14-graphics",
@@ -2043,7 +2150,8 @@
    "Animation is a sequence of frames played in order"
   ],
   "trap": "Confusing CAD with data visualization.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch15-topology",
@@ -2061,7 +2169,8 @@
    "LAN is local, WAN spans cities, MAN spans a city"
   ],
   "trap": "Saying a star topology is the most fault tolerant.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch15-osi",
@@ -2079,7 +2188,8 @@
    "Routing and IP are layer 3; TCP is layer 4; HTTP is layer 7"
   ],
   "trap": "Putting TCP and IP in the same layer.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch15-tcp-ip",
@@ -2097,7 +2207,8 @@
    "Data travel as packets and are reassembled at the destination"
   ],
   "trap": "Crediting IP with retransmission.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch15-addresses-dns",
@@ -2115,7 +2226,8 @@
    "IP is a logical address; MAC is the physical address of the network card"
   ],
   "trap": "Saying DNS routes packets.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch15-wireless",
@@ -2133,7 +2245,8 @@
    "Cellular: wide area via base stations (4G/5G)"
   ],
   "trap": "Treating all wireless as the same technology.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch16-hypertext",
@@ -2150,7 +2263,8 @@
    "Hypermedia = hypertext plus images, audio and video"
   ],
   "trap": "Describing hypertext as simply 'text on a screen'.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  },
  {
   "id": "ch16-html",
@@ -2168,7 +2282,8 @@
    "href gives a link target; src gives an embedded resource"
   ],
   "trap": "Calling HTML a programming language, or swapping href and src.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-url-http",
@@ -2186,7 +2301,8 @@
    "HTTPS is HTTP over TLS (encrypted)"
   ],
   "trap": "Reading 404 as a server crash rather than a missing resource.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-dynamic-web",
@@ -2204,7 +2320,8 @@
    "Web 2.0 lets users contribute content (UGC)"
   ],
   "trap": "Believing a page is static just because the URL ends in .html.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-search-engine",
@@ -2221,7 +2338,8 @@
    "A query consults the pre-built index, not the live web"
   ],
   "trap": "Saying the engine scans the whole web at query time.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-css",
@@ -2238,7 +2356,8 @@
    "CSS can be external, in head, or inline style attribute"
   ],
   "trap": "Thinking HTML controls colours and alignment.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-cookie-analytics",
@@ -2256,7 +2375,8 @@
    "Web analytics tracks visitor numbers and behaviour: location, referrer, pages, dwell time, bounce"
   ],
   "trap": "Calling cookies inherently dangerous; they are data, risk comes from misuse.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-html5",
@@ -2273,7 +2393,8 @@
    "HTML5 is the current standard, released in 2012"
   ],
   "trap": "Using div for everything instead of semantic tags.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-xml-dtd",
@@ -2291,7 +2412,8 @@
    "XSL transforms XML into another format"
   ],
   "trap": "Saying XML defines appearance like HTML.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-jsp-applets",
@@ -2308,7 +2430,8 @@
    "JSP suits database interaction"
   ],
   "trap": "Placing JSP in the browser.",
-  "difficulty": 2
+  "difficulty": 2,
+  "weight": 1.3
  },
  {
   "id": "ch16-social",
@@ -2324,6 +2447,7 @@
    "Six degrees of separation: any two people are about six acquaintance links apart"
   ],
   "trap": "Treating social networks as only entertainment platforms.",
-  "difficulty": 1
+  "difficulty": 1,
+  "weight": 1.3
  }
 ]
