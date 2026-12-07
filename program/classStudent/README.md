@@ -60,6 +60,7 @@ classStudent/
   Student.cpp      实现
   main.cpp         程序入口
   test/            测试
+  README.md           本文件
   StudentAccount.txt  数据文件
 ```
 

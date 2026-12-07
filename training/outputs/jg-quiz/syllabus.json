@@ -2449,5 +2449,551 @@
   "trap": "Treating social networks as only entertainment platforms.",
   "difficulty": 1,
   "weight": 1.3
+ },
+ {
+  "id": "ch17-cia",
+  "chapter": 17,
+  "title_en": "CIA triad",
+  "title_zh": "CIA 三要素",
+  "scope": "Match a security goal (read / modify / availability) to confidentiality, integrity or availability.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Confidentiality: only authorised parties can read",
+   "Integrity: only appropriate mechanisms can modify, and changes are detectable",
+   "Availability: authorised users can access when needed"
+  ],
+  "trap": "Answering Confidentiality for a question about modification.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-authentication",
+  "chapter": 17,
+  "title_en": "Authentication factors and CAPTCHA",
+  "title_zh": "认证与 CAPTCHA",
+  "scope": "Classify an authentication method as know / have / are, and explain CAPTCHA.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Three factors: something you know, something you have, something you are",
+   "Multi-factor authentication combines different types",
+   "CAPTCHA distinguishes humans from programs (reverse Turing test)"
+  ],
+  "trap": "Treating a password and a PIN as two different factors.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-firewall-proxy",
+  "chapter": 17,
+  "title_en": "Firewalls, proxy servers and least privilege",
+  "title_zh": "防火墙、代理与最小权限",
+  "scope": "Say what a firewall filters and what a proxy hides.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "A firewall filters network traffic by rules",
+   "A proxy forwards requests on behalf of internal hosts",
+   "Least privilege: grant only the minimum access needed"
+  ],
+  "trap": "Claiming a firewall removes viruses from files.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-classical-ciphers",
+  "chapter": 17,
+  "title_en": "Substitution versus transposition",
+  "title_zh": "替换与置换",
+  "scope": "Tell a substitution cipher from a transposition cipher.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Substitution replaces each symbol (Caesar shifts letters)",
+   "Transposition rearranges the order of symbols without changing them",
+   "Both are symmetric: one shared key"
+  ],
+  "trap": "Calling a Caesar cipher a transposition cipher.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-public-key",
+  "chapter": 17,
+  "title_en": "Public-key encryption and digital signatures",
+  "title_zh": "公钥加密与数字签名",
+  "scope": "Explain two-key encryption and the direction used by digital signatures.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Public key encrypts, private key decrypts",
+   "Digital signature: private key signs, public key verifies",
+   "Provides authentication, integrity and non-repudiation"
+  ],
+  "trap": "Swapping the key directions between encryption and signing.",
+  "difficulty": 3,
+  "weight": 2.1
+ },
+ {
+  "id": "ch17-malware",
+  "chapter": 17,
+  "title_en": "Malware types",
+  "title_zh": "恶意代码分类",
+  "scope": "Distinguish virus, worm, Trojan horse and logic bomb by their defining behaviour.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Virus embeds a copy of itself in another program and needs a host",
+   "Worm replicates and spreads on its own without a host",
+   "Trojan horse is disguised as a benevolent program",
+   "Logic bomb triggers when a condition is met"
+  ],
+  "trap": "Calling a worm a virus, or a logic bomb a Trojan.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-backup-recovery",
+  "chapter": 17,
+  "title_en": "Backup versus redundancy",
+  "title_zh": "备份与冗余",
+  "scope": "Contrast backup (data loss) with redundancy (service continuity).",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Backup protects against data loss; full and incremental types exist",
+   "Redundancy (RAID, mirroring) keeps the service running",
+   "Backups should be off-site and restore-tested"
+  ],
+  "trap": "Using backup and redundancy as synonyms.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-hackers-ethics",
+  "chapter": 17,
+  "title_en": "Hackers, crackers and ethics",
+  "title_zh": "攻击者与伦理",
+  "scope": "Tell white-hat from black-hat activity and explain responsible disclosure.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "White hat: authorised testing and reporting",
+   "Black hat: illegal intrusion; grey hat in between",
+   "Script kiddie uses others' tools without understanding"
+  ],
+  "trap": "Assuming hacker and criminal are synonyms.",
+  "difficulty": 1,
+  "weight": 1.8
+ },
+ {
+  "id": "ch15-circuit-vs-packet",
+  "chapter": 15,
+  "title_en": "Circuit switching versus packet switching",
+  "title_zh": "电路交换 vs 分组交换",
+  "scope": "Compare dedicated-path circuit switching with store-and-forward packet switching.",
+  "qtypes": [
+   "mcq",
+   "shortanswer"
+  ],
+  "must_test": [
+   "Circuit switching reserves a dedicated end-to-end path for the whole session",
+   "Packet switching splits data into packets that are forwarded independently and reassembled",
+   "Circuit: stable delay but low utilisation; packet: high utilisation but queueing delay"
+  ],
+  "trap": "Saying packet switching has lower and more stable delay.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-packet-structure",
+  "chapter": 15,
+  "title_en": "Structure of a packet",
+  "title_zh": "分组的结构",
+  "scope": "Name the parts of a packet and what the header must contain for routing.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Packet = header + payload (+ optional trailer)",
+   "Header carries source and destination addresses, sequence/fragment info, TTL, checksum, protocol type",
+   "Destination address in the header is what enables independent routing"
+  ],
+  "trap": "Thinking the payload alone is enough for routing.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-tcp-vs-ip",
+  "chapter": 15,
+  "title_en": "TCP versus IP responsibilities",
+  "title_zh": "TCP 与 IP 的分工",
+  "scope": "Assign segmentation/reassembly/retransmission to TCP and addressing/routing to IP.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "TCP: segments messages, numbers them, acknowledges, retransmits, reorders and reassembles",
+   "IP: addressing and routing, best effort only",
+   "Routing questions point at IP; reassembly questions point at TCP"
+  ],
+  "trap": "Crediting IP with retransmission or TCP with routing.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-osi-vs-tcpip",
+  "chapter": 15,
+  "title_en": "OSI seven layers versus the TCP/IP model",
+  "title_zh": "OSI 七层与 TCP/IP 模型",
+  "scope": "State how many layers each model has and place a protocol.",
+  "qtypes": [
+   "mcq",
+   "truefalse"
+  ],
+  "must_test": [
+   "OSI has seven layers; the TCP/IP model has four (five in the teaching version)",
+   "Layer 3 = network (IP); layer 4 = transport (TCP/UDP); layer 7 = application (HTTP, SMTP)"
+  ],
+  "trap": "Claiming TCP/IP is a seven-layer model.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-network-tools",
+  "chapter": 15,
+  "title_en": "ping and traceroute",
+  "title_zh": "ping 与 traceroute",
+  "scope": "Tell connectivity testing from path tracing.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "ping tests reachability and round-trip time using ICMP echo",
+   "traceroute shows the routers a packet passes, by increasing TTL"
+  ],
+  "trap": "Swapping ping and traceroute.",
+  "difficulty": 1,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-email-protocols",
+  "chapter": 15,
+  "title_en": "SMTP, POP3, IMAP and MIME",
+  "title_zh": "邮件协议与 MIME",
+  "scope": "Match sending, receiving and attachment formatting to the right protocol.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "SMTP sends mail",
+   "POP3 downloads (and often deletes) mail; IMAP keeps it on the server and syncs",
+   "MIME declares the format of message content and attachments"
+  ],
+  "trap": "Using MIME as an address, or SMTP for receiving.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch13-thinking-machines",
+  "chapter": 13,
+  "title_en": "Human versus computer strengths and the definition of AI",
+  "title_zh": "思考机器与 AI 定义",
+  "scope": "Say which tasks suit humans and which suit computers, and give the course definition of AI.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Humans excel at pattern recognition such as spotting a cat",
+   "Computers excel at counting, arithmetic, fingerprint matching, searching duplicates",
+   "AI = an intelligent computer system that simulates human mental faculties"
+  ],
+  "trap": "Assuming computers are better at recognition and humans at arithmetic.",
+  "difficulty": 1,
+  "weight": 1.7
+ },
+ {
+  "id": "ch13-search-tree",
+  "chapter": 13,
+  "title_en": "Search trees, pruning and traversal order",
+  "title_zh": "搜索树与剪枝",
+  "scope": "Explain why game search trees are pruned and compare depth-first with breadth-first.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "A search tree represents alternative moves in an adversarial situation such as a game",
+   "The tree is too large, so pruning is needed",
+   "Depth-first and breadth-first are the two pruning orders; breadth-first usually finds better results at higher memory cost"
+  ],
+  "trap": "Claiming pruning changes the rules of the game rather than the search cost.",
+  "difficulty": 2,
+  "weight": 1.7
+ },
+ {
+  "id": "ch13-speech",
+  "chapter": 13,
+  "title_en": "Speech synthesis and speech recognition",
+  "title_zh": "语音合成与识别",
+  "scope": "Distinguish synthesis from recognition and name the classic recognition problems.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Synthesis produces speech; recognition interprets speech",
+   "Synthesis by dynamic generation from letters/phonemes or by recorded digitised words",
+   "Recognition problems: unique voices, run-together words, homonyms such as ice cream / I scream",
+   "Voiceprint is a frequency graph over time used to verify a speaker"
+  ],
+  "trap": "Swapping synthesis and recognition.",
+  "difficulty": 2,
+  "weight": 1.7
+ },
+ {
+  "id": "ch13-ambiguity",
+  "chapter": 13,
+  "title_en": "Lexical, syntactic and referential ambiguity",
+  "title_zh": "三类语言歧义",
+  "scope": "Classify an ambiguous sentence as lexical, syntactic or referential.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Lexical: a word has several meanings",
+   "Syntactic: the sentence can be parsed in more than one way (Time flies like an arrow)",
+   "Referential: a pronoun or modifier can refer to more than one object (I saw the bird watching from the corner)"
+  ],
+  "trap": "Calling every ambiguity syntactic.",
+  "difficulty": 2,
+  "weight": 1.7
+ },
+ {
+  "id": "ch13-robotics",
+  "chapter": 13,
+  "title_en": "Robotics: SPA, subsumption and Asimov's laws",
+  "title_zh": "机器人：SPA、包容架构与三定律",
+  "scope": "Describe the sense-plan-act loop, subsumption architecture and the order of Asimov's laws.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Mobile robots move autonomously relative to the environment",
+   "SPA paradigm: sense, plan, act; the world is modelled as a complex semantic network",
+   "Subsumption architecture is a set of simple behaviours, each tied to part of the world",
+   "Asimov's laws rank as: no harm to humans, obey orders unless it conflicts, protect itself unless it conflicts"
+  ],
+  "trap": "Putting self-preservation above the first law.",
+  "difficulty": 2,
+  "weight": 1.7
+ },
+ {
+  "id": "ch17-risk-analysis",
+  "chapter": 17,
+  "title_en": "Information security, network security and risk analysis",
+  "title_zh": "信息安全、网络安全与风险分析",
+  "scope": "Define information security and network security and say what risk analysis determines.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Information security: ensuring data is accessed appropriately",
+   "Network security: protecting Internet resources",
+   "Risk analysis: determining the nature and likelihood of risks"
+  ],
+  "trap": "Treating information security and network security as the same scope.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-attack-types",
+  "chapter": 17,
+  "title_en": "Attack types: guessing, phishing, spoofing, back door, buffer overflow, DoS, MITM",
+  "title_zh": "攻击类型",
+  "scope": "Match an attack description to its name.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Buffer overflow: oversized input overwrites memory and hijacks execution",
+   "DoS: flooding a service so legitimate users cannot connect",
+   "Spoofing: faking an identity; back door: a secret way past authentication",
+   "Man-in-the-middle: sitting between two parties to read or alter traffic"
+  ],
+  "trap": "Confusing buffer overflow with DoS.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-digital-certificate",
+  "chapter": 17,
+  "title_en": "Digital certificates and certificate authorities",
+  "title_zh": "数字证书",
+  "scope": "Explain what a certificate certifies and who signs it.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "A digital certificate certifies that a public key belongs to a particular entity",
+   "It is issued and signed by a certificate authority (CA)",
+   "It does not certify password strength or virus-free content"
+  ],
+  "trap": "Thinking a certificate proves a file has no malware.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-cryptanalysis",
+  "chapter": 17,
+  "title_en": "Cryptanalysis",
+  "title_zh": "密码分析",
+  "scope": "Define cryptanalysis as breaking ciphertext without the key.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Cryptanalysis is decrypting without the key, by analysing the cipher or known plaintext",
+   "Cryptography is the study of encrypting information; cryptanalysis attacks it"
+  ],
+  "trap": "Defining cryptanalysis as normal decryption with a key.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch17-online-privacy",
+  "chapter": 17,
+  "title_en": "Online data protection, portable devices and quantum threats",
+  "title_zh": "在线信息保护",
+  "scope": "Name the online protection challenges including portable devices, data collection and quantum decryption.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Portable devices (phones, tablets) need locking, encryption and remote wipe",
+   "Data collection raises legal-use and privacy questions",
+   "Quantum computing threatens current public-key cryptography (store now, decrypt later)"
+  ],
+  "trap": "Assuming quantum computing breaks symmetric keys instantly.",
+  "difficulty": 2,
+  "weight": 1.8
+ },
+ {
+  "id": "ch12-sql-where-order",
+  "chapter": 12,
+  "title_en": "WHERE filters rows, ORDER BY sorts",
+  "title_zh": "WHERE 筛行 / ORDER BY 排序",
+  "scope": "Distinguish filtering rows from sorting them, and read a basic SELECT query.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "WHERE selects which rows survive; SELECT chooses columns",
+   "ORDER BY sorts (ASC default, DESC descending) and never removes rows",
+   "SELECT-FROM-WHERE-ORDER BY is the four-part skeleton"
+  ],
+  "trap": "Answering ORDER BY for a question that asks which rows are returned.",
+  "difficulty": 2,
+  "weight": 1.6
+ },
+ {
+  "id": "ch12-sql-aggregate",
+  "chapter": 12,
+  "title_en": "Aggregate functions and GROUP BY",
+  "title_zh": "聚合函数与分组",
+  "scope": "Choose the right aggregate and read a GROUP BY query.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "COUNT(*), SUM, AVG, MAX, MIN collapse many rows into one value",
+   "GROUP BY Rating with COUNT(*) gives the count per rating"
+  ],
+  "trap": "Using SELECT Rating, COUNT(*) without GROUP BY.",
+  "difficulty": 2,
+  "weight": 1.6
+ },
+ {
+  "id": "ch12-sql-dml",
+  "chapter": 12,
+  "title_en": "INSERT, UPDATE and DELETE",
+  "title_zh": "增删改语句",
+  "scope": "Recognise the DML statements and why UPDATE/DELETE need WHERE.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "INSERT INTO t (cols) VALUES (...)",
+   "UPDATE t SET col=value WHERE ...",
+   "DELETE FROM t WHERE ...; without WHERE the whole table is affected"
+  ],
+  "trap": "Forgetting that DELETE without WHERE empties the table.",
+  "difficulty": 2,
+  "weight": 1.6
+ },
+ {
+  "id": "ch15-network-devices",
+  "chapter": 15,
+  "title_en": "Nodes, modems, repeaters, switches, routers and gateways",
+  "title_zh": "网络设备",
+  "scope": "Match each network device to its function.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "Node is the generic term for any device on a network",
+   "Modem converts between analog and digital signals",
+   "Repeater regenerates a signal to extend distance",
+   "Switch forwards by MAC inside a LAN; router forwards by IP between networks",
+   "Gateway connects networks with different protocols"
+  ],
+  "trap": "Confusing a modem with a router or a gateway.",
+  "difficulty": 2,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-backbone-scale",
+  "chapter": 15,
+  "title_en": "LAN, MAN, WAN, Internet and the backbone",
+  "title_zh": "网络规模与骨干网",
+  "scope": "Place a network by scope and identify the backbone.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "LAN building/campus, MAN city, WAN cross-city/country, Internet global",
+   "Backbone: high-speed networks built by carriers such as ATT and Verizon"
+  ],
+  "trap": "Calling the Internet a LAN.",
+  "difficulty": 1,
+  "weight": 1.9
+ },
+ {
+  "id": "ch15-address-hierarchy",
+  "chapter": 15,
+  "title_en": "IP, hostname, domain name, TLD and URL",
+  "title_zh": "地址与名字的层级",
+  "scope": "Tell which name identifies a machine, an organisation or its type.",
+  "qtypes": [
+   "mcq"
+  ],
+  "must_test": [
+   "IP address uniquely identifies a host at the network layer",
+   "Hostname names a particular server (www, mail)",
+   "Domain name belongs to an organisation (apple.com)",
+   "TLD indicates organisation type or country (.com, .edu, .cn)",
+   "URL is the full access address, protocol plus host plus path"
+  ],
+  "trap": "Saying apple.com is a top-level domain.",
+  "difficulty": 2,
+  "weight": 1.9
  }
 ]
