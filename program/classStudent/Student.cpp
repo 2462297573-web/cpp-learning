@@ -133,6 +133,7 @@ void calculateAverageScore(const unordered_map<string, Student>& students) {
         totalScore += pair.second.getScore();
     }
     double averageScore = totalScore / students.size();
+    cout << "（共 " << students.size() << " 人）" << endl;
     cout << "班级平均分为: " << averageScore << endl;
 }
 
