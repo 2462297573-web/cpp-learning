@@ -325,3 +325,13 @@ required by A but not by B）。这比概念错更危险——考场上会做的
 | 9 | 需要两把钥匙的加密 | `ch17-public-key` | C Transposition | **B Public-key** | 古典密码只有一把钥匙 |
 
 → 第 17 章此前**不在知识库**，已于 12-06 补页 `c17-map.md` 并加 8 个考点。
+## 2026-12-10 · Day 16（30/50）
+
+| # | 题 | unit | 你选的 | 正确 | 错因 |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 超长输入覆盖内存 | `ch17-attack-types` | E Logic bomb | **A buffer overflow** | 逻辑炸弹是"条件触发"；溢出是"数据写坏内存" |
+| 4 | 数字证书认证什么 | `ch17-digital-certificate` | B 文件无病毒 | **D 公钥属于某实体** | 证书 = 公钥的身份证，由 CA 签发 |
+| 5 | bird watching 属于哪种歧义 | `ch13-ambiguity` | D 同音词 | **C 指代歧义** | 不是发音问题，是"谁在看"指向不明 |
+| 10 | 发邮件的高层协议 | `ch15-email-protocols` | D TCP/IP | **E SMTP** | TCP/IP 是协议族；SMTP 才是应用层邮件协议 |
+
+其余 6 题对：域名/TLD、调制解调器、图灵测试（弱等价）、SQL 四段式、Cookie 本质、离散事件模拟。
