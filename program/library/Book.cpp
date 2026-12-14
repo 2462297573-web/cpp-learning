@@ -26,6 +26,7 @@ void Book::print() const{
 }
 
 bool Book::borrowOne(){
+
     if(available>0){
         available--;
         return true;
