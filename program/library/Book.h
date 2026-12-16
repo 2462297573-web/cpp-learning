@@ -17,7 +17,9 @@ class Book{
     void print() const;
     bool borrowOne();
     bool returnOne();
-    
+    void setAvailable(int available){
+        this->available = available;
+    }
     
 };
     

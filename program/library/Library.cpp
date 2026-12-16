@@ -2,7 +2,7 @@
 #include"Library.h"
 #include"Book.h"
 #include<string>
-
+#include<fstream>
 std::string fmtTime(std::time_t t){
     char buf[32];
     std::tm* lt = std::localtime(&t);
@@ -50,33 +50,33 @@ Book* Library::find(const std::string& id){
     }
 }
 
-Book* Library::borrowBook(const std::string&user_id, const std::string& id){
+Result Library::borrowBook(const std::string&user_id, const std::string& id){
     auto it = books.find(id);
     if(it!=books.end()){
             for(const auto& loan : loans){
         if(loan.bookId == id &&loan.readerName == user_id && !loan.returned){
-            std::cout << "您已经借阅这本书但未归还，无法借阅" << std::endl;
-            return nullptr;
+            
+            return Result::ALREADY_BORROWED;
         }
     }
         if(it->second.borrowOne()){
             std::time_t now = std::time(nullptr);
             std::time_t due = now + 30 * 24 * 60 * 60; // 30天后
             loans.push_back({id, user_id, now, due, false});
-            return &(it->second);
+            return Result::SUCCESS;
         }
         else{
-            std::cout<<"图书已借完"<<std::endl;
-            return nullptr;
+            
+            return Result::NO_AVAILABLE_COPIES;
         }
     }
     else{
-        std::cout<<"图书馆没有该书"<<std::endl;
-        return nullptr;
+       
+        return Result::BOOK_NOT_FOUND;
     }
 }
-
-Book* Library::returnBook(const std::string& user_id,const std::string& id){
+    
+Result Library::returnBook(const std::string& user_id,const std::string& id){
     for(auto& loan : loans){
                 if(loan.bookId == id && loan.readerName == user_id && !loan.returned){
                     loan.returned = true;
@@ -86,15 +86,14 @@ Book* Library::returnBook(const std::string& user_id,const std::string& id){
     auto it = books.find(id);
     if(it!=books.end()){
         if(it->second.returnOne()){
-            return &(it->second);
+            return Result::SUCCESS;
         }
         else{
-            return nullptr;
+            return Result::BOOK_NOT_FOUND;
         }
     }
     else{
-        std::cout<<"图书馆没有该书"<<std::endl;
-        return nullptr;
+        return Result::BOOK_NOT_FOUND;
     }
 }
 
@@ -108,5 +107,61 @@ void Library::printLoan(const std::string& user_id)const{
     }
     if(!found){
         std::cout<<"No loans found for user: "<<user_id<<std::endl;
+    }
+}
+
+void Library::loadFromFile(const std::string& bookpath,const std::string& loanpath){
+    std::ifstream inBook(bookpath);
+    if(!inBook){
+        std::cerr<<"无法打开文件: "<<bookpath<<std::endl;
+        return;
+    }
+    std::string line;
+    while(std::getline(inBook,line)){
+        std::stringstream ss(line);
+        std::string id,title;
+        int total,available;
+        std::getline(ss,id,'|');
+        std::getline(ss,title,'|');
+        ss>>total;ss.ignore(1);ss>>available;
+        Book b(id,title,total);
+        b.setAvailable(available);
+        books.insert({id,b});
+    }
+    std::ifstream inLoan(loanpath);
+    if(!inLoan)return;
+    while(std::getline(inLoan,line)){
+        std::stringstream ss(line);
+        std::string bookId,readerName;
+        std::time_t borrowAt,dueAt;
+        std::getline(ss,bookId,'|');
+        std::getline(ss,readerName,'|');
+        ss >> borrowAt;
+        ss.ignore(1);          // 跳过 '|'
+        ss >> dueAt;
+        ss.ignore(1);
+        int ret=0;
+        ss >> ret;             // 0 或 1
+        loans.push_back({bookId, readerName, borrowAt, dueAt, ret != 0});
+
+
+
+    }
+}
+
+void Library::saveToFile(const std::string& bookpath,const std::string& loanpath)const{
+    std::ofstream outBook(bookpath);
+    if(!outBook){
+        std::cerr<<"无法写入文件"<<loanpath<<std::endl;
+        return;
+    }
+    std::string line;
+    for(const auto& kv:books){
+        outBook<<kv.second.getId()<<'|'<<kv.second.getTitle()<<'|'<<kv.second.getTotal()<<'|'<<kv.second.getAvailable()<<'\n';
+    }
+    std::ofstream outLoan(loanpath);
+    if(!outLoan)return;
+    for(const auto& loan:loans){
+        outLoan<<loan.bookId<<'|'<<loan.readerName<<'|'<<loan.borrowAt<<'|'<<loan.dueAt<<'|'<<loan.returned<<'\n';
     }
 }
