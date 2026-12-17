@@ -110,6 +110,9 @@ void Library::printLoan(const std::string& user_id)const{
         if(loan.readerName == user_id){
             found = true;
             std::cout<<"Book ID: "<<loan.bookId<<" Borrowed At: "<<fmtTime(loan.borrowAt)<<" Due At: "<<fmtTime(loan.dueAt)<<" Returned: "<<(loan.returned ? "Yes" : "No")<<std::endl;
+            if(!loan.returned&& std::time(nullptr)>loan.dueAt){
+                std::cout<<"[已逾期]"<<std::endl;
+            }
         }
     }
     if(!found){
