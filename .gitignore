@@ -56,3 +56,7 @@ bin/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ----测试数据文本 ----
+program/library/books.txt
+program/library/loans.txt
