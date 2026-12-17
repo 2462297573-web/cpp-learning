@@ -77,12 +77,19 @@ Result Library::borrowBook(const std::string&user_id, const std::string& id){
 }
     
 Result Library::returnBook(const std::string& user_id,const std::string& id){
+    bool found =false;
     for(auto& loan : loans){
                 if(loan.bookId == id && loan.readerName == user_id && !loan.returned){
+                    
+                    found=true;
                     loan.returned = true;
                     break;
                 }
             }
+            if(!found){
+                return Result::NOT_BORROWED;
+            }
+
     auto it = books.find(id);
     if(it!=books.end()){
         if(it->second.returnOne()){
